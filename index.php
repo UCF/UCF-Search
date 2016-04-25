@@ -57,7 +57,7 @@ include_once('functions.php');
 						<div class="col-md-9" data-ng-show="searchResultsCtrl.searchQuery.length > 2">
 							<article role="main">
 								<div id="featured-results" class="search-results" data-ng-show="searchResultsCtrl.featuredResults.length">
-									<h2><i class="icon-star"></i> Featured Results</h2>
+									<h2><i class="icon-star fa fa-star"></i> Featured Results</h2>
 									<div data-ng-repeat="featured in searchResultsCtrl.featuredResults">
 										<a href="{{featured.link}}">
 											<h3 class="ellipsis" data-ng-if="featured.title">{{featured.title}}</h3>
@@ -67,7 +67,7 @@ include_once('functions.php');
 								</div>
 								<div class="search-results" id="search-results">
 									<h2 class="all-ucf-results-header">
-										<i class="icon-globe"></i> All UCF Results
+										<i class="icon-globe fa fa-globe"></i> All UCF Results
 										<span data-ng-show="searchResultsCtrl.results">
 											{{searchResultsCtrl.resultsFound}}&nbsp;<span class="search-query">&ldquo;{{searchResultsCtrl.searchQuery}}&rdquo;</span>
 										</span>
@@ -114,7 +114,7 @@ include_once('functions.php');
 
 						<div class="col-md-3" data-ng-show="searchResultsCtrl.searchQuery.length > 2">
 							<article>
-								<h2><i class="icon-user"></i> People Directory</h2>
+								<h2><i class="icon-user fa fa-user"></i> People Directory</h2>
 								<div data-ng-if="searchResultsCtrl.peopleError" ng-cloak>
 									<i class="icon-warning-sign"></i> Error retrieving people data.
 								</div>
@@ -130,7 +130,7 @@ include_once('functions.php');
 										data-ng-show="searchResultsCtrl.peopleResults.results"
 										class="view-more">View more results &raquo;</a>
 								</div>
-								<h2><i class="icon-map-marker"></i> Locations</h2>
+								<h2><i class="icon-map-marker fa fa-map-marker"></i> Locations</h2>
 								<div class="search-results">
 									<div data-ng-if="searchResultsCtrl.locationError" ng-cloak>
 										<i class="icon-warning-sign"></i> Error retrieving location data.
