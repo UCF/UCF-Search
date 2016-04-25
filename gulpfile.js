@@ -12,6 +12,7 @@ var gulp = require('gulp'),
     sourcemap = require('gulp-sourcemaps'),
     scsslint = require('gulp-scss-lint'),
     tsc = require('gulp-typescript-compiler'),
+    tsd = require('gulp-tsd'),
     tslint = require('gulp-tslint');
     
 var config = {
@@ -35,6 +36,13 @@ gulp.task('files', ['bower'], function() {
     
   gulp.src(config.bowerPath + '/font-awesome/fonts/*')
     .pipe(gulp.dest(config.fontPath + '/font-awesome')); 
+});
+
+gulp.task('tsd', ['files'], function(callback) {
+  tsd({
+    command: 'reinstall',
+    config: './tsd.json'
+  }, callback);
 });
 
 gulp.task('ts-lint', ['files'], function() {
@@ -110,4 +118,4 @@ gulp.task('watch', function() {
   gulp.watch(config.tsPath + '/**/*.ts', ['ts']);
 });
 
-gulp.task('default', ['bower', 'files', 'css-default', 'js-default', 'ts-default']);
+gulp.task('default', ['bower', 'files', 'tsd', 'css-default', 'js-default', 'ts-default']);
