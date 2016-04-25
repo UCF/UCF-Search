@@ -1,4 +1,4 @@
-var SEARCH_RESULTS_URL = 'http://wwwdev.smca.ucf.edu/search-service/',
+var SEARCH_RESULTS_URL = 'service.php',
     searchUCFApp = angular.module('searchUCFApp', []);
 
 // Search Results Factory
