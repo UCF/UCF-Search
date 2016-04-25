@@ -152,6 +152,6 @@ include_once('functions.php');
 		</div>
 		<script src="https://code.jquery.com/jquery-2.2.3.min.js" integrity="sha256-a23g1Nt4dtEYOj7bR+vTu7+T8VP13humZFBJNIYoEJo=" crossorigin="anonymous"></script>
 		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.3/angular.min.js"></script>
-		<script src="static/js/script.min.js" type="text/javascript"></script>
+		<script src="static/js/ucfsearch.min.js" type="text/javascript"></script>
 	</body>
 </html>
