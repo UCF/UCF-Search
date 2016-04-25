@@ -85,7 +85,7 @@ function search_service_results( $query ) {
 	
 	$results = json_decode( $result_file );
 	
-	foreach( $results->result as $key=>$result ) {
+	foreach( $results->results as $key=>$result ) {
 		if ( $result->first_name == null && $result->last_name == null ) {
 			unset( $results->results[$key] );
 		}
