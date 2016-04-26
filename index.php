@@ -55,6 +55,24 @@ include_once('functions.php');
 							Enter at least three charaters.
 						</p>
 					</div>
+					<div class="row" ng-cloak>
+						<div class="col-md-7">
+							<article role="main">
+								<div class="search-results" id="search-results">
+									{{  }}
+									<div data-ng-repeat="result in searchCtl.searchResults">
+										<a href="{{result.link}}">
+											<h3 class="ellipsis">{{result.title}}</h3>
+											<p class="description ellipsis">
+												{{result.snippet}}	
+											</p>	
+											<p class="link ellipsis">{{result.link}}</p>
+										</a>	
+									</div>	
+								</div>	
+							</article>	
+						</div>	
+					</div>
 				</div>
 			</div>
 			<?php include_once('footer.php'); ?>
