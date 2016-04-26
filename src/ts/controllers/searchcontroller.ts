@@ -10,9 +10,10 @@ module SearchUCF.Controllers {
         searchService: Services.ISearchService;
         
         searchQuery: string;
-        searchResults: any;
         
-        _this:any = this;
+        searchResults: any;
+        directoryResults: any;
+        locationResults: any;
         
         constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService) {
             this.scope = $scope;
@@ -27,48 +28,47 @@ module SearchUCF.Controllers {
             this.searchService.GetSearchResults(
                 this.searchQuery,
                 Services.SearchType.GOOGLE,
-                (data) => {
-                    this.searchResults = data.items;
+                (data, status) => {
+                    this.SearchSuccessHandler(data, status);
                 },
                 (error) => {
-                    this.searchResults = error;
+                    this.SearchErrorHandler(error);
                 }
             );
                 
             this.searchService.GetSearchResults(
                 this.searchQuery,
                 Services.SearchType.DIRECTORY,
-                (data) => {
-                    this.searchResults = data;
+                (data, status) => {
+                    this.DirectorySuccessHandler(data, status);
                 },
                 (error) => {
-                    this.searchResults = error;
+                    this.DirectoryErrorHandler(error);
                 }
             );
             
             this.searchService.GetSearchResults(
                 this.searchQuery,
                 Services.SearchType.LOCATION,
-                (data) => {
-                    this.searchResults = data;
+                (data, status) => {
+                    this.LocationSuccessHandler(data, status);
                 },
                 (error) => {
-                    this.searchResults = error;
+                    this.LocationErrorHandler(error);
                 }
             );
         }
         
-        SearchSuccessHandler(data) {
-            console.log(this);
-            console.log(data);
+        SearchSuccessHandler(data, status) {
+            this.searchResults = data.items;
         }
         
-        DirectorySuccessHandler(data) {
-            console.log(data)
+        DirectorySuccessHandler(data, status) {
+            this.directoryResults = data;
         }
         
-        LocationSuccessHandler(data) {
-            console.log(data);
+        LocationSuccessHandler(data, status) {
+            this.locationResults = data.results.locations;
         }
         
         SearchErrorHandler(error) {
