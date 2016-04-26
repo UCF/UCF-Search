@@ -4,8 +4,8 @@ module SearchUCF {
         
         static GOOGLE_SEARCH_API:string = window.CONFIG.GOOGLE_SEARCH_API;
         static SEARCH_SERVICE_URL:string = window.CONFIG.SEARCH_SERVICE_URL;
-        static LOCATIONS_SEARCH_URL:string = CONFIG.LOCATIONS_SEARCH_URL;
-        static GSS_KEY:string = CONFIG.GSS_KEY;
-        static GOOGLE_API_KEY:string = CONFIG.GOOGLE_API_KEY; 
+        static LOCATIONS_SEARCH_URL:string = window.CONFIG.LOCATIONS_SEARCH_URL;
+        static GSS_KEY:string = window.CONFIG.GSS_KEY;
+        static GOOGLE_API_KEY:string = window.CONFIG.GOOGLE_API_KEY; 
     }
 }
