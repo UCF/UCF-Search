@@ -5,7 +5,7 @@ module SearchUCF.Controllers {
     
     export class SearchController {
         
-        scope: any;
+        scope: ng.IScope;
         location: ng.ILocationService;
         searchService: Services.ISearchService;
         
@@ -16,65 +16,67 @@ module SearchUCF.Controllers {
             this.location = $location;
             this.searchService = searchService;
             
-            this.searchQuery = '';
+            this.scope.$watch('searchCtl.searchQuery', this.HandleInput);
             
-            this.scope.$watch('searchResultsCtrl', this.HandleInput);
         }
         
-        private GetSearchResults() {
+        GetSearchResults() {
             this.searchService.GetSearchResults(
                 this.searchQuery, 
-                Services.SearchType.GOOGLE,
-                this.SearchSuccessHandler,
-                this.SearchErrorHandler
-            );
+                Services.SearchType.GOOGLE)
+                .success(this.SearchSuccessHandler)
+                .error(this.SearchErrorHandler);
                 
             this.searchService.GetSearchResults(
                 this.searchQuery,
-                Services.SearchType.DIRECTORY,
-                this.DirectorySuccessHandler,
-                this.DirectoryErrorHandler
-            );
+                Services.SearchType.DIRECTORY)
+                .success(this.DirectorySuccessHandler)
+                .error(this.DirectoryErrorHandler);
             
             this.searchService.GetSearchResults(
                 this.searchQuery,
-                Services.SearchType.LOCATION,
-                this.LocationSuccessHandler,
-                this.LocationErrorHandler
-            );
+                Services.SearchType.LOCATION)
+                .success(this.LocationSuccessHandler)
+                .error(this.LocationErrorHandler);
         }
         
-        SearchSuccessHandler() {
+        SearchSuccessHandler(data) {
+            console.log(data);
+        }
+        
+        DirectorySuccessHandler(data) {
+            console.log(data)
+        }
+        
+        LocationSuccessHandler(data) {
+            console.log(data);
+        }
+        
+        SearchErrorHandler(error) {
+            console.log(error);
+        }
+        
+        DirectoryErrorHandler(error) {
+            console.log(error);
+        }
+        
+        LocationErrorHandler(error) {
+            console.log(error);
+        }
+        
+        HandleInput(newValue, oldValue, scope) {
+            var controller = scope.searchCtl;
             
-        }
-        
-        DirectorySuccessHandler() {
-            
-        }
-        
-        LocationSuccessHandler() {
-            
-        }
-        
-        SearchErrorHandler() {
-            
-        }
-        
-        DirectoryErrorHandler() {
-            
-        }
-        
-        LocationErrorHandler() {
-            
-        }
-        
-        HandleInput(newValue, oldValue) {
-            if (this.searchQuery) {
-                this.location.path('q=' + this.searchQuery);
+            if (controller.searchQuery) {
+                controller.location.path('q=' + controller.searchQuery);
             }
             
-            if (newValue !== oldValue) {
-                this.GetSearchResults();
+            if (controller.GetSearchResults !== undefined) {
+                
+                if (newValue !== oldValue) {
+                    controller.GetSearchResults();
+                }
+            
             }
         }
     }
