@@ -13,6 +13,9 @@ include_once('functions.php');
 		<script type="text/javascript" id="ucfhb-script" src="//universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
 		<script type="text/javascript">
 			window.CONFIG = {
+				GOOGLE_SEARCH_API: '<?php echo GOOGLE_SEARCH_API; ?>',
+				SEARCH_SERVICE_URL: '<?php echo SEARCH_SERVICE_URL; ?>',
+				LOCATIONS_SEARCH_URL: '<?php echo LOCATIONS_SEARCH_URL; ?>',
 				GSS_KEY: '<?php echo GSS_ID; ?>',
 				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>' 
 			};
@@ -21,8 +24,8 @@ include_once('functions.php');
 	<body>
 		<div class="container">
 			<?php include_once('header.php'); ?>
-			<div class="page-content" data-ng-app="searchUCFApp">
-				<div ng-controller="SearchResultsCtrl as searchResultsCtrl">
+			<div class="page-content" data-ng-app="SearchUCFApp">
+				<div data-ng-controller="SearchController as searchResultsCtrl">
 					<div class="row">
 						<div class="col-md-12" id="page_title">
 							<h1 class="col-md-9">Search UCF</h1>
