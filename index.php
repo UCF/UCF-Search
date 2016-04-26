@@ -17,7 +17,7 @@ include_once('functions.php');
 				SEARCH_SERVICE_URL: '<?php echo SEARCH_SERVICE_URL; ?>',
 				LOCATIONS_SEARCH_URL: '<?php echo LOCATIONS_SEARCH_URL; ?>',
 				GSS_KEY: '<?php echo GSS_ID; ?>',
-				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>' 
+				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>'
 			};
 		</script>
 	</head>
@@ -59,26 +59,42 @@ include_once('functions.php');
 						<div class="col-md-7">
 							<article role="main">
 								<div class="search-results" id="search-results">
-									{{  }}
 									<div data-ng-repeat="result in searchCtl.searchResults">
 										<a href="{{result.link}}">
 											<h3 class="ellipsis">{{result.title}}</h3>
 											<p class="description ellipsis">
-												{{result.snippet}}	
-											</p>	
+												{{result.snippet}}
+											</p>
 											<p class="link ellipsis">{{result.link}}</p>
-										</a>	
-									</div>	
-								</div>	
-							</article>	
-						</div>	
+										</a>
+									</div>
+								</div>
+							</article>
+						</div>
+						<div class="col-md-3">
+							<article>
+								<div class="search-results" id="search-results">
+									<div data-ng-repeat="result in searchCtl.directoryResults">
+										<h3>{{result.name}}</h3>
+										<div>{{result.job_position}}</div>
+										<a href="{{result.phone}}">{{result.phone}}</a>
+										<a href="{{result.email}}">{{result.email}}</a>
+									</div>
+								</div>
+								<div class="search-results" id="search-results">
+									<div data-ng-repeat="result in searchCtl.locationResults">
+										<h3>{{result.link}}</h3>
+									</div>
+								</div>
+							</article>
+						</div>
 					</div>
 				</div>
 			</div>
 			<?php include_once('footer.php'); ?>
 		</div>
 		<script src="https://code.jquery.com/jquery-2.2.3.min.js" integrity="sha256-a23g1Nt4dtEYOj7bR+vTu7+T8VP13humZFBJNIYoEJo=" crossorigin="anonymous"></script>
-		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.3/angular.min.js"></script>
+		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.10/angular.min.js"></script>
 		<script src="static/js/ucfsearch.min.js" type="text/javascript"></script>
 	</body>
 </html>

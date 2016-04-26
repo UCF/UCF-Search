@@ -1,29 +1,29 @@
 /// <reference path="../app.d.ts" />
 module SearchUCF.Controllers {
-    
+
     import Services = SearchUCF.Services;
-    
+
     export class SearchController {
-        
+
         scope: ng.IScope;
         location: ng.ILocationService;
         searchService: Services.ISearchService;
-        
+
         searchQuery: string;
-        
+
         searchResults: any;
         directoryResults: any;
         locationResults: any;
-        
+
         constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService) {
             this.scope = $scope;
             this.location = $location;
-            this.searchService = searchService;        
-            
+            this.searchService = searchService;
+
             this.scope.$watch('searchCtl.searchQuery', this.HandleInput);
-            
+
         }
-        
+
         GetSearchResults() {
             this.searchService.GetSearchResults(
                 this.searchQuery,
@@ -35,7 +35,7 @@ module SearchUCF.Controllers {
                     this.SearchErrorHandler(error);
                 }
             );
-                
+
             this.searchService.GetSearchResults(
                 this.searchQuery,
                 Services.SearchType.DIRECTORY,
@@ -46,7 +46,7 @@ module SearchUCF.Controllers {
                     this.DirectoryErrorHandler(error);
                 }
             );
-            
+
             this.searchService.GetSearchResults(
                 this.searchQuery,
                 Services.SearchType.LOCATION,
@@ -58,44 +58,44 @@ module SearchUCF.Controllers {
                 }
             );
         }
-        
+
         SearchSuccessHandler(data, status) {
             this.searchResults = data.items;
         }
-        
+
         DirectorySuccessHandler(data, status) {
-            this.directoryResults = data;
+            this.directoryResults = data.results;
         }
-        
+
         LocationSuccessHandler(data, status) {
             this.locationResults = data.results.locations;
         }
-        
+
         SearchErrorHandler(error) {
             console.log(error);
         }
-        
+
         DirectoryErrorHandler(error) {
             console.log(error);
         }
-        
+
         LocationErrorHandler(error) {
             console.log(error);
         }
-        
+
         HandleInput(newValue, oldValue, scope) {
             var controller = scope.searchCtl;
-            
+
             if (controller.searchQuery) {
                 controller.location.path('q=' + controller.searchQuery);
             }
-            
+
             if (controller.GetSearchResults !== undefined) {
-                
+
                 if (newValue !== oldValue) {
                     controller.GetSearchResults();
                 }
-            
+
             }
         }
     }
