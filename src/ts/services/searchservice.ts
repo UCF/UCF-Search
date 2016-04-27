@@ -19,12 +19,12 @@ module SearchUCF.Services {
             this.location = $location;
         }
         
-        private GetSearchResults(query: Searches.SearchObject) {
+        private GetSearchResults(query: any) {
             this.http.get(query.url, { params: query.params })
                 .success((data, status) => {
                     query.success(data, status);
-                }).error((error) => {
-                    query.error(error); 
+                }).error((error, code) => {
+                    query.error(error, code); 
                 });
         }
         

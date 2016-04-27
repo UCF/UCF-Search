@@ -19,8 +19,7 @@ include_once('functions.php');
 				LOCATIONS_SEARCH_URL: '<?php echo LOCATIONS_SEARCH_URL; ?>',
 				GSS_KEY: '<?php echo GSS_ID; ?>',
 				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>',
-				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>,
-				LOCATION_SERVICE_RESULT_LIMIT: <?php echo LOCATION_SERVICE_RESULT_LIMIT; ?>
+				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>
 			};
 		</script>
 	</head>
@@ -68,10 +67,14 @@ include_once('functions.php');
 											<h3><i class="fa fa-star icon-star"></i> {{result.title}}</h3>	
 										</a>
 									</div>
-								</div>	
+								</div>
+								<hr>
 							</aside>
 							<article role="main">
 								<div class="search-results" id="search-results">
+									<div class="alert alert-danger" ng-show="searchCtl.searchError">
+										<p>There was an error retrieving search results.</p>
+									</div>
 									<div data-ng-repeat="result in searchCtl.searchResults">
 										<div class="row">
 											<div class="col-md-12">
@@ -90,17 +93,17 @@ include_once('functions.php');
 						</div>
 						<div class="col-md-3">
 							<article>
-								<div class="search-results" id="search-results">
+								<div class="directory-results" id="directory-results">
 									<div data-ng-repeat="result in searchCtl.directoryResults">
 										<h3>{{result.name}}</h3>
 										<p class="position">{{result.job_position}}</p>
 										<div class="btn-group directory-results" role="group">
-											<a class="btn btn-primary" href="tel:{{result.phone}}"><i class="fa fa-phone"></i> {{result.phone}}</a>
-											<a class="btn btn-success" href="mailto:{{result.email}}"><i class="fa fa-envelope"></i> {{result.email}}</a>
+											<a class="btn btn-primary" href="tel:{{result.phone}}" ng-show="result.phone"><i class="fa fa-phone"></i> {{result.phone}}</a>
+											<a class="btn btn-success" href="mailto:{{result.email}}" ng-show="result.email"><i class="fa fa-envelope"></i> {{result.email}}</a>
 										</div>
 									</div>
 								</div>
-								<div class="search-results" id="search-results">
+								<div class="location-results" id="location-results">
 									<div data-ng-repeat="result in searchCtl.locationResults">
 										<h3>{{result.link}}</h3>
 									</div>

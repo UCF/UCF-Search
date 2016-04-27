@@ -17,6 +17,12 @@ module SearchUCF.Controllers {
         featuredResults: any;
         directoryResults: any;
         locationResults: any;
+        
+        searchError: boolean = false;
+        directoryError: boolean = false;
+        locationError: boolean = false;
+        
+        resultCount: number;
 
         constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService) {
             this.scope = $scope;
@@ -27,7 +33,7 @@ module SearchUCF.Controllers {
 
             if (this.location.url()) {
                 var args = this.location.search();
-                if (this.searchQuery) {
+                if (args) {
                     this.searchQuery = args.q;
                     this.GetSearchResults();   
                 }
@@ -36,15 +42,13 @@ module SearchUCF.Controllers {
         }
 
         GetSearchResults() {
-            this.ResetSearch();
-            
             this.searchService.GetGoogleResults(
                 this.searchQuery,
                 (data, status) => {
                     this.SearchSuccessHandler(data, status);
                 },
-                (error) => {
-                    this.SearchErrorHandler(error);
+                (error, code) => {
+                    this.SearchErrorHandler(error, code);
                 }
             );
             
@@ -53,8 +57,8 @@ module SearchUCF.Controllers {
                 (data, status) => {
                     this.DirectorySuccessHandler(data, status);
                 },
-                (error) => {
-                    this.DirectoryErrorHandler(error);
+                (error, code) => {
+                    this.DirectoryErrorHandler(error, code);
                 }
             );
             
@@ -63,13 +67,18 @@ module SearchUCF.Controllers {
                 (data, status) => {
                     this.LocationSuccessHandler(data, status);
                 },
-                (error) => {
-                    this.LocationErrorHandler(error);
+                (error, code) => {
+                    this.LocationErrorHandler(error, code);
                 }
             );
         }
 
         SearchSuccessHandler(data, status) {
+            if (status !== 200) {
+                this.searchError = true;
+                return;
+            }
+            
             this.searchResults = data.items;
             if (data.promotions !== undefined) {
                 this.featuredResults = data.promotions;   
@@ -84,31 +93,33 @@ module SearchUCF.Controllers {
             this.locationResults = data.results.locations;
         }
 
-        SearchErrorHandler(error) {
-            console.log(error);
+        SearchErrorHandler(error, code) {
+            this.searchError = true;
         }
 
-        DirectoryErrorHandler(error) {
-            console.log(error);
+        DirectoryErrorHandler(error, code) {
+            this.directoryError = true;
         }
 
-        LocationErrorHandler(error) {
-            console.log(error);
+        LocationErrorHandler(error, code) {
+            this.locationError = true;
         }
 
         HandleInput(newValue, oldValue, scope) {
             var controller = scope.searchCtl;
+            controller.ResetSearch();
+            var args = controller.location.search();
+            args.cx = null;
+            args.key = null;
 
             if (controller.searchQuery) {
-                var args = controller.location.search();
                 args.q = controller.searchQuery;
-                args.cx = null;
-                args.key = null;
-                controller.location.search(args);
+                
             } else {
-                var args:any = {};
-                controller.location.search(args);
+                args.q = null;
             }
+            
+            controller.location.search(args);
 
             if (controller.GetSearchResults !== undefined) {
                 if (newValue !== oldValue && newValue) {
@@ -123,6 +134,10 @@ module SearchUCF.Controllers {
             this.featuredResults = null;
             this.directoryResults = null;
             this.locationResults = null;
+            
+            this.searchError = false;
+            this.directoryError = false;
+            this.locationError = false;
         }
     }
 }
