@@ -1,5 +1,4 @@
 <?php
-
 /*
  * Returns standard object of menu data.
  */ 

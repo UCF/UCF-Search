@@ -18,7 +18,9 @@ include_once('functions.php');
 				SEARCH_SERVICE_URL: '<?php echo SEARCH_SERVICE_URL; ?>',
 				LOCATIONS_SEARCH_URL: '<?php echo LOCATIONS_SEARCH_URL; ?>',
 				GSS_KEY: '<?php echo GSS_ID; ?>',
-				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>'
+				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>',
+				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>,
+				LOCATION_SERVICE_RESULT_LIMIT: <?php echo LOCATION_SERVICE_RESULT_LIMIT; ?>
 			};
 		</script>
 	</head>

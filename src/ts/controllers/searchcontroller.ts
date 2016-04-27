@@ -32,46 +32,34 @@ module SearchUCF.Controllers {
         }
 
         GetSearchResults() {
-            var googleSearch = new SearchUCF.Searches.GoogleSearch({
-                params: {
-                    q: this.searchQuery
-                },
-                success: (data, status) => {
+            this.searchService.GetGoogleResults(
+                this.searchQuery,
+                (data, status) => {
                     this.SearchSuccessHandler(data, status);
                 },
-                error: (error) => {
+                (error) => {
                     this.SearchErrorHandler(error);
                 }
-            }).combineQueryArgs(this.location.search());
-            
-            this.searchService.GetSearchResults(googleSearch);
-            
-            this.searchService.GetSearchResults(
-                new SearchUCF.Searches.DirectorySearch({
-                    params: {
-                        search: this.searchQuery
-                    },
-                    success: (data, status) => {
-                        this.DirectorySuccessHandler(data, status);
-                    },
-                    error: (error) => {
-                        this.DirectoryErrorHandler(error);
-                    }
-                })
             );
             
-            this.searchService.GetSearchResults(
-                new SearchUCF.Searches.LocationSearch({
-                    params: {
-                        q: this.searchQuery
-                    },
-                    success: (data, status) => {
-                        this.LocationSuccessHandler(data, status);
-                    },
-                    error: (error) => {
-                        this.LocationErrorHandler(error);
-                    }
-                })
+            this.searchService.GetDirectoryResults(
+                this.searchQuery,
+                (data, status) => {
+                    this.DirectorySuccessHandler(data, status);
+                },
+                (error) => {
+                    this.DirectoryErrorHandler(error);
+                }
+            );
+            
+            this.searchService.GetLocationResults(
+                this.searchQuery,
+                (data, status) => {
+                    this.LocationSuccessHandler(data, status);
+                },
+                (error) => {
+                    this.LocationErrorHandler(error);
+                }
             );
         }
 
@@ -105,7 +93,6 @@ module SearchUCF.Controllers {
             if (controller.searchQuery) {
                 var args = controller.location.search();
                 args.q = controller.searchQuery;
-                args.x = 'something else';
                 controller.location.search(args);
             }
 
