@@ -1,33 +1,35 @@
 /// <reference path="../app.d.ts" />
 module SearchUCF.Services {
     import Config = SearchUCF.Config;
-    
+
     export interface ISearchService {
         GetGoogleResults(search: string, successCallback: Function, errorCallback: Function);
         GetDirectoryResults(search: string, successCallback: Function, errorCallback: Function);
         GetLocationResults(search: string, successCallback: Function, errorCallback: Function);
         GetGenericResults(url: string, params: any, successCallback: Function, errorCallback: Function);
     }
-    
+
     export class SearchService {
-        
+
+        static $inject = ['$http', '$location'];
+
         http: ng.IHttpService;
         location: ng.ILocationService;
-        
+
         constructor($http: ng.IHttpService, $location: ng.ILocationService) {
             this.http = $http;
             this.location = $location;
         }
-        
+
         private GetSearchResults(query: any) {
             this.http.get(query.url, { params: query.params })
                 .success((data, status) => {
                     query.success(data, status);
                 }).error((error, code) => {
-                    query.error(error, code); 
+                    query.error(error, code);
                 });
         }
-        
+
         GetGoogleResults(search: string, successCallback: Function, errorCallback: Function) {
             var args = this.location.search();
             args.cx = Config.GSS_KEY;
@@ -39,7 +41,7 @@ module SearchUCF.Services {
                 url: Config.GOOGLE_SEARCH_API
             });
         }
-        
+
         GetDirectoryResults(search: string, successCallback: Function, errorCallback: Function) {
             this.GetSearchResults({
                 params: {
@@ -51,7 +53,7 @@ module SearchUCF.Services {
                 url: Config.SEARCH_SERVICE_URL
             });
         }
-        
+
         GetLocationResults(search: string, successCallback: Function, errorCallback: Function) {
             this.GetSearchResults({
                 params: {
@@ -62,7 +64,7 @@ module SearchUCF.Services {
                 url: Config.LOCATIONS_SEARCH_URL
             });
         }
-        
+
         GetGenericResults(url: string, params: any, successCallback: Function, errorCallback: Function) {
             this.GetSearchResults({
                 params: params,

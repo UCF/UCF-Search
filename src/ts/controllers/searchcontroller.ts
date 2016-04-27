@@ -5,9 +5,11 @@ module SearchUCF.Controllers {
 
     export class SearchController {
 
+        static $inject = ['$scope', '$location', 'SearchService'];
+
         scope: ng.IScope;
         location: ng.ILocationService;
-        
+
         searchService: Services.ISearchService;
         searchQuery: string;
         searchString: string;
@@ -17,11 +19,11 @@ module SearchUCF.Controllers {
         featuredResults: any;
         directoryResults: any;
         locationResults: any;
-        
+
         searchError: boolean = false;
         directoryError: boolean = false;
         locationError: boolean = false;
-        
+
         resultCount: number;
 
         constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService) {
@@ -34,7 +36,7 @@ module SearchUCF.Controllers {
                 var args = this.location.search();
                 if (args) {
                     this.searchQuery = args.q;
-                    this.GetSearchResults();   
+                    this.GetSearchResults();
                 }
             }
 
@@ -50,7 +52,7 @@ module SearchUCF.Controllers {
                     this.SearchErrorHandler(error, code);
                 }
             );
-            
+
             this.searchService.GetDirectoryResults(
                 this.searchQuery,
                 (data, status) => {
@@ -60,7 +62,7 @@ module SearchUCF.Controllers {
                     this.DirectoryErrorHandler(error, code);
                 }
             );
-            
+
             this.searchService.GetLocationResults(
                 this.searchQuery,
                 (data, status) => {
@@ -77,10 +79,10 @@ module SearchUCF.Controllers {
                 this.searchError = true;
                 return;
             }
-            
+
             this.searchResults = data.items;
             if (data.promotions !== undefined) {
-                this.featuredResults = data.promotions;   
+                this.featuredResults = data.promotions;
             }
         }
 
@@ -114,11 +116,11 @@ module SearchUCF.Controllers {
 
             if (controller.searchQuery) {
                 args.q = controller.searchQuery;
-                
+
             } else {
                 args.q = null;
             }
-            
+
             controller.location.search(args);
 
             if (controller.GetSearchResults !== undefined) {
@@ -127,13 +129,13 @@ module SearchUCF.Controllers {
                 }
             }
         }
-        
+
         private ResetSearch() {
             this.searchResults = null;
             this.featuredResults = null;
             this.directoryResults = null;
             this.locationResults = null;
-            
+
             this.searchError = false;
             this.directoryError = false;
             this.locationError = false;
