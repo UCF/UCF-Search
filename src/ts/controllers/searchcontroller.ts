@@ -7,8 +7,8 @@ module SearchUCF.Controllers {
 
         scope: ng.IScope;
         location: ng.ILocationService;
+        
         searchService: Services.ISearchService;
-
         searchQuery: string;
         searchString: string;
         startIndex: number;
@@ -28,7 +28,6 @@ module SearchUCF.Controllers {
             this.scope = $scope;
             this.location = $location;
             this.searchService = searchService;
-
             this.scope.$watch('searchCtl.searchQuery', this.HandleInput);
 
             if (this.location.url()) {
@@ -107,10 +106,11 @@ module SearchUCF.Controllers {
 
         HandleInput(newValue, oldValue, scope) {
             var controller = scope.searchCtl;
-            controller.ResetSearch();
             var args = controller.location.search();
             args.cx = null;
             args.key = null;
+
+            controller.ResetSearch();
 
             if (controller.searchQuery) {
                 args.q = controller.searchQuery;
@@ -125,7 +125,6 @@ module SearchUCF.Controllers {
                 if (newValue !== oldValue && newValue) {
                     controller.GetSearchResults();
                 }
-
             }
         }
         

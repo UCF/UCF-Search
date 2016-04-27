@@ -53,9 +53,11 @@ include_once('functions.php');
 					</div>
 
 					<div class="row" ng-cloak>
-						<p class="col-md-9" data-ng-show="!searchCtl.searchQuery || searchCtl.searchQuery.length <= 2">
-							Enter at least three charaters.
-						</p>
+						<div class="col-md-9">
+							<p data-ng-show="!searchCtl.searchQuery || searchCtl.searchQuery.length <= 2">
+								Enter at least three charaters.
+							</p>
+						</div>
 					</div>
 					<div class="row" ng-cloak>
 						<div class="col-md-7">
