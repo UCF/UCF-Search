@@ -115,10 +115,8 @@
   }
   
   .search-results a {
-    display: inline-block;
+    display: inline;
     margin-bottom: 15px;
-    padding: 10px 0 10px 10px;
-    width: 100%;
     
     &:hover {
       color: #08c;

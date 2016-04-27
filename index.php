@@ -63,13 +63,17 @@ include_once('functions.php');
 							<article role="main">
 								<div class="search-results" id="search-results">
 									<div data-ng-repeat="result in searchCtl.searchResults">
-										<a href="{{result.link}}">
-											<h3 class="ellipsis">{{result.title}}</h3>
-											<p class="description ellipsis">
-												{{result.snippet}}
-											</p>
-											<p class="link ellipsis">{{result.link}}</p>
-										</a>
+										<div class="row">
+											<div class="col-md-12">
+												<a href="{{result.link}}">
+													<h3 class="ellipsis">{{result.title}}</h3>
+													<p class="description ellipsis">
+														{{result.snippet}}
+													</p>
+													<p class="link ellipsis">{{result.link}}</p>
+												</a>		
+											</div>	
+										</div>
 									</div>
 								</div>
 							</article>
@@ -79,9 +83,11 @@ include_once('functions.php');
 								<div class="search-results" id="search-results">
 									<div data-ng-repeat="result in searchCtl.directoryResults">
 										<h3>{{result.name}}</h3>
-										<div>{{result.job_position}}</div>
-										<a href="{{result.phone}}">{{result.phone}}</a>
-										<a href="{{result.email}}">{{result.email}}</a>
+										<p class="position">{{result.job_position}}</p>
+										<div class="btn-group directory-results" role="group">
+											<a class="btn btn-primary" href="tel:{{result.phone}}"><i class="fa fa-phone"></i> {{result.phone}}</a>
+											<a class="btn btn-success" href="mailto:{{result.email}}"><i class="fa fa-envelope"></i> {{result.email}}</a>
+										</div>
 									</div>
 								</div>
 								<div class="search-results" id="search-results">
