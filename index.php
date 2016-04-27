@@ -60,12 +60,22 @@ include_once('functions.php');
 					</div>
 					<div class="row" ng-cloak>
 						<div class="col-md-7">
+							<aside role="featured" data-ng-show="searchCtl.featuredResults">
+								<div class="featured-results" id="featured-results">
+									<h2>Featured Results</h2>
+									<div data-ng-repeat="result in searchCtl.featuredResults">
+										<a href="{{result.link}}">
+											<h3><i class="fa fa-star icon-star"></i> {{result.title}}</h3>	
+										</a>
+									</div>
+								</div>	
+							</aside>
 							<article role="main">
 								<div class="search-results" id="search-results">
 									<div data-ng-repeat="result in searchCtl.searchResults">
 										<div class="row">
 											<div class="col-md-12">
-												<a href="{{result.link}}">
+												<a ng-href="{{result.link}}">
 													<h3 class="ellipsis">{{result.title}}</h3>
 													<p class="description ellipsis">
 														{{result.snippet}}

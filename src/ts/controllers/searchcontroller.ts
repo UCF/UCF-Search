@@ -10,9 +10,11 @@ module SearchUCF.Controllers {
         searchService: Services.ISearchService;
 
         searchQuery: string;
+        searchString: string;
         startIndex: number;
 
         searchResults: any;
+        featuredResults: any;
         directoryResults: any;
         locationResults: any;
 
@@ -23,7 +25,7 @@ module SearchUCF.Controllers {
 
             this.scope.$watch('searchCtl.searchQuery', this.HandleInput);
 
-            if (this.location.path()) {
+            if (this.location.url()) {
                 var args = this.location.search();
                 this.searchQuery = args.q;
                 this.GetSearchResults();
@@ -32,6 +34,8 @@ module SearchUCF.Controllers {
         }
 
         GetSearchResults() {
+            this.ResetSearch();
+            
             this.searchService.GetGoogleResults(
                 this.searchQuery,
                 (data, status) => {
@@ -65,6 +69,9 @@ module SearchUCF.Controllers {
 
         SearchSuccessHandler(data, status) {
             this.searchResults = data.items;
+            if (data.promotions !== undefined) {
+                this.featuredResults = data.promotions;   
+            }
         }
 
         DirectorySuccessHandler(data, status) {
@@ -93,6 +100,11 @@ module SearchUCF.Controllers {
             if (controller.searchQuery) {
                 var args = controller.location.search();
                 args.q = controller.searchQuery;
+                args.cx = null;
+                args.key = null;
+                controller.location.search(args);
+            } else {
+                var args:any = {};
                 controller.location.search(args);
             }
 
@@ -103,6 +115,13 @@ module SearchUCF.Controllers {
                 }
 
             }
+        }
+        
+        private ResetSearch() {
+            this.searchResults = null;
+            this.featuredResults = null;
+            this.directoryResults = null;
+            this.locationResults = null;
         }
     }
 }
