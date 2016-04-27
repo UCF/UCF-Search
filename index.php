@@ -9,6 +9,8 @@ include_once('functions.php');
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>UCF Search</title>
+		<link rel="stylesheet" href="//cloud.typography.com/730568/757444/css/fonts.css" type="text/css" media="all">
+		<link rel="stylesheet" id="font-awesome-min-css" href="//wwwdev.smca.ucf.edu/wp-content/themes/Main-Site-Theme/static/fonts/font-awesome/css/font-awesome.min.css" type="text/css" media="all">
 		<link href="static/css/style.min.css" rel="stylesheet">
 		<script type="text/javascript" id="ucfhb-script" src="//universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
 		<script type="text/javascript">
@@ -59,6 +61,15 @@ include_once('functions.php');
 						<div class="col-md-7">
 							<article role="main">
 								<div class="search-results" id="search-results">
+									<h2 class="all-ucf-results-header">
+										<i class="icon-globe"></i> All UCF Results
+										<span data-ng-show="searchCtl.searchResults">
+											10 of 34,700 results for &nbsp;<span class="search-query">&ldquo;{{searchCtl.searchQuery}}&rdquo;</span>
+										</span>
+									</h2>
+									<div data-ng-if="searchCtl.searchResults == 0">
+										<h3>No results found for {{searchCtl.searchQuery}}</h3>
+									</div>
 									<div data-ng-repeat="result in searchCtl.searchResults">
 										<a href="{{result.link}}">
 											<h3 class="ellipsis">{{result.title}}</h3>
@@ -73,17 +84,19 @@ include_once('functions.php');
 						</div>
 						<div class="col-md-3">
 							<article>
-								<div class="search-results" id="search-results">
-									<div data-ng-repeat="result in searchCtl.directoryResults">
+								<h2><i class="icon-user"></i> People Directory</h2>
+								<div class="directory-search-results">
+									<div class="person" data-ng-repeat="result in searchCtl.directoryResults">
 										<h3>{{result.name}}</h3>
-										<div>{{result.job_position}}</div>
+										<span>{{result.job_position}}</span>
 										<a href="{{result.phone}}">{{result.phone}}</a>
 										<a href="{{result.email}}">{{result.email}}</a>
 									</div>
 								</div>
-								<div class="search-results" id="search-results">
+								<h2><i class="icon-map-marker"></i> Locations</h2>
+								<div class="search-results">
 									<div data-ng-repeat="result in searchCtl.locationResults">
-										<h3>{{result.link}}</h3>
+										<h3 data-ng-if="result.link" ng-bind-html="result.link | asHtml" class="ng-binding ng-scope"></h3>
 									</div>
 								</div>
 							</article>
