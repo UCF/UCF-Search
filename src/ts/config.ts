@@ -7,5 +7,6 @@ module SearchUCF {
         static LOCATIONS_SEARCH_URL:string = window.CONFIG.LOCATIONS_SEARCH_URL;
         static GSS_KEY:string = window.CONFIG.GSS_KEY;
         static GOOGLE_API_KEY:string = window.CONFIG.GOOGLE_API_KEY; 
+        static SEARCH_SERVICE_RESULT_LIMIT:number = window.CONFIG.SEARCH_SERVICE_RESULT_LIMIT;
     }
 }

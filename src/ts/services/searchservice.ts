@@ -2,14 +2,11 @@
 module SearchUCF.Services {
     import Config = SearchUCF.Config;
     
-    export enum SearchType {
-        GOOGLE,
-        DIRECTORY,
-        LOCATION
-    }
-    
     export interface ISearchService {
-        GetSearchResults(query: string, type: SearchUCF.Services.SearchType, successCallback: Function, errorCallback: Function);
+        GetGoogleResults(search: string, successCallback: Function, errorCallback: Function);
+        GetDirectoryResults(search: string, successCallback: Function, errorCallback: Function);
+        GetLocationResults(search: string, successCallback: Function, errorCallback: Function);
+        GetGenericResults(url: string, params: any, successCallback: Function, errorCallback: Function);
     }
     
     export class SearchService {
@@ -22,37 +19,57 @@ module SearchUCF.Services {
             this.location = $location;
         }
         
-        GetSearchResults(query: string, type: SearchUCF.Services.SearchType, successCallback: Function, errorCallback: Function) {
-            switch(type) {
-                case SearchUCF.Services.SearchType.GOOGLE:
-                    var qs = this.location.search();
-                    qs.cx = Config.GSS_KEY;
-                    qs.key = Config.GOOGLE_API_KEY;
-                    qs.q = query;
-                    this.http.get(Config.GOOGLE_SEARCH_API, { params: qs })
-                        .success((data) => { 
-                            successCallback(data); 
-                        }).error((error) => {
-                            errorCallback(error)
-                        });
-                    break;
-                case SearchUCF.Services.SearchType.DIRECTORY:
-                    this.http.get(Config.SEARCH_SERVICE_URL + '?search=' + query)
-                        .success((data) => {
-                            successCallback(data);
-                        }).error((error) => {
-                            errorCallback(error);
-                        });
-                    break;
-                case SearchUCF.Services.SearchType.LOCATION:
-                    this.http.get(Config.LOCATIONS_SEARCH_URL + '?q=' + query)
-                        .success((data) => {
-                            successCallback(data);
-                        }).error((error) => {
-                            errorCallback(error);
-                        });
-                    break;
-            }
+        private GetSearchResults(query: any) {
+            this.http.get(query.url, { params: query.params })
+                .success((data, status) => {
+                    query.success(data, status);
+                }).error((error, code) => {
+                    query.error(error, code); 
+                });
+        }
+        
+        GetGoogleResults(search: string, successCallback: Function, errorCallback: Function) {
+            var args = this.location.search();
+            args.cx = Config.GSS_KEY;
+            args.key = Config.GOOGLE_API_KEY;
+            this.GetSearchResults({
+                params: args,
+                success: successCallback,
+                error: errorCallback,
+                url: Config.GOOGLE_SEARCH_API
+            });
+        }
+        
+        GetDirectoryResults(search: string, successCallback: Function, errorCallback: Function) {
+            this.GetSearchResults({
+                params: {
+                    search: search,
+                    limit: Config.SEARCH_SERVICE_RESULT_LIMIT
+                },
+                success: successCallback,
+                error: errorCallback,
+                url: Config.SEARCH_SERVICE_URL
+            });
+        }
+        
+        GetLocationResults(search: string, successCallback: Function, errorCallback: Function) {
+            this.GetSearchResults({
+                params: {
+                    q: search
+                },
+                success: successCallback,
+                error: errorCallback,
+                url: Config.LOCATIONS_SEARCH_URL
+            });
+        }
+        
+        GetGenericResults(url: string, params: any, successCallback: Function, errorCallback: Function) {
+            this.GetSearchResults({
+                params: params,
+                success: successCallback,
+                error: errorCallback,
+                url: url
+            });
         }
     }
 }

@@ -8,6 +8,7 @@ include_once('functions.php');
 		<meta charset="utf-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<base href="~">
 		<title>UCF Search</title>
 		<link rel="stylesheet" href="//cloud.typography.com/730568/757444/css/fonts.css" type="text/css" media="all">
 		<link rel="stylesheet" id="font-awesome-min-css" href="//wwwdev.smca.ucf.edu/wp-content/themes/Main-Site-Theme/static/fonts/font-awesome/css/font-awesome.min.css" type="text/css" media="all">
@@ -19,7 +20,8 @@ include_once('functions.php');
 				SEARCH_SERVICE_URL: '<?php echo SEARCH_SERVICE_URL; ?>',
 				LOCATIONS_SEARCH_URL: '<?php echo LOCATIONS_SEARCH_URL; ?>',
 				GSS_KEY: '<?php echo GSS_ID; ?>',
-				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>'
+				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>',
+				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>
 			};
 		</script>
 	</head>
@@ -59,6 +61,17 @@ include_once('functions.php');
 					</div>
 					<div class="row" ng-cloak>
 						<div class="col-md-7">
+							<aside role="featured" data-ng-show="searchCtl.featuredResults">
+								<div class="featured-results" id="featured-results">
+									<h2>Featured Results</h2>
+									<div data-ng-repeat="result in searchCtl.featuredResults">
+										<a href="{{result.link}}">
+											<h3><i class="fa fa-star icon-star"></i> {{result.title}}</h3>
+										</a>
+									</div>
+								</div>
+								<hr>
+							</aside>
 							<article role="main">
 								<div class="search-results" id="search-results">
 									<h2 class="all-ucf-results-header">
@@ -70,31 +83,39 @@ include_once('functions.php');
 									<div data-ng-if="searchCtl.searchResults == 0">
 										<h3>No results found for {{searchCtl.searchQuery}}</h3>
 									</div>
+									<div class="alert alert-danger" ng-show="searchCtl.searchError">
+										<p>There was an error retrieving search results.</p>
+									</div>
 									<div data-ng-repeat="result in searchCtl.searchResults">
-										<a href="{{result.link}}">
-											<h3 class="ellipsis">{{result.title}}</h3>
-											<p class="description ellipsis">
-												{{result.snippet}}
-											</p>
-											<p class="link ellipsis">{{result.link}}</p>
-										</a>
+										<div class="row">
+											<div class="col-md-12">
+												<a ng-href="{{result.link}}">
+													<h3 class="ellipsis">{{result.title}}</h3>
+													<p class="description ellipsis">
+														{{result.snippet}}
+													</p>
+													<p class="link ellipsis">{{result.link}}</p>
+												</a>
+											</div>
+										</div>
 									</div>
 								</div>
 							</article>
 						</div>
 						<div class="col-md-3">
 							<article>
+
 								<h2><i class="icon-user"></i> People Directory</h2>
-								<div class="directory-search-results">
+								<div class="directory-results" id="directory-results">
 									<div class="person" data-ng-repeat="result in searchCtl.directoryResults">
 										<h3>{{result.name}}</h3>
-										<span>{{result.job_position}}</span>
-										<a href="{{result.phone}}">{{result.phone}}</a>
-										<a href="{{result.email}}">{{result.email}}</a>
+										<p class="position">{{result.job_position}}</p>
+										<a href="tel:{{result.phone}}" ng-show="result.phone"><i class="fa fa-phone"></i> {{result.phone}}</a><br>
+										<a href="mailto:{{result.email}}" ng-show="result.email"><i class="fa fa-envelope"></i> {{result.email}}</a>
 									</div>
 								</div>
 								<h2><i class="icon-map-marker"></i> Locations</h2>
-								<div class="search-results">
+								<div class="location-results" id="location-results">
 									<div data-ng-repeat="result in searchCtl.locationResults">
 										<h3 data-ng-if="result.link" ng-bind-html="result.link | asHtml" class="ng-binding ng-scope"></h3>
 									</div>
