@@ -11,7 +11,8 @@
   o,
   a,
   span,
-  .search-help {
+  .search-help,
+  .position {
     font-family: 'Gotham SSm 2r', 'Gotham SSm A', 'Gotham SSm B';
   }
 
@@ -25,7 +26,7 @@
     font-style: normal;
     font-weight: 400;
     margin: 10px 0;
-    padding-left: 10px;
+    padding-left: 5px;
     padding-bottom: 10px;
   }
 
@@ -151,20 +152,27 @@
     }
   }
 
-  .directory-search-results {
+  .directory-results {
     margin-left: 10px;
     margin-top: 20px;
     margin-bottom: 30px;
 
     .person {
-      margin-bottom: 25px;
+      margin-bottom: 35px;
+
+      h3 {
+        margin-bottom: 5px;
+      }
 
       .position {
         color: #888;
+        font-size: 14px;
       }
 
       a {
         color: #08c;
+        display: block;
+        margin-bottom: 5px;
       }
     }
   }

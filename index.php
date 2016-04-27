@@ -112,7 +112,7 @@ include_once('functions.php');
 									<div class="person" data-ng-repeat="result in searchCtl.directoryResults">
 										<h3>{{result.name}}</h3>
 										<p class="position">{{result.job_position}}</p>
-										<a href="tel:{{result.phone}}" ng-show="result.phone"><i class="fa fa-phone"></i> {{result.phone}}</a><br>
+										<a href="tel:{{result.phone}}" ng-show="result.phone"><i class="fa fa-phone"></i> {{result.phone}}</a>
 										<a href="mailto:{{result.email}}" ng-show="result.email"><i class="fa fa-envelope"></i> {{result.email}}</a>
 									</div>
 								</div>
