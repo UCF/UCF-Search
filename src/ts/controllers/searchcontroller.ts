@@ -27,8 +27,10 @@ module SearchUCF.Controllers {
 
             if (this.location.url()) {
                 var args = this.location.search();
-                this.searchQuery = args.q;
-                this.GetSearchResults();
+                if (this.searchQuery) {
+                    this.searchQuery = args.q;
+                    this.GetSearchResults();   
+                }
             }
 
         }
@@ -109,8 +111,7 @@ module SearchUCF.Controllers {
             }
 
             if (controller.GetSearchResults !== undefined) {
-
-                if (newValue !== oldValue) {
+                if (newValue !== oldValue && newValue) {
                     controller.GetSearchResults();
                 }
 
