@@ -8,6 +8,7 @@ include_once('functions.php');
 		<meta charset="utf-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<base href="~">
 		<title>UCF Search</title>
 		<link href="static/css/style.min.css" rel="stylesheet">
 		<script type="text/javascript" id="ucfhb-script" src="//universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>

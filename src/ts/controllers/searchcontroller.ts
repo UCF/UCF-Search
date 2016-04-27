@@ -10,6 +10,7 @@ module SearchUCF.Controllers {
         searchService: Services.ISearchService;
 
         searchQuery: string;
+        startIndex: number;
 
         searchResults: any;
         directoryResults: any;
@@ -22,40 +23,55 @@ module SearchUCF.Controllers {
 
             this.scope.$watch('searchCtl.searchQuery', this.HandleInput);
 
+            if (this.location.path()) {
+                var args = this.location.search();
+                this.searchQuery = args.q;
+                this.GetSearchResults();
+            }
+
         }
 
         GetSearchResults() {
-            this.searchService.GetSearchResults(
-                this.searchQuery,
-                Services.SearchType.GOOGLE,
-                (data, status) => {
+            var googleSearch = new SearchUCF.Searches.GoogleSearch({
+                params: {
+                    q: this.searchQuery
+                },
+                success: (data, status) => {
                     this.SearchSuccessHandler(data, status);
                 },
-                (error) => {
+                error: (error) => {
                     this.SearchErrorHandler(error);
                 }
-            );
-
+            }).combineQueryArgs(this.location.search());
+            
+            this.searchService.GetSearchResults(googleSearch);
+            
             this.searchService.GetSearchResults(
-                this.searchQuery,
-                Services.SearchType.DIRECTORY,
-                (data, status) => {
-                    this.DirectorySuccessHandler(data, status);
-                },
-                (error) => {
-                    this.DirectoryErrorHandler(error);
-                }
+                new SearchUCF.Searches.DirectorySearch({
+                    params: {
+                        search: this.searchQuery
+                    },
+                    success: (data, status) => {
+                        this.DirectorySuccessHandler(data, status);
+                    },
+                    error: (error) => {
+                        this.DirectoryErrorHandler(error);
+                    }
+                })
             );
-
+            
             this.searchService.GetSearchResults(
-                this.searchQuery,
-                Services.SearchType.LOCATION,
-                (data, status) => {
-                    this.LocationSuccessHandler(data, status);
-                },
-                (error) => {
-                    this.LocationErrorHandler(error);
-                }
+                new SearchUCF.Searches.LocationSearch({
+                    params: {
+                        q: this.searchQuery
+                    },
+                    success: (data, status) => {
+                        this.LocationSuccessHandler(data, status);
+                    },
+                    error: (error) => {
+                        this.LocationErrorHandler(error);
+                    }
+                })
             );
         }
 
@@ -87,7 +103,10 @@ module SearchUCF.Controllers {
             var controller = scope.searchCtl;
 
             if (controller.searchQuery) {
-                controller.location.path('q=' + controller.searchQuery);
+                var args = controller.location.search();
+                args.q = controller.searchQuery;
+                args.x = 'something else';
+                controller.location.search(args);
             }
 
             if (controller.GetSearchResults !== undefined) {
