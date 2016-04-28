@@ -37,7 +37,7 @@ include_once('functions.php');
 					</div>
 
 					<div class="row">
-						<div class="col-md-9">
+						<div class="col-md-7">
 							<fieldset class="search-form" role="search">
 								<legend class="sr-only">Search</legend>
 								<div class="search-form-inner">
@@ -65,20 +65,20 @@ include_once('functions.php');
 						<div class="col-md-7">
 							<aside role="featured" data-ng-show="searchCtl.featuredResults">
 								<div class="featured-results" id="featured-results">
-									<h2>Featured Results</h2>
+									<h2><i class="icon-star"></i> Featured Results</h2>
 									<div data-ng-repeat="result in searchCtl.featuredResults">
 										<a href="{{result.link}}">
-											<h3><i class="fa fa-star icon-star"></i> {{result.title}}</h3>
+											<h3>{{result.title}}</h3>
+											<p class="link">{{result.link}}</p>
 										</a>
 									</div>
 								</div>
-								<hr>
 							</aside>
 							<article role="main">
 								<div class="search-results" id="search-results">
 									<h2 class="all-ucf-results-header">
 										<i class="icon-globe"></i> All UCF Results
-										<span data-ng-show="searchCtl.searchResults">
+										<span data-ng-show="searchCtl.searchResults" class="results-found">
 											10 of 34,700 results for &nbsp;<span class="search-query">&ldquo;{{searchCtl.searchQuery}}&rdquo;</span>
 										</span>
 									</h2>
@@ -109,12 +109,14 @@ include_once('functions.php');
 
 								<h2><i class="icon-user"></i> People Directory</h2>
 								<div class="directory-results" id="directory-results">
-									<div class="person" data-ng-repeat="result in searchCtl.directoryResults">
+									<div class="person" data-ng-repeat="result in searchCtl.directoryResults" ng-show="$index < 5">
 										<h3>{{result.name}}</h3>
 										<p class="position">{{result.job_position}}</p>
 										<a href="tel:{{result.phone}}" ng-show="result.phone"><i class="fa fa-phone"></i> {{result.phone}}</a>
 										<a href="mailto:{{result.email}}" ng-show="result.email"><i class="fa fa-envelope"></i> {{result.email}}</a>
 									</div>
+									<a href="http://www.ucf.edu/phonebook/?phonebook-search-query={{searchCtl.searchQuery}}" data-ng-show="searchCtl.directoryResults.length > 5"
+										class="view-more external" target="_blank">View more results <i class="icon-chevron-right"></i></a>
 								</div>
 								<h2><i class="icon-map-marker"></i> Locations</h2>
 								<div class="location-results" id="location-results">
