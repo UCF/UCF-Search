@@ -1,0 +1,13 @@
+# UCF-Search
+Single page Angular application for fetching and displaying search results.
+
+## Dependencies
+* node v0.10.22+
+* gulp v3.9.0+
+* Other dependencies installed via `gulp default` command.
+
+## Development Setup
+1. Pull down repository using git or by downloading an unzipping.
+2. Install node dependencies by browsing to the root directory of the project and running `npm install`.
+3. Install typings and compile artifacts by running `gulp default`.
+4. During development, have gulp watch for file changes by running `gulp watch`.
