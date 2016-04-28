@@ -28,8 +28,8 @@ include_once('functions.php');
 	<body>
 		<div class="container">
 			<?php include_once('header.php'); ?>
-			<div class="page-content" data-ng-app="SearchUCFApp">
-				<div data-ng-controller="SearchController as searchCtl">
+			<div class="page-content" ng-app="SearchUCFApp">
+				<div ng-controller="SearchController as searchCtl">
 					<div class="row">
 						<div class="col-md-12" id="page_title">
 							<h1 class="col-md-9">Search UCF</h1>
@@ -44,8 +44,8 @@ include_once('functions.php');
 									<label for="search-query" class="sr-only">Search UCF</label>
 									<input id="search-query" type="text" autocomplete="off" data-provide="typeahead"
 										name="search-query" class="span9 search-field" placeholder="Search UCF"
-										data-ng-model-options="{ debounce: 300 }"
-										data-ng-model="searchCtl.searchQuery">
+										ng-model-options="{ debounce: 300 }"
+										ng-model="searchCtl.searchQuery">
 									<input id="offset" type="hidden" value="0" data-offset-count="100">
 									<input id="search-default" name="search-default" type="hidden" value="1">
 									<button class="btn btn-link" type="submit">Search</button>
@@ -55,18 +55,18 @@ include_once('functions.php');
 					</div>
 
 					<div class="row" ng-cloak>
-						<div class="col-md-9">
-							<p data-ng-show="!searchCtl.searchQuery || searchCtl.searchQuery.length <= 2">
+						<div class="col-md-7">
+							<p ng-show="!searchCtl.searchQuery || searchCtl.searchQuery.length < 3">
 								Enter at least three charaters.
 							</p>
 						</div>
 					</div>
-					<div class="row" ng-cloak>
+					<div class="row" ng-cloak ng-show="searchCtl.searchQuery.length > 2">
 						<div class="col-md-7">
-							<aside role="featured" data-ng-show="searchCtl.featuredResults">
+							<aside role="featured" ng-show="searchCtl.featuredResults">
 								<div class="featured-results" id="featured-results">
 									<h2><i class="icon-star"></i> Featured Results</h2>
-									<div data-ng-repeat="result in searchCtl.featuredResults">
+									<div ng-repeat="result in searchCtl.featuredResults">
 										<a href="{{result.link}}">
 											<h3>{{result.title}}</h3>
 											<p class="link">{{result.link}}</p>
@@ -78,17 +78,18 @@ include_once('functions.php');
 								<div class="search-results" id="search-results">
 									<h2 class="all-ucf-results-header">
 										<i class="icon-globe"></i> All UCF Results
-										<span data-ng-show="searchCtl.searchResults" class="results-found">
-											10 of 34,700 results for &nbsp;<span class="search-query">&ldquo;{{searchCtl.searchQuery}}&rdquo;</span>
+										<span ng-show="searchCtl.searchResults" class="results-found">
+											{{searchCtl.startIndex}} - {{searchCtl.endIndex}} of {{searchCtl.resultCount}} results for&nbsp;<span class="search-query">&ldquo;{{searchCtl.searchQuery}}&rdquo;</span>
 										</span>
 									</h2>
-									<div data-ng-if="searchCtl.searchResults == 0">
-										<h3>No results found for {{searchCtl.searchQuery}}</h3>
+									<div ng-hide="searchCtl.resultCount" class="loading"><i class="fa fa-spinner fa-spin fa-fw"></i> Loading UCF Search Results</div>
+									<div ng-show="searchCtl.resultCount == 0" class="no-results">
+										No results found for &ldquo;{{searchCtl.searchQuery}}&rdquo;
 									</div>
 									<div class="alert alert-danger" ng-show="searchCtl.searchError">
 										<p>There was an error retrieving search results.</p>
 									</div>
-									<div data-ng-repeat="result in searchCtl.searchResults">
+									<div ng-repeat="result in searchCtl.searchResults">
 										<div class="row">
 											<div class="col-md-12">
 												<a ng-href="{{result.link}}">
@@ -104,24 +105,33 @@ include_once('functions.php');
 								</div>
 							</article>
 						</div>
-						<div class="col-md-3">
+						<div class="col-md-3" ng-cloak ng-show="searchCtl.searchQuery.length > 2">
 							<article>
-
 								<h2><i class="icon-user"></i> People Directory</h2>
+								<div ng-hide="searchCtl.directoryResultCount || searchCtl.directoryResultCount == 0" class="loading">
+									<i class="fa fa-spinner fa-spin fa-fw"></i> Loading Results
+								</div>
+								<div ng-show="searchCtl.directoryResultCount == 0" class="no-results">
+									No results found for &ldquo;{{searchCtl.searchQuery}}&rdquo;
+								</div>
 								<div class="directory-results" id="directory-results">
-									<div class="person" data-ng-repeat="result in searchCtl.directoryResults" ng-show="$index < 5">
+									<div class="person" ng-repeat="result in searchCtl.directoryResults" ng-show="$index < 5">
 										<h3>{{result.name}}</h3>
 										<p class="position">{{result.job_position}}</p>
 										<a href="tel:{{result.phone}}" ng-show="result.phone"><i class="fa fa-phone"></i> {{result.phone}}</a>
 										<a href="mailto:{{result.email}}" ng-show="result.email"><i class="fa fa-envelope"></i> {{result.email}}</a>
 									</div>
-									<a href="http://www.ucf.edu/phonebook/?phonebook-search-query={{searchCtl.searchQuery}}" data-ng-show="searchCtl.directoryResults.length > 5"
+									<a href="http://www.ucf.edu/phonebook/?phonebook-search-query={{searchCtl.searchQuery}}" ng-show="searchCtl.directoryResults.length > 5"
 										class="view-more external" target="_blank">View more results <i class="icon-chevron-right"></i></a>
 								</div>
 								<h2><i class="icon-map-marker"></i> Locations</h2>
+								<div ng-hide="searchCtl.locationResultCount || searchCtl.locationResultCount == 0" class="loading"><i class="fa fa-spinner fa-spin fa-fw"></i> Loading Results</div>
+								<div ng-show="searchCtl.locationResultCount == 0" class="no-results">
+									No results found for &ldquo;{{searchCtl.searchQuery}}&rdquo;
+								</div>
 								<div class="location-results" id="location-results">
-									<div data-ng-repeat="result in searchCtl.locationResults">
-										<h3 data-ng-if="result.link" ng-bind-html="result.link | asHtml" class="ng-binding ng-scope"></h3>
+									<div ng-repeat="result in searchCtl.locationResults">
+										<h3 ng-if="result.link" ng-bind-html="result.link | asHtml" class="ng-binding ng-scope"></h3>
 									</div>
 								</div>
 							</article>

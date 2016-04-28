@@ -14,6 +14,7 @@ module SearchUCF.Controllers {
         searchQuery: string;
         searchString: string;
         startIndex: number;
+        endIndex: number;
 
         searchResults: any;
         featuredResults: any;
@@ -25,6 +26,8 @@ module SearchUCF.Controllers {
         locationError: boolean = false;
 
         resultCount: number;
+        directoryResultCount: number;
+        locationResultCount: number;
 
         constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService) {
             this.scope = $scope;
@@ -43,6 +46,10 @@ module SearchUCF.Controllers {
         }
 
         GetSearchResults() {
+            this.resultCount = undefined;
+            this.directoryResultCount = undefined;
+            this.locationResultCount = undefined;
+
             this.searchService.GetGoogleResults(
                 this.searchQuery,
                 (data, status) => {
@@ -79,18 +86,27 @@ module SearchUCF.Controllers {
                 this.searchError = true;
                 return;
             }
-
+            console.log(data);
+            this.startIndex = data.queries.request[0].startIndex;
+            this.endIndex = data.queries.request[0].count + this.startIndex - 1;
+            this.resultCount = data.searchInformation.totalResults;
             this.searchResults = data.items;
+
             if (data.promotions !== undefined) {
                 this.featuredResults = data.promotions;
             }
         }
 
         DirectorySuccessHandler(data, status) {
+            console.log(data);
+            this.directoryResultCount = data.resultCount;
             this.directoryResults = data.results;
         }
 
         LocationSuccessHandler(data, status) {
+            console.log("Location: ");
+            console.log(data);
+            this.locationResultCount = data.results.locations.length;
             this.locationResults = data.results.locations;
         }
 
