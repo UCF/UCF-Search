@@ -109,22 +109,22 @@ include_once('functions.php');
 								<loading ng-hide="searchCtl.directoryResultCount || searchCtl.directoryResultCount == 0"></loading>
 								<no-results ng-show="searchCtl.directoryResultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
 								<div class="directory-results" id="directory-results">
-									<div class="person" ng-repeat="result in searchCtl.directoryResults" ng-show="$index < 5">
+									<div class="person" ng-repeat="result in searchCtl.directoryResults | limitTo: 5">
 										<h3>{{result.name}}</h3>
 										<p class="position">{{result.job_position}}</p>
 										<a href="tel:{{result.phone}}" ng-show="result.phone"><i class="fa fa-phone"></i> {{result.phone}}</a>
 										<a href="mailto:{{result.email}}" ng-show="result.email"><i class="fa fa-envelope"></i> {{result.email}}</a>
 									</div>
-									<a href="http://www.ucf.edu/phonebook/?phonebook-search-query={{searchCtl.searchQuery}}" ng-show="searchCtl.directoryResults.length > 5"
-										class="view-more external" target="_blank">View more results <i class="icon-chevron-right"></i></a>
+									<more-results link="http://www.ucf.edu/phonebook/?phonebook-search-query={{searchCtl.searchQuery}}" ng-show="searchCtl.directoryResults.length > 5"></more-results>
 								</div>
 								<h2><i class="icon-map-marker"></i> Locations</h2>
 								<loading ng-hide="searchCtl.locationResultCount || searchCtl.locationResultCount == 0"></loading>
 								<no-results ng-show="searchCtl.locationResultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
 								<div class="location-results" id="location-results">
-									<div ng-repeat="result in searchCtl.locationResults">
+									<div ng-repeat="result in searchCtl.locationResults | limitTo: 5">
 										<h3 ng-if="result.link" ng-bind-html="result.link | asHtml" class="ng-binding ng-scope"></h3>
 									</div>
+									<more-results link="http://map.ucf.edu/search/?q={{searchCtl.searchQuery}}" ng-show="searchCtl.locationResults.length > 5"></more-results>
 								</div>
 							</article>
 						</div>

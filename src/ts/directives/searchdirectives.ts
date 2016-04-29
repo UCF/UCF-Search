@@ -21,4 +21,15 @@ module SearchUCF.Directives {
         }
     }
 
+    export function MoreResultsDirective(): ng.IDirective {
+        return {
+            restrict: 'E',
+            replace: true,
+            scope: {
+                link: '@'
+            },
+            templateUrl: 'static/templates/more-results.html'
+        }
+    }
+
 }
