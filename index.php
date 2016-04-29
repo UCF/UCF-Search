@@ -38,94 +38,21 @@ include_once('functions.php');
 
 					<div class="row">
 						<div class="col-md-7">
-							<fieldset class="search-form" role="search">
-								<legend class="sr-only">Search</legend>
-								<div class="search-form-inner">
-									<label for="search-query" class="sr-only">Search UCF</label>
-									<input id="search-query" type="text" autocomplete="off" data-provide="typeahead"
-										name="search-query" class="span9 search-field" placeholder="Search UCF"
-										ng-model-options="{ debounce: 300 }"
-										ng-model="searchCtl.searchQuery">
-									<input id="offset" type="hidden" value="0" data-offset-count="100">
-									<input id="search-default" name="search-default" type="hidden" value="1">
-									<button class="btn btn-link" type="submit">Search</button>
-								</div>
-							</fieldset>
+							<search-form></search-form>
 						</div>
 					</div>
 
-					<div class="row" ng-cloak>
-						<div class="col-md-7">
-							<p ng-show="!searchCtl.searchQuery || searchCtl.searchQuery.length < 3">
-								Enter at least three charaters.
-							</p>
-						</div>
-					</div>
 					<div class="row" ng-cloak ng-show="searchCtl.searchQuery.length > 2">
 						<div class="col-md-7">
-							<aside role="featured" ng-show="searchCtl.featuredResults">
-								<div class="featured-results" id="featured-results">
-									<h2><i class="icon-star"></i> Featured Results</h2>
-									<div ng-repeat="result in searchCtl.featuredResults">
-										<a href="{{result.link}}">
-											<h3>{{result.title}}</h3>
-											<p class="link">{{result.link}}</p>
-										</a>
-									</div>
-								</div>
-							</aside>
+							<featured-results></featured-results>
 							<article role="main">
-								<div class="search-results" id="search-results">
-									<h2 class="all-ucf-results-header">
-										<i class="icon-globe"></i> All UCF Results
-										<span ng-show="searchCtl.searchResults" class="results-found">
-											{{searchCtl.startIndex}} - {{searchCtl.endIndex}} of {{searchCtl.resultCount}} results for&nbsp;<span class="search-query">&ldquo;{{searchCtl.searchQuery}}&rdquo;</span>
-										</span>
-									</h2>
-									<loading ng-hide="searchCtl.resultCount"></loading>
-									<no-results ng-show="searchCtl.resultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
-									<div class="alert alert-danger" ng-show="searchCtl.searchError">
-										<p>There was an error retrieving search results.</p>
-									</div>
-									<div ng-repeat="result in searchCtl.searchResults">
-										<div class="row">
-											<div class="col-md-12">
-												<a ng-href="{{result.link}}">
-													<h3 class="ellipsis">{{result.title}}</h3>
-													<p class="description ellipsis">
-														{{result.snippet}}
-													</p>
-													<p class="link ellipsis">{{result.link}}</p>
-												</a>
-											</div>
-										</div>
-									</div>
-								</div>
+								<search-results></search-results>
 							</article>
 						</div>
 						<div class="col-md-3" ng-cloak ng-show="searchCtl.searchQuery.length > 2">
 							<article>
-								<h2><i class="icon-user"></i> People Directory</h2>
-								<loading ng-hide="searchCtl.directoryResultCount || searchCtl.directoryResultCount == 0"></loading>
-								<no-results ng-show="searchCtl.directoryResultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
-								<div class="directory-results" id="directory-results">
-									<div class="person" ng-repeat="result in searchCtl.directoryResults | limitTo: 5">
-										<h3>{{result.name}}</h3>
-										<p class="position">{{result.job_position}}</p>
-										<a href="tel:{{ result.phone | removeDashes }}" ng-show="result.phone"><i class="fa fa-phone"></i> {{result.phone}}</a>
-										<a href="mailto:{{result.email}}" ng-show="result.email"><i class="fa fa-envelope"></i> {{result.email}}</a>
-									</div>
-									<more-results link="http://www.ucf.edu/phonebook/?phonebook-search-query={{searchCtl.searchQuery}}" ng-show="searchCtl.directoryResults.length > 5"></more-results>
-								</div>
-								<h2><i class="icon-map-marker"></i> Locations</h2>
-								<loading ng-hide="searchCtl.locationResultCount || searchCtl.locationResultCount == 0"></loading>
-								<no-results ng-show="searchCtl.locationResultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
-								<div class="location-results" id="location-results">
-									<div ng-repeat="result in searchCtl.locationResults | limitTo: 5">
-										<h3 ng-if="result.link" ng-bind-html="result.link | asHtml" class="ng-binding ng-scope"></h3>
-									</div>
-									<more-results link="http://map.ucf.edu/search/?q={{searchCtl.searchQuery}}" ng-show="searchCtl.locationResults.length > 5"></more-results>
-								</div>
+								<directory-results></directory-results>
+								<location-results></location-results>
 							</article>
 						</div>
 					</div>

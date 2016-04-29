@@ -8,10 +8,16 @@ angular.module('SearchUCFApp').service('SearchService', SearchUCF.Services.Searc
 angular.module('SearchUCFApp').controller('SearchController', SearchUCF.Controllers.SearchController);
 
 // Directives
+angular.module('SearchUCFApp').directive('searchForm', SearchUCF.Directives.SearchFormDirective);
+angular.module('SearchUCFApp').directive('featuredResults', SearchUCF.Directives.FeaturedResultsDirective);
+angular.module('SearchUCFApp').directive('searchResults', SearchUCF.Directives.SearchResultsDirective);
+angular.module('SearchUCFApp').directive('directoryResults', SearchUCF.Directives.DirectoryResultsDirective);
+angular.module('SearchUCFApp').directive('locationResults', SearchUCF.Directives.LocationResultsDirective);
+
 angular.module('SearchUCFApp').directive('loading', SearchUCF.Directives.LoadingDirective);
 angular.module('SearchUCFApp').directive('noResults', SearchUCF.Directives.NoResultsDirective);
 angular.module('SearchUCFApp').directive('moreResults', SearchUCF.Directives.MoreResultsDirective);
 
 // Filters
-angular.module('SearchUCFApp').filter('asHtml', SearchUCF.Filters.asHtml);
+angular.module('SearchUCFApp').filter('formatLocation', SearchUCF.Filters.formatLocation);
 angular.module('SearchUCFApp').filter('removeDashes', SearchUCF.Filters.removeDashes);

@@ -1,0 +1,27 @@
+<div class="search-results" id="search-results">
+	<h2 class="all-ucf-results-header">
+		<i class="icon-globe"></i> All UCF Results
+		<span ng-show="searchCtl.searchResults" class="results-found">
+			{{searchCtl.startIndex}} - {{searchCtl.endIndex}} of {{searchCtl.resultCount}} results for&nbsp;
+			<span class="search-query">&ldquo;{{searchCtl.searchQuery}}&rdquo;</span>
+		</span>
+	</h2>
+	<loading ng-hide="searchCtl.resultCount"></loading>
+	<no-results ng-show="searchCtl.resultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
+	<div class="alert alert-danger" ng-show="searchCtl.searchError">
+		<p>There was an error retrieving search results.</p>
+	</div>
+	<div ng-repeat="result in searchCtl.searchResults">
+		<div class="row">
+			<div class="col-md-12">
+				<a ng-href="{{result.link}}">
+					<h3 class="ellipsis">{{result.title}}</h3>
+					<p class="description ellipsis">
+						{{result.snippet}}
+					</p>
+					<p class="link ellipsis">{{result.link}}</p>
+				</a>
+			</div>
+		</div>
+	</div>
+</div>

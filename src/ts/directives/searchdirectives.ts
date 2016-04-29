@@ -2,6 +2,46 @@
 
 module SearchUCF.Directives {
 
+    export function SearchFormDirective(): ng.IDirective {
+        return {
+            restrict: 'E',
+            replace: true,
+            templateUrl: 'static/templates/search-form.html'
+        }
+    }
+
+    export function FeaturedResultsDirective(): ng.IDirective {
+        return {
+            restrict: 'E',
+            replace: true,
+            templateUrl: 'static/templates/featured-results.html'
+        }
+    }
+
+    export function SearchResultsDirective(): ng.IDirective {
+        return {
+            restrict: 'E',
+            replace: true,
+            templateUrl: 'static/templates/search-results.html'
+        }
+    }
+
+    export function DirectoryResultsDirective(): ng.IDirective {
+        return {
+            restrict: 'E',
+            replace: true,
+            templateUrl: 'static/templates/directory-results.html'
+        }
+    }
+
+    export function LocationResultsDirective(): ng.IDirective {
+        return {
+            restrict: 'E',
+            replace: true,
+            templateUrl: 'static/templates/location-results.html'
+        }
+    }
+
     export function LoadingDirective():ng.IDirective {
         return {
             restrict: 'E',

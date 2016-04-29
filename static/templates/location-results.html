@@ -1,0 +1,11 @@
+<div id="location-results">
+	<h2><i class="icon-map-marker"></i> Locations</h2>
+	<loading ng-hide="searchCtl.locationResultCount || searchCtl.locationResultCount == 0"></loading>
+	<no-results ng-show="searchCtl.locationResultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
+	<div class="location-results">
+		<div ng-repeat="result in searchCtl.locationResults | limitTo: 5">
+			<h3 ng-if="result.link" ng-bind-html="result.link | formatLocation" class="ng-binding ng-scope"></h3>
+		</div>
+		<more-results link="http://map.ucf.edu/search/?q={{searchCtl.searchQuery}}" ng-show="searchCtl.locationResults.length > 5"></more-results>
+	</div>
+</div>

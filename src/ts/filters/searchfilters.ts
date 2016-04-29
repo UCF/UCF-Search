@@ -1,17 +1,25 @@
 /// <reference path="../app.d.ts" />
 module SearchUCF.Filters {
 
-    export function asHtml($sce : ng.ISCEService) {
+    export function formatLocation($sce : ng.ISCEService) {
         return (text: string) => {
-            return $sce.trustAsHtml(text);
+            if (text) {
+                return $sce.trustAsHtml(text.replace('/locations/', 'http://map.ucf.edu/locations/'));
+            } else {
+                return '';
+            }
         }
     }
 
-    asHtml.$inject = ["$sce"];
+    formatLocation.$inject = ["$sce"];
 
     export function removeDashes() {
         return (text: string) => {
-            return text.replace(/-/g,'');
+            if (text) {
+                return text.replace(/-/g, '');
+            } else {
+                return '';
+            }
         }
     }
 

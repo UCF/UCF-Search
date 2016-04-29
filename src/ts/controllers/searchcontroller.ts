@@ -3,6 +3,7 @@ module SearchUCF.Controllers {
 
     import Services = SearchUCF.Services;
 
+    // Search Controller
     export class SearchController {
 
         static $inject = ['$scope', '$location', 'SearchService'];
@@ -153,4 +154,5 @@ module SearchUCF.Controllers {
             this.locationError = false;
         }
     }
+
 }
