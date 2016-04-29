@@ -82,10 +82,8 @@ include_once('functions.php');
 											{{searchCtl.startIndex}} - {{searchCtl.endIndex}} of {{searchCtl.resultCount}} results for&nbsp;<span class="search-query">&ldquo;{{searchCtl.searchQuery}}&rdquo;</span>
 										</span>
 									</h2>
-									<div ng-hide="searchCtl.resultCount" class="loading"><i class="fa fa-spinner fa-spin fa-fw"></i> Loading UCF Search Results</div>
-									<div ng-show="searchCtl.resultCount == 0" class="no-results">
-										No results found for &ldquo;{{searchCtl.searchQuery}}&rdquo;
-									</div>
+									<loading ng-hide="searchCtl.resultCount"></loading>
+									<no-results ng-show="searchCtl.resultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
 									<div class="alert alert-danger" ng-show="searchCtl.searchError">
 										<p>There was an error retrieving search results.</p>
 									</div>
@@ -108,12 +106,8 @@ include_once('functions.php');
 						<div class="col-md-3" ng-cloak ng-show="searchCtl.searchQuery.length > 2">
 							<article>
 								<h2><i class="icon-user"></i> People Directory</h2>
-								<div ng-hide="searchCtl.directoryResultCount || searchCtl.directoryResultCount == 0" class="loading">
-									<i class="fa fa-spinner fa-spin fa-fw"></i> Loading Results
-								</div>
-								<div ng-show="searchCtl.directoryResultCount == 0" class="no-results">
-									No results found for &ldquo;{{searchCtl.searchQuery}}&rdquo;
-								</div>
+								<loading ng-hide="searchCtl.directoryResultCount || searchCtl.directoryResultCount == 0"></loading>
+								<no-results ng-show="searchCtl.directoryResultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
 								<div class="directory-results" id="directory-results">
 									<div class="person" ng-repeat="result in searchCtl.directoryResults" ng-show="$index < 5">
 										<h3>{{result.name}}</h3>
@@ -125,10 +119,8 @@ include_once('functions.php');
 										class="view-more external" target="_blank">View more results <i class="icon-chevron-right"></i></a>
 								</div>
 								<h2><i class="icon-map-marker"></i> Locations</h2>
-								<div ng-hide="searchCtl.locationResultCount || searchCtl.locationResultCount == 0" class="loading"><i class="fa fa-spinner fa-spin fa-fw"></i> Loading Results</div>
-								<div ng-show="searchCtl.locationResultCount == 0" class="no-results">
-									No results found for &ldquo;{{searchCtl.searchQuery}}&rdquo;
-								</div>
+								<loading ng-hide="searchCtl.locationResultCount || searchCtl.locationResultCount == 0"></loading>
+								<no-results ng-show="searchCtl.locationResultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
 								<div class="location-results" id="location-results">
 									<div ng-repeat="result in searchCtl.locationResults">
 										<h3 ng-if="result.link" ng-bind-html="result.link | asHtml" class="ng-binding ng-scope"></h3>

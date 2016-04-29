@@ -86,7 +86,6 @@ module SearchUCF.Controllers {
                 this.searchError = true;
                 return;
             }
-            console.log(data);
             this.startIndex = data.queries.request[0].startIndex;
             this.endIndex = data.queries.request[0].count + this.startIndex - 1;
             this.resultCount = data.searchInformation.totalResults;
@@ -98,14 +97,11 @@ module SearchUCF.Controllers {
         }
 
         DirectorySuccessHandler(data, status) {
-            console.log(data);
             this.directoryResultCount = data.resultCount;
             this.directoryResults = data.results;
         }
 
         LocationSuccessHandler(data, status) {
-            console.log("Location: ");
-            console.log(data);
             this.locationResultCount = data.results.locations.length;
             this.locationResults = data.results.locations;
         }
