@@ -112,7 +112,7 @@ include_once('functions.php');
 									<div class="person" ng-repeat="result in searchCtl.directoryResults | limitTo: 5">
 										<h3>{{result.name}}</h3>
 										<p class="position">{{result.job_position}}</p>
-										<a href="tel:{{result.phone}}" ng-show="result.phone"><i class="fa fa-phone"></i> {{result.phone}}</a>
+										<a href="tel:{{ result.phone | removeDashes }}" ng-show="result.phone"><i class="fa fa-phone"></i> {{result.phone}}</a>
 										<a href="mailto:{{result.email}}" ng-show="result.email"><i class="fa fa-envelope"></i> {{result.email}}</a>
 									</div>
 									<more-results link="http://www.ucf.edu/phonebook/?phonebook-search-query={{searchCtl.searchQuery}}" ng-show="searchCtl.directoryResults.length > 5"></more-results>

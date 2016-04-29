@@ -8,4 +8,11 @@ module SearchUCF.Filters {
     }
 
     asHtml.$inject = ["$sce"];
+
+    export function removeDashes() {
+        return (text: string) => {
+            return text.replace(/-/g,'');
+        }
+    }
+
 }
