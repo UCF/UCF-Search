@@ -1,4 +1,5 @@
-[ng-cloak], .ng-cloak {
+[ng-cloak],
+.ng-cloak {
   display: none !important;
 }
 
@@ -19,23 +20,23 @@
   }
 
   [class^="icon-"] {
-    color: #ffcc00;
+    color: $secondary-color;
   }
 
   h2 {
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid $light-gray;
     font-size: 20px;
     font-style: normal;
     font-weight: 400;
     margin: 10px 0;
-    padding-left: 10px;
     padding-bottom: 10px;
+    padding-left: 10px;
   }
 
   .ellipsis {
-    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .search-form {
@@ -56,14 +57,14 @@
       width: 60px;
       z-index: 3;
 
-      &:before {
-        color: #999;
+      &::before {
+        color: $dark-gray;
         content: '';
         display: block;
         font-family: 'FontAwesome';
         font-size: 28px;
-        left: 0;
         height: 50px;
+        left: 0;
         line-height: 50px;
         position: absolute;
         text-align: center;
@@ -76,8 +77,8 @@
       &:hover {
         text-decoration: none;
 
-        &:before {
-          color: #08C;
+        &::before {
+          color: $primary-color;
         }
       }
     }
@@ -94,18 +95,11 @@
     font-size: 16px;
     height: 50px;
     line-height: 50px;
-    text-indent: 10px;
     padding-right: 60px;
     position: relative;
+    text-indent: 10px;
     width: 100%;
     z-index: 2;
-  }
-
-  .search-field {
-    /* Move out of the field in ie8 because right padding isn't applied properly to push text */
-    box-sizing: content-box;
-    margin-right: 60px;
-    padding-right: 0;
   }
 
   .search-help {
@@ -113,14 +107,15 @@
   }
 
   .all-ucf-results-header {
-    span.results-found {
-      padding-top: 5px;
-    }
     span {
-      color: #888;
+      color: $dark-gray;
       float: right;
       font-size: 14px;
       font-weight: normal;
+
+      .results-found {
+        padding-top: 5px;
+      }
     }
   }
 
@@ -136,25 +131,25 @@
       &:active,
       &:focus,
       &:hover, {
-        color: #08c;
-        background-color: #eee;
+        background-color: $light-gray;
+        color: $primary-color;
         text-decoration: none;
       }
 
       h3 {
-        color: #08c;
+        color: $primary-color;
         font-style: normal;
         font-weight: 400;
         margin-top: 0;
       }
 
       .description {
-        color: #888;
+        color: $dark-gray;
         margin: 5px 0 0;
       }
 
       .link {
-        color: #ccc;
+        color: $medium-gray;
         margin: 0;
       }
     }
@@ -173,12 +168,12 @@
       }
 
       .position {
-        color: #888;
+        color: $dark-gray;
         font-size: 14px;
       }
 
       a {
-        color: #08c;
+        color: $primary-color;
         display: block;
         margin-bottom: 5px;
       }
@@ -194,13 +189,13 @@
 
   a.view-more,
   a.suggestion {
-    color: #888;
+    color: $dark-gray;
     display: inline;
     padding: 0;
 
     &:hover {
       background-color: #fff;
-      color: #08c;
+      color: $primary-color;
     }
   }
 
@@ -216,14 +211,4 @@
   .search-results a.view-more {
     margin-left: 10px;
   }
-}
-
-.pagination a {
-    color: #000 !important;
-    margin-left: 20px;
-    margin-right: 20px;
-}
-
-.pagination a:hover {
-    color: #08c !important;
 }
