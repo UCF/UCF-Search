@@ -87,20 +87,20 @@ module SearchUCF.Controllers {
             );
         }
         
-        prevPageHandler(e) {
+        prevPageHandler() {
             this.startIndex = this.prevPage[0].startIndex;
             this.location.search('start', this.startIndex);
             this.GetSearchResults();
         }
         
-        nextPageHandler(e) {
+        nextPageHandler() {
             this.startIndex = this.nextPage[0].startIndex;
             this.location.search('start', this.startIndex);
             this.GetSearchResults();
         }
         
         goToPageHandler(index) {
-            this.startIndex = ((index - 1) * 10) + 1; // Example for page 1: ((1 - 1 ) * 10) + 1 = 1;
+            this.startIndex = ((index - 1) * 10) + 1;
             this.location.search('start', this.startIndex);
             this.GetSearchResults();
         }
