@@ -99,8 +99,8 @@ module SearchUCF.Controllers {
             this.GetSearchResults();
         }
         
-        goToPageHandler(index) {
-            this.startIndex = ((index - 1) * 10) + 1;
+        goToPageHandler(pageNumber) {
+            this.startIndex = ((pageNumber - 1) * 10) + 1;
             this.location.search('start', this.startIndex);
             this.GetSearchResults();
         }
