@@ -4,7 +4,7 @@
 	<no-results ng-show="searchCtl.locationResultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
 	<div class="location-results">
 		<div ng-repeat="result in searchCtl.locationResults | limitTo: 5">
-			<h3 ng-if="result.link" ng-bind-html="result.link | formatLocation" class="ng-binding ng-scope"></h3>
+			<h3 ng-if="result.link" class="ng-binding ng-scope"><a href="{{ result.profile_link | formatLocation }}">{{ result.title }}</a></h3>
 		</div>
 		<more-results link="http://map.ucf.edu/search/?q={{searchCtl.searchQuery}}" ng-show="searchCtl.locationResults.length > 5"></more-results>
 	</div>

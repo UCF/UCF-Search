@@ -1,10 +1,12 @@
 /// <reference path="../app.d.ts" />
 module SearchUCF.Filters {
 
+    import Config = SearchUCF.Config;
+
     export function formatLocation($sce : ng.ISCEService) {
         return (text: string) => {
             if (text) {
-                return $sce.trustAsHtml(text.replace('/locations/', 'http://map.ucf.edu/locations/'));
+                return Config.LOCATIONS_ROOT_URL + text;
             } else {
                 return '';
             }
