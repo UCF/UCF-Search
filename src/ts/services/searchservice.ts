@@ -29,9 +29,22 @@ module SearchUCF.Services {
                     query.error(error, code);
                 });
         }
+        
+        private UpdateLocation(search: string) {
+            var args = this.location.search();
+            for(var arg in args) {
+                if (arg === 'cx' || arg === 'key') {
+                    args[arg] = null;
+                }
+            }
+            
+            this.location.search(args);
+            
+            return args;
+        }
 
         GetGoogleResults(search: string, successCallback: Function, errorCallback: Function) {
-            var args = this.location.search();
+            var args = this.UpdateLocation(search);
             args.cx = Config.GSS_KEY;
             args.key = Config.GOOGLE_API_KEY;
             this.GetSearchResults({

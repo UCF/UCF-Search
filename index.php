@@ -47,6 +47,7 @@ include_once('functions.php');
 							<featured-results></featured-results>
 							<article role="main">
 								<search-results></search-results>
+								<pagination></pagination>
 							</article>
 						</div>
 						<div class="col-md-3" ng-cloak ng-show="searchCtl.searchQuery.length > 2">

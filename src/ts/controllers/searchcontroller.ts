@@ -21,6 +21,11 @@ module SearchUCF.Controllers {
         featuredResults: any;
         directoryResults: any;
         locationResults: any;
+        
+        pages: Array<number>;
+        nextPage: any;
+        prevPage: any;
+        currentPage: number;
 
         searchError: boolean = false;
         directoryError: boolean = false;
@@ -34,6 +39,7 @@ module SearchUCF.Controllers {
             this.scope = $scope;
             this.location = $location;
             this.searchService = searchService;
+            this.pages = new Array<number>();
             this.scope.$watch('searchCtl.searchQuery', this.HandleInput);
 
             if (this.location.url()) {
@@ -43,7 +49,6 @@ module SearchUCF.Controllers {
                     this.GetSearchResults();
                 }
             }
-
         }
 
         GetSearchResults() {
@@ -81,16 +86,51 @@ module SearchUCF.Controllers {
                 }
             );
         }
+        
+        prevPageHandler(e) {
+            this.startIndex = this.prevPage[0].startIndex;
+            this.location.search('start', this.startIndex);
+            this.GetSearchResults();
+        }
+        
+        nextPageHandler(e) {
+            this.startIndex = this.nextPage[0].startIndex;
+            this.location.search('start', this.startIndex);
+            this.GetSearchResults();
+        }
+        
+        goToPageHandler(index) {
+            this.startIndex = ((index - 1) * 10) + 1; // Example for page 1: ((1 - 1 ) * 10) + 1 = 1;
+            this.location.search('start', this.startIndex);
+            this.GetSearchResults();
+        }
+        
+        private pagination() {
+            var totalPages = Math.ceil(this.resultCount / 10);
+            this.currentPage = Math.ceil(this.startIndex / 10);
+            var startPage = this.currentPage <= 6 ? 1 : this.currentPage - 5;
+            var endPage = startPage + 10;
+            this.pages = new Array<number>();
+            
+            for(var i = startPage; i < endPage; i++) {
+                this.pages.push(i);
+            }
+        }
 
         SearchSuccessHandler(data, status) {
             if (status !== 200) {
                 this.searchError = true;
                 return;
             }
+
+            this.nextPage = data.queries.nextPage;
+            this.prevPage = data.queries.previousPage;
             this.startIndex = data.queries.request[0].startIndex;
             this.endIndex = data.queries.request[0].count + this.startIndex - 1;
             this.resultCount = data.searchInformation.totalResults;
             this.searchResults = data.items;
+            
+            this.pagination();
 
             if (data.promotions !== undefined) {
                 this.featuredResults = data.promotions;
@@ -121,20 +161,6 @@ module SearchUCF.Controllers {
 
         HandleInput(newValue, oldValue, scope) {
             var controller = scope.searchCtl;
-            var args = controller.location.search();
-            args.cx = null;
-            args.key = null;
-
-            controller.ResetSearch();
-
-            if (controller.searchQuery) {
-                args.q = controller.searchQuery;
-
-            } else {
-                args.q = null;
-            }
-
-            controller.location.search(args);
 
             if (controller.GetSearchResults !== undefined) {
                 if (newValue !== oldValue && newValue) {
