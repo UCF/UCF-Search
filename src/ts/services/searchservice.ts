@@ -70,7 +70,8 @@ module SearchUCF.Services {
         GetLocationResults(search: string, successCallback: Function, errorCallback: Function) {
             this.GetSearchResults({
                 params: {
-                    q: search
+                    q: search,
+                    extended: true
                 },
                 success: successCallback,
                 error: errorCallback,

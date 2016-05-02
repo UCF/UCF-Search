@@ -164,6 +164,7 @@ module SearchUCF.Controllers {
 
             if (controller.GetSearchResults !== undefined) {
                 if (newValue !== oldValue && newValue) {
+                    controller.location.search('q', newValue)
                     controller.GetSearchResults();
                 }
             }
