@@ -1,7 +1,7 @@
-<aside role="featured" ng-show="searchCtl.featuredResults">
+<aside role="featured" ng-show="googleCtl.featuredResults">
 	<div class="featured-results" id="featured-results">
 		<h2><i class="icon-star"></i> Featured Results</h2>
-		<div ng-repeat="result in searchCtl.featuredResults">
+		<div ng-repeat="result in googleCtl.featuredResults">
 			<a href="{{result.link}}">
 				<h3>{{result.title}}</h3>
 				<p class="link">{{result.link}}</p>

@@ -1,7 +1,7 @@
 <div id="pagination">
   <div class="btn-group" role="tablist" aria-label="pagination">
-    <button type="button" class="btn btn-default" ng-show="searchCtl.prevPage" ng-click="searchCtl.prevPageHandler()"><i class="fa fa-chevron-left"></i> Previous</button>
-    <button type="button" class="btn btn-default" ng-repeat="page in searchCtl.pages" ng-class="{ 'active': searchCtl.currentPage == page }" ng-click="searchCtl.goToPageHandler(page)">{{ page }}</button>
-    <button type="button" class="btn btn-default" ng-show="searchCtl.nextPage" ng-click="searchCtl.nextPageHandler()">Next <i class="fa fa-chevron-right"></i> </button>
+    <button type="button" class="btn btn-default" ng-show="googleCtl.prevPage" ng-click="googleCtl.prevPageHandler()"><i class="fa fa-chevron-left"></i> Previous</button>
+    <button type="button" class="btn btn-default" ng-repeat="page in googleCtl.pages" ng-class="{ 'active': googleCtl.currentPage == page }" ng-click="googleCtl.goToPageHandler(page)">{{ page }}</button>
+    <button type="button" class="btn btn-default" ng-show="googleCtl.nextPage" ng-click="googleCtl.nextPageHandler()">Next <i class="fa fa-chevron-right"></i> </button>
   </div>
 </div>

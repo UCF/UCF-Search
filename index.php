@@ -29,7 +29,7 @@ include_once('functions.php');
 		<div class="container">
 			<?php include_once('header.php'); ?>
 			<div class="page-content" ng-app="SearchUCFApp">
-				<div ng-controller="SearchController as searchCtl">
+				<div ng-controller="MainController as mainCtl">
 					<div class="row">
 						<div class="col-md-12" id="page_title">
 							<h1 class="col-md-9">Search UCF</h1>
@@ -42,7 +42,7 @@ include_once('functions.php');
 						</div>
 					</div>
 
-					<div class="row" ng-cloak ng-show="searchCtl.searchQuery.length > 2">
+					<div class="row" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
 						<div class="col-md-9">
 							<featured-results></featured-results>
 							<article role="main">
@@ -50,7 +50,7 @@ include_once('functions.php');
 								<pagination></pagination>
 							</article>
 						</div>
-						<div class="col-md-3" ng-cloak ng-show="searchCtl.searchQuery.length > 2">
+						<div class="col-md-3" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
 							<article>
 								<directory-results></directory-results>
 								<location-results></location-results>
