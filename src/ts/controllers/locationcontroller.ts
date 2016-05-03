@@ -39,7 +39,8 @@ module SearchUCF.Controllers {
                 lat: point[0],
                 lng: point[1]    
             });
-            this.selectedIndex = index;
+            
+            this.selectedIndex = this.selectedIndex !== index ? index : null;
         }
     }
 }
