@@ -1,0 +1,37 @@
+/// <reference path="../app.d.ts" />
+module SearchUCF.Controllers {
+
+    // Search Controller
+    export class MainController {
+
+        static $inject = ['$scope', '$location'];
+
+        scope: ng.IScope;
+        location: ng.ILocationService;
+        
+        searchQuery: string;
+
+        constructor($scope: ng.IScope, $location: ng.ILocationService, googleCtl, dirCtl, locCtl) {
+            this.scope = $scope;
+            this.location = $location;
+            this.scope.$watch('mainCtl.searchQuery', this.HandleInput);
+
+            if (this.location.url()) {
+                var args = this.location.search();
+                if (args) {
+                    this.searchQuery = args.q;
+                    this.UpdateLocation(args.q);
+                }
+            }
+        }
+        
+        UpdateLocation(query) {
+            this.location.search('q', query);
+        }
+        
+        HandleInput(newValue, oldValue, scope) {
+            var controller = scope.mainCtl;
+            controller.UpdateLocation(newValue);
+        }
+    }
+}
