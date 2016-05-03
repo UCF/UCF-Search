@@ -9,11 +9,16 @@ var gulp = require('gulp'),
     rename = require('gulp-rename'),
     jshint = require('gulp-jshint'),
     jshintStylish = require('jshint-stylish'),
-    scsslint = require('gulp-scss-lint');
+    sourcemap = require('gulp-sourcemaps'),
+    scsslint = require('gulp-scss-lint'),
+    tsc = require('gulp-typescript-compiler'),
+    tsd = require('gulp-tsd'),
+    tslint = require('gulp-tslint');
     
 var config = {
   sassPath: './src/scss',
   cssOutPath: './static/css',
+  tsPath: './src/ts',
   jsPath: './src/js',
   jsOutPath: './static/js',
   fontPath: './static/fonts',
@@ -32,6 +37,39 @@ gulp.task('files', ['bower'], function() {
   gulp.src(config.bowerPath + '/font-awesome/fonts/*')
     .pipe(gulp.dest(config.fontPath + '/font-awesome')); 
 });
+
+gulp.task('tsd', ['files'], function(callback) {
+  tsd({
+    command: 'reinstall',
+    config: './tsd.json'
+  }, callback);
+});
+
+gulp.task('ts-lint', ['files'], function() {
+  gulp.src(config.tsPath + '/**/*.ts')
+    .pipe(tslint())
+    .pipe(tslint.report('verbose'));
+});
+
+var tsCompile = function() {
+  gulp.src(config.tsPath + '/app.ts', {read: false})
+    .pipe(tsc({
+      module: 'commonjs',
+      target: 'ES5',
+      sourcemap: false,
+      logErrors: true,
+      resolve: true
+    }))
+    .pipe(sourcemap.init())
+    .pipe(concat('ucfsearch.min.js'))
+    .pipe(uglify())
+    .pipe(sourcemap.write('/'))
+    .pipe(gulp.dest(config.jsOutPath));
+};
+
+gulp.task('ts-default', ['bower', 'files', 'ts-lint'], tsCompile);
+
+gulp.task('ts', ['ts-lint'], tsCompile);
 
 gulp.task('scss-lint', function() {
   gulp.src(config.sassPath + '/*.scss')
@@ -76,7 +114,8 @@ gulp.task('js', ['jshint'], jsCompile);
 
 gulp.task('watch', function() {
   gulp.watch(config.sassPath + '/*.scss', ['css']);
-  gulp.watch(config.jsPath + '/*.js', ['js']); 
+  gulp.watch(config.jsPath + '/*.js', ['js']);
+  gulp.watch(config.tsPath + '/**/*.ts', ['ts']);
 });
 
-gulp.task('default', ['bower', 'files', 'css-default', 'js-default']);
+gulp.task('default', ['bower', 'files', 'tsd', 'css-default', 'js-default', 'ts-default']);

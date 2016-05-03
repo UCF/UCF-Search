@@ -1,0 +1,18 @@
+<div id="location-results" ng-controller="LocationController as locCtl">
+	<h2><i class="icon-map-marker"></i> Locations</h2>
+	<loading ng-hide="locCtl.resultCount || locCtl.resultCount == 0"></loading>
+	<no-results ng-show="locCtl.resultCount == 0" search-query="{{locCtl.searchQuery}}"></no-results>
+	<div class="location-results" ng-show="locCtl.resultCount > 0">
+    <ng-map zoom="15" center="28.602057, -81.200087" scrollWheel="false" mapTypeControl="false">
+      <marker ng-repeat="result in locCtl.results | limitTo: 4" id="{{result.id}}" position="{{result.googlemap_point}}" centered="{{ $index == 0 ? true : false }}" title="{{result.title}}"></marker>
+    </ng-map>
+		<div ng-repeat="result in locCtl.results | limitTo: 5" ng-click="locCtl.onResultClick(result.googlemap_point, $index)" class="location-result">
+			<h3 class="ng-binding ng-scope">{{result.title}}</h3>
+      <div class="location-details" ng-show="locCtl.selectedIndex == $index">
+        <a href="{{result.profile_link | formatLocation}}" target="_blank"><i class="fa fa-question-circle"></i> More Information</a>
+        <a href="{{result.googlemap_point | googleMapDirections}}" target="_blank"><i class="fa fa-map-signs"></i> Directions</a>
+      </div>
+		</div>
+		<more-results link="http://map.ucf.edu/search/?q={{searchCtl.searchQuery}}" ng-show="locCtl.resultCount > 5"></more-results>
+	</div>
+</div>

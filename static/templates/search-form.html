@@ -1,0 +1,16 @@
+<div id="search-form">
+	<fieldset class="search-form" role="search">
+		<legend class="sr-only">Search</legend>
+		<div class="search-form-inner">
+			<label for="search-query" class="sr-only">Search UCF</label>
+			<input id="search-query" type="text" autocomplete="off" data-provide="typeahead" name="search-query" class="span9 search-field"
+				placeholder="Search UCF" ng-model-options="{ debounce: 300 }" ng-model="mainCtl.searchQuery">
+			<input id="offset" type="hidden" value="0" data-offset-count="100">
+			<input id="search-default" name="search-default" type="hidden" value="1">
+			<button class="btn btn-link" type="submit">Search</button>
+		</div>
+	</fieldset>
+	<p ng-show="!mainCtl.searchQuery || mainCtl.searchQuery.length < 3">
+		Enter at least three charaters.
+	</p>
+</div>
