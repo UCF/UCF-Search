@@ -1,17 +1,23 @@
-<div class="search-results" id="search-results">
+<div class="search-results" id="search-results" ng-controller="GoogleController as googleCtl">
 	<h2 class="all-ucf-results-header">
 		<i class="icon-globe"></i> All UCF Results
-		<span ng-show="searchCtl.searchResults" class="results-found">
-			{{searchCtl.startIndex}} - {{searchCtl.endIndex}} of {{searchCtl.resultCount}} results for&nbsp;
-			<span class="search-query">&ldquo;{{searchCtl.searchQuery}}&rdquo;</span>
+		<span ng-show="googleCtl.results" class="results-found">
+			{{googleCtl.startIndex}} - {{googleCtl.endIndex}} of {{googleCtl.resultCount}} results for&nbsp;
+			<span class="search-query">&ldquo;{{googleCtl.searchQuery}}&rdquo;</span>
 		</span>
 	</h2>
-	<loading ng-hide="searchCtl.resultCount"></loading>
-	<no-results ng-show="searchCtl.resultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
-	<div class="alert alert-danger" ng-show="searchCtl.searchError">
+	<loading ng-hide="googleCtl.resultCount"></loading>
+	<no-results ng-show="googleCtl.resultCount == 0" search-query="{{googleCtl.searchQuery}}"></no-results>
+	<div class="alert alert-danger" ng-show="googleCtl.error">
 		<p>There was an error retrieving search results.</p>
 	</div>
-	<div ng-repeat="result in searchCtl.searchResults">
+	<p class="search-help" ng-show="googleCtl.spelling">
+		May we suggest searching for
+		<a href class="suggestion" ng-click="googleCtl.SearchSuggetion()">
+			&ldquo;{{searchCtl.spelling.correctedQuery}}&rdquo;
+		</a>
+	</p>
+	<div ng-repeat="result in googleCtl.results">
 		<div class="row">
 			<div class="col-md-12">
 				<a ng-href="{{result.link}}">

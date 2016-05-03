@@ -5,7 +5,10 @@ angular.module('SearchUCFApp', ['ngMap']);
 angular.module('SearchUCFApp').service('SearchService', SearchUCF.Services.SearchService);
 
 // Controllers
-angular.module('SearchUCFApp').controller('SearchController', SearchUCF.Controllers.SearchController);
+angular.module('SearchUCFApp').controller('MainController', SearchUCF.Controllers.MainController);
+angular.module('SearchUCFApp').controller('GoogleController', SearchUCF.Controllers.GoogleController);
+angular.module('SearchUCFApp').controller('DirectoryController', SearchUCF.Controllers.DirectoryController);
+angular.module('SearchUCFApp').controller('LocationController', SearchUCF.Controllers.LocationController);
 
 // Directives
 angular.module('SearchUCFApp').directive('searchForm', SearchUCF.Directives.SearchFormDirective);
