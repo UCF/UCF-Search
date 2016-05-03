@@ -53,8 +53,8 @@ include_once('functions.php');
 						</div>
 						<div class="col-md-3" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
 							<article>
-								<directory-results></directory-results>
 								<location-results></location-results>
+								<directory-results></directory-results>
 							</article>
 						</div>
 					</div>
