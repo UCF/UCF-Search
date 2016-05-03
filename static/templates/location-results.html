@@ -3,8 +3,15 @@
 	<loading ng-hide="searchCtl.locationResultCount || searchCtl.locationResultCount == 0"></loading>
 	<no-results ng-show="searchCtl.locationResultCount == 0" search-query="{{searchCtl.searchQuery}}"></no-results>
 	<div class="location-results">
+    <ng-map zoom="15" center="28.602057, -81.200087" scrollWheel="false" mapTypeControl="false">
+      <marker ng-repeat="result in searchCtl.locationResults | limitTo: 4" id="{{result.id}}" position="{{result.googlemap_point}}" centered="{{ $index == 0 ? true : false }}" on-mouseover="searchCtl.onPointMouseOver(result, searchCtl)" on-mouseout="searchCtl.onPointMouseOut(result, searchCtl)" title="{{result.title}}"></marker>
+      <info-window ng-repeat="result in searchCtl.locationResults | limitTo: 4" id="{{result.id}}" position="{{result.googlemap_point}}">
+        <ng-non-bindable>
+          {{result.title}}
+        </ng-non-bindable>
+      </info-window>
 		<div ng-repeat="result in searchCtl.locationResults | limitTo: 5">
-			<h3 ng-if="result.link" class="ng-binding ng-scope"><a href="{{ result.profile_link | formatLocation }}">{{ result.title }}</a></h3>
+			<h3 ng-if="result.link" class="ng-binding ng-scope location-result" ng-class="result.active == true ? 'active' : ''"><a href="{{ result.profile_link | formatLocation }}">{{ result.title }}</a></h3>
 		</div>
 		<more-results link="http://map.ucf.edu/search/?q={{searchCtl.searchQuery}}" ng-show="searchCtl.locationResults.length > 5"></more-results>
 	</div>

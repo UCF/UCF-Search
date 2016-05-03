@@ -1,5 +1,5 @@
 /// <reference path="app.d.ts" />
-angular.module('SearchUCFApp', []);
+angular.module('SearchUCFApp', ['ngMap']);
 
 // Sevices
 angular.module('SearchUCFApp').service('SearchService', SearchUCF.Services.SearchService);
@@ -21,4 +21,4 @@ angular.module('SearchUCFApp').directive('pagination', SearchUCF.Directives.Pagi
 
 // Filters
 angular.module('SearchUCFApp').filter('formatLocation', SearchUCF.Filters.formatLocation);
-angular.module('SearchUCFApp').filter('removeDashes', SearchUCF.Filters.removeDashes);
+angular.module('SearchUCFApp').filter('removeDashes', SearchUCF.Filters.removeDashes);   

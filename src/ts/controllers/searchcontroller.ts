@@ -6,7 +6,7 @@ module SearchUCF.Controllers {
     // Search Controller
     export class SearchController {
 
-        static $inject = ['$scope', '$location', 'SearchService'];
+        static $inject = ['$scope', '$location', 'SearchService', 'NgMap'];
 
         scope: ng.IScope;
         location: ng.ILocationService;
@@ -21,6 +21,8 @@ module SearchUCF.Controllers {
         featuredResults: any;
         directoryResults: any;
         locationResults: any;
+
+        locationMap: any;
         
         pages: Array<number>;
         nextPage: any;
@@ -35,12 +37,16 @@ module SearchUCF.Controllers {
         directoryResultCount: number;
         locationResultCount: number;
 
-        constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService) {
+        constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService, ngMap) {
             this.scope = $scope;
             this.location = $location;
             this.searchService = searchService;
             this.pages = new Array<number>();
             this.scope.$watch('searchCtl.searchQuery', this.HandleInput);
+            var ref = this;
+            ngMap.getMap().then(function(map) {
+               ref.locationMap = map;
+            });
 
             if (this.location.url()) {
                 var args = this.location.search();
@@ -103,6 +109,16 @@ module SearchUCF.Controllers {
             this.startIndex = ((pageNumber - 1) * 10) + 1;
             this.location.search('start', this.startIndex);
             this.GetSearchResults();
+        }
+        
+        onPointMouseOver(e, result, context) {
+            var index = context.locationResults.indexOf(result);
+            context.locationResults[index].active = true;
+        }
+        
+        onPointMouseOut(e, result, context) {
+            var index = context.locationResults.indexOf(result);
+            context.locationResults[index].active = false;
         }
         
         private pagination() {

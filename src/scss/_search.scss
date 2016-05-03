@@ -32,6 +32,10 @@
     padding-bottom: 10px;
     padding-left: 10px;
   }
+  
+  .location-result.active a {
+    color: #fc0;
+  }
 
   .ellipsis {
     overflow: hidden;

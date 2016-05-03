@@ -19,6 +19,7 @@ include_once('functions.php');
 				GOOGLE_SEARCH_API: '<?php echo GOOGLE_SEARCH_API; ?>',
 				SEARCH_SERVICE_URL: '<?php echo SEARCH_SERVICE_URL; ?>',
 				LOCATIONS_SEARCH_URL: '<?php echo LOCATIONS_SEARCH_URL; ?>',
+				LOCATIONS_ROOT_URL: '<?php echo LOCATIONS_ROOT_URL; ?>',
 				GSS_KEY: '<?php echo GSS_ID; ?>',
 				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>',
 				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>
@@ -63,6 +64,8 @@ include_once('functions.php');
 		</div>
 		<script src="https://code.jquery.com/jquery-2.2.3.min.js" integrity="sha256-a23g1Nt4dtEYOj7bR+vTu7+T8VP13humZFBJNIYoEJo=" crossorigin="anonymous"></script>
 		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.10/angular.min.js"></script>
+		<script src="static/js/ng-map.min.js" type="text/javascript"></script>
+		<script src="http://maps.google.com/maps/api/js" type="text/javascript"></script>
 		<script src="static/js/ucfsearch.min.js" type="text/javascript"></script>
 	</body>
 </html>
