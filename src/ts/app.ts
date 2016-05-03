@@ -17,6 +17,7 @@ angular.module('SearchUCFApp').directive('locationResults', SearchUCF.Directives
 angular.module('SearchUCFApp').directive('loading', SearchUCF.Directives.LoadingDirective);
 angular.module('SearchUCFApp').directive('noResults', SearchUCF.Directives.NoResultsDirective);
 angular.module('SearchUCFApp').directive('moreResults', SearchUCF.Directives.MoreResultsDirective);
+angular.module('SearchUCFApp').directive('pagination', SearchUCF.Directives.PaginationDirective);
 
 // Filters
 angular.module('SearchUCFApp').filter('formatLocation', SearchUCF.Filters.formatLocation);

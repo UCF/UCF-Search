@@ -71,5 +71,12 @@ module SearchUCF.Directives {
             templateUrl: 'static/templates/more-results.html'
         }
     }
-
+    
+    export function PaginationDirective(): ng.IDirective {
+        return {
+            restrict: 'E',
+            replace: true,
+            templateUrl: 'static/templates/pagination.html'
+        }
+    }
 }

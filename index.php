@@ -37,16 +37,17 @@ include_once('functions.php');
 					</div>
 
 					<div class="row">
-						<div class="col-md-7">
+						<div class="col-md-9">
 							<search-form></search-form>
 						</div>
 					</div>
 
 					<div class="row" ng-cloak ng-show="searchCtl.searchQuery.length > 2">
-						<div class="col-md-7">
+						<div class="col-md-9">
 							<featured-results></featured-results>
 							<article role="main">
 								<search-results></search-results>
+								<pagination></pagination>
 							</article>
 						</div>
 						<div class="col-md-3" ng-cloak ng-show="searchCtl.searchQuery.length > 2">
