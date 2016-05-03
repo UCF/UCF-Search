@@ -1,10 +1,16 @@
 /// <reference path="../app.d.ts" />
 module SearchUCF.Controllers {
-    import Services = SearchUCF.Services;
+    import Services = SearchUCF.Services; 
     
     export class LocationController extends SearchUCF.Controllers.BaseController {
-        constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService) {
+        
+        static $inject =['$scope', '$location', 'SearchService', 'NgMap'];
+
+        selectedIndex: number;
+
+        constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService, ngMap: any) {
             super($scope, $location, searchService);
+            this.selectedIndex = null;
         }
         
         GetSearchResults() {
@@ -22,9 +28,18 @@ module SearchUCF.Controllers {
         }
         
         SuccessHandler(data, status) {
+            console.log(data);
             super.SuccessHandler(data, status);
             this.results = data.results.locations;
             this.resultCount = data.results.locations.length;
+        }
+        
+        onResultClick(point: any, index) {
+            this.scope.map.panTo({
+                lat: point[0],
+                lng: point[1]    
+            });
+            this.selectedIndex = index;
         }
     }
 }

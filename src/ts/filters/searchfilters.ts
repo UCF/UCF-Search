@@ -24,5 +24,15 @@ module SearchUCF.Filters {
             }
         }
     }
+    
+    export function googleMapDirections() {
+        return (mapPoint: any) => {
+            if (mapPoint) {
+                return 'https://www.google.com/maps/dir/Current+Location/' + mapPoint[0] + ',' + mapPoint[1];
+            } else {
+                return '';
+            }
+        }
+    }
 
 }

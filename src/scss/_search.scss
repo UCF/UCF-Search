@@ -33,8 +33,23 @@
     padding-left: 10px;
   }
   
-  .location-result.active a {
-    color: #fc0;
+  .location-result {
+    color: #000;
+    margin-left: 10px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    
+    &:hover {
+      color: #fc0;
+      cursor: pointer;
+    }
+    
+    .location-details {
+      a {
+        display: block;
+        padding: 5px 0;
+      }
+    }
   }
 
   .ellipsis {
@@ -181,14 +196,6 @@
         display: block;
         margin-bottom: 5px;
       }
-    }
-  }
-
-  .location-results {
-
-    h3 {
-      margin-bottom: 20px;
-      margin-left: 10px;
     }
   }
 
