@@ -1,8 +1,6 @@
 <div id="location-results" ng-controller="LocationController as locCtl">
-	<h2><i class="icon-map-marker"></i> Locations</h2>
-	<loading ng-hide="locCtl.resultCount || locCtl.resultCount == 0"></loading>
-	<no-results ng-show="locCtl.resultCount == 0" search-query="{{locCtl.searchQuery}}"></no-results>
 	<div class="location-results" ng-show="locCtl.resultCount > 0">
+    <h2><i class="icon-map-marker"></i> Locations</h2>
     <ng-map zoom="15" center="28.602057, -81.200087" scrollWheel="false" mapTypeControl="false">
       <marker ng-repeat="result in locCtl.results | limitTo: 5" id="{{result.id}}" position="{{result.googlemap_point}}" centered="{{ $index == 0 ? true : false }}" title="{{result.name}}"></marker>
     </ng-map>

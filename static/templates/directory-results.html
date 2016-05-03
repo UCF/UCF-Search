@@ -1,8 +1,6 @@
 <div id="directory-results" ng-controller="DirectoryController as dirCtl">
-	<h2><i class="icon-user"></i> People Directory</h2>
-	<loading ng-hide="dirCtl.resultCount || dirCtl.resultCount == 0"></loading>
-	<no-results ng-show="dirCtl.resultCount == 0" search-query="{{dirCtl.searchQuery}}"></no-results>
-	<div class="directory-results">
+	<div class="directory-results" ng-show="dirCtl.resultCount > 0">
+    <h2><i class="icon-user"></i> People Directory</h2>
 		<div class="person" ng-repeat="result in dirCtl.results | limitTo: 5">
 			<h3>{{result.name}}</h3>
 			<p class="position">{{result.job_position}}</p>
