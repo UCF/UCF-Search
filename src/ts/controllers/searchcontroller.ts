@@ -18,6 +18,7 @@ module SearchUCF.Controllers {
         endIndex: number;
 
         searchResults: any;
+        spelling: any;
         featuredResults: any;
         directoryResults: any;
         locationResults: any;
@@ -91,6 +92,7 @@ module SearchUCF.Controllers {
             this.endIndex = data.queries.request[0].count + this.startIndex - 1;
             this.resultCount = data.searchInformation.totalResults;
             this.searchResults = data.items;
+            this.spelling = data.spelling;
 
             if (data.promotions !== undefined) {
                 this.featuredResults = data.promotions;
@@ -117,6 +119,11 @@ module SearchUCF.Controllers {
 
         LocationErrorHandler(error, code) {
             this.locationError = true;
+        }
+
+        SearchSuggetion() {
+            this.searchQuery = this.spelling.correctedQuery;
+            this.GetSearchResults();
         }
 
         HandleInput(newValue, oldValue, scope) {

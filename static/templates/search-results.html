@@ -11,6 +11,12 @@
 	<div class="alert alert-danger" ng-show="searchCtl.searchError">
 		<p>There was an error retrieving search results.</p>
 	</div>
+	<p class="search-help" ng-show="searchCtl.spelling">
+		May we suggest searching for
+		<a href class="suggestion" ng-click="searchCtl.SearchSuggetion()">
+			&ldquo;{{searchCtl.spelling.correctedQuery}}&rdquo;
+		</a>
+	</p>
 	<div ng-repeat="result in searchCtl.searchResults">
 		<div class="row">
 			<div class="col-md-12">
