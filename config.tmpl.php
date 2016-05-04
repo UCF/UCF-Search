@@ -10,7 +10,10 @@ define('GSS_ID', ''); // Google Site Search ID
 define('GOOGLE_API_KEY', ''); // Google API Key
 
 define('GOOGLE_SEARCH_API', 'https://www.googleapis.com/customsearch/v1?');
-define('SEARCH_SERVICE_URL', 'http://search.smca.ucf.edu/service.php');
-define('LOCATIONS_SEARCH_URL', 'http://map.ucf.edu/search/.json');
+define('SEARCH_SERVICE_URL', 'http://searchdev.smca.ucf.edu/service.php');
+define('LOCATIONS_SEARCH_URL', 'http://mapdev.ucf.edu/search/.json');
+define('LOCATIONS_ROOT_URL', 'http://mapdev.smca.ucf.edu');
+
+define('SEARCH_SERVICE_RESULT_LIMIT', 4);
 
 ?>
