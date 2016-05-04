@@ -28,7 +28,6 @@ module SearchUCF.Controllers {
         }
         
         SuccessHandler(data, status) {
-            console.log(data);
             super.SuccessHandler(data, status);
             this.results = data.results.locations;
             this.resultCount = data.results.locations.length;

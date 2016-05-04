@@ -35,6 +35,11 @@
   
   #location-results {
     margin-bottom: 32px;
+    
+    .location-results-list {
+      list-style: upper-alpha;
+      padding-left: 0;
+    }
   }
   
   .location-result {
