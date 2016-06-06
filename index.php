@@ -42,19 +42,20 @@ include_once('functions.php');
 						</div>
 					</div>
 				</div>
-				<div class="row" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
-					<div class="col-md-9">
-						<featured-results></featured-results>
-						<article role="main">
-							<search-results></search-results>
-							<pagination></pagination>
-						</article>
-					</div>
-					<div class="col-md-3" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
-						<article>
-							<location-results></location-results>
-							<directory-results></directory-results>
-						</article>
+				<div class="container results-container">
+					<div class="row" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
+						<div class="col-md-9">
+							<article role="main">
+								<search-results></search-results>
+								<pagination></pagination>
+							</article>
+						</div>
+						<div class="col-md-3" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
+							<article>
+								<location-results></location-results>
+								<directory-results></directory-results>
+							</article>
+						</div>
 					</div>
 				</div>
 			</div>

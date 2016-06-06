@@ -1,6 +1,6 @@
 <div class="search-results" id="search-results" ng-controller="GoogleController as googleCtl">
 	<h2 class="all-ucf-results-header">
-		<i class="icon-globe"></i> All UCF Results
+		<i class="icon-globe"></i>Results
 		<span ng-show="googleCtl.results" class="results-found">
 			{{googleCtl.startIndex}} - {{googleCtl.endIndex}} of {{googleCtl.resultCount}} results for&nbsp;
 			<span class="search-query">&ldquo;{{googleCtl.searchQuery}}&rdquo;</span>
@@ -17,6 +17,7 @@
 			&ldquo;{{searchCtl.spelling.correctedQuery}}&rdquo;
 		</a>
 	</p>
+	<featured-results></featured-results>
 	<div ng-repeat="result in googleCtl.results">
 		<div class="row">
 			<div class="col-md-12">
