@@ -27,41 +27,39 @@ include_once('functions.php');
 		</script>
 	</head>
 	<body>
-		<div class="container">
-			<?php include_once('header.php'); ?>
-			<div class="page-content" ng-app="SearchUCFApp">
-				<div ng-controller="MainController as mainCtl">
-					<div class="row">
-						<div class="col-md-12" id="page_title">
-							<h1 class="col-md-9">Search UCF</h1>
-						</div>
-					</div>
-
-					<div class="row">
-						<div class="col-md-9">
-							<search-form></search-form>
-						</div>
-					</div>
-
-					<div class="row" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
-						<div class="col-md-9">
-							<featured-results></featured-results>
-							<article role="main">
-								<search-results></search-results>
-								<pagination></pagination>
-							</article>
-						</div>
-						<div class="col-md-3" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
-							<article>
-								<location-results></location-results>
-								<directory-results></directory-results>
-							</article>
+		<?php include_once('header.php'); ?>
+		<div class="page-content" ng-app="SearchUCFApp">
+			<div ng-controller="MainController as mainCtl">
+				<div class="search-container">
+					<div class="container">
+						<div class="row">
+							<div class="col-md-3">
+								<h1>Search UCF</h1>
+							</div>
+							<div class="col-md-9">
+								<search-form></search-form>
+							</div>
 						</div>
 					</div>
 				</div>
+				<div class="row" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
+					<div class="col-md-9">
+						<featured-results></featured-results>
+						<article role="main">
+							<search-results></search-results>
+							<pagination></pagination>
+						</article>
+					</div>
+					<div class="col-md-3" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
+						<article>
+							<location-results></location-results>
+							<directory-results></directory-results>
+						</article>
+					</div>
+				</div>
 			</div>
-			<?php include_once('footer.php'); ?>
 		</div>
+		<?php include_once('footer.php'); ?>
 		<script src="https://code.jquery.com/jquery-2.2.3.min.js" integrity="sha256-a23g1Nt4dtEYOj7bR+vTu7+T8VP13humZFBJNIYoEJo=" crossorigin="anonymous"></script>
 		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.10/angular.min.js"></script>
 		<script src="static/js/ng-map.min.js" type="text/javascript"></script>

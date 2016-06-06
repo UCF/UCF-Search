@@ -3,6 +3,19 @@
   display: none !important;
 }
 
+.search-container {
+  background: #f2f2f2;
+
+  h1 {
+    font-size: 28px;
+    margin: 12px 0 12px 0;
+    padding-top: 8px;
+    text-align: right;
+    text-transform: uppercase;
+    weight: 700;
+  }
+}
+
 .page-content {
   min-height: 600px;
 
@@ -63,8 +76,7 @@
   }
 
   .search-form {
-    margin-bottom: 20px;
-    margin-top: 30px;
+    margin: 12px 0;
 
     button {
       background-color: transparent;
@@ -114,6 +126,8 @@
   }
 
   .search-field {
+    border: 1px solid #acacac;
+    border-radius: 8px;
     box-sizing: border-box;
     font-size: 16px;
     height: 50px;
@@ -123,6 +137,11 @@
     text-indent: 10px;
     width: 100%;
     z-index: 2;
+
+    &:focus {
+      box-shadow: 1px 1px 8px rgba(0, 0, 0, .25);
+      outline: none;
+    }
   }
 
   .search-help {
