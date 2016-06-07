@@ -35,4 +35,10 @@ module SearchUCF.Filters {
         }
     }
 
+    export function numToAlpha() {
+        return (i: number) => {
+            return i >= 0 && i <= 26 ? String.fromCharCode(i + 65) : null;
+        }
+    }
+
 }

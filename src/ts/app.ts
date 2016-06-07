@@ -26,3 +26,4 @@ angular.module('SearchUCFApp').directive('pagination', SearchUCF.Directives.Pagi
 angular.module('SearchUCFApp').filter('formatLocation', SearchUCF.Filters.formatLocation);
 angular.module('SearchUCFApp').filter('removeDashes', SearchUCF.Filters.removeDashes);   
 angular.module('SearchUCFApp').filter('googleMapDirections', SearchUCF.Filters.googleMapDirections);
+angular.module('SearchUCFApp').filter('numToAlpha', SearchUCF.Filters.numToAlpha);

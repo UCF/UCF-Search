@@ -63,16 +63,44 @@
       font-size: 1.4em;
     }
   }
-  
-  #location-results {
+
+  .location-results {
+    counter-reset: map-list;
     margin-bottom: 32px;
   }
-  
+
   .location-result {
+
+    background: #f2f2f2;
+    border-bottom: 1px solid #333;
+    padding: 8px 8px;
+    margin: 0;
+
+    .fa {
+      float: right;
+    }
+    
+    &:before {
+      content: counter(map-list, upper-alpha);
+      counter-increment: map-list;
+      color: #fff;
+      background: #f75c50;
+      border-radius: 18px;
+      display: inline-table;
+      font-family: 'Gotham SSm 2r', 'Gotham SSm A', 'Gotham SSm B';
+      height: 19px;
+      padding-left: 4px;
+      padding-top: 1px;
+      width: 19px;
+    }
+
+    h3 {
+      display: inline;
+      padding-left: 12px;
+      font-weight: 400;
+    }
+
     color: #000;
-    margin-left: 10px;
-    margin-top: 20px;
-    margin-bottom: 30px;
     
     &:hover {
       color: #fc0;
@@ -82,7 +110,9 @@
     .location-details {
       a {
         display: block;
-        padding: 5px 0;
+        padding: 5px 2px;
+        margin: 8px 0;
+        text-align: left;
       }
     }
   }
@@ -217,7 +247,6 @@
 
   .directory-results {
     margin-left: 10px;
-    margin-top: 20px;
     margin-bottom: 30px;
 
     .person {
