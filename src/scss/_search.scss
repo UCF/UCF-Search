@@ -10,9 +10,8 @@
     font-size: 28px;
     margin: 12px 0 12px 0;
     padding-top: 8px;
-    text-align: right;
     text-transform: uppercase;
-    weight: 700;
+    font-weight: 700;
   }
 }
 
@@ -108,7 +107,7 @@
     color: #000;
     
     &:hover {
-      color: #fc0;
+      background: #fefefe;
       cursor: pointer;
     }
     
@@ -260,6 +259,7 @@
       padding-bottom: 15px;
 
       h3 {
+        font-weight: 400;
         margin-bottom: 5px;
       }
 

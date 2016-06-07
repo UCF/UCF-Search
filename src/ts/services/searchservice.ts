@@ -15,6 +15,7 @@ module SearchUCF.Services {
 
         http: ng.IHttpService;
         location: ng.ILocationService;
+        previousQuery: string;
 
         constructor($http: ng.IHttpService, $location: ng.ILocationService) {
             this.http = $http;
@@ -32,6 +33,9 @@ module SearchUCF.Services {
         
         private UpdateLocation(search: string) {
             var args = this.location.search();
+            if (search !== this.previousQuery) {
+                args.start = null;
+            }
             for(var arg in args) {
                 if (arg === 'cx' || arg === 'key') {
                     args[arg] = null;
@@ -47,12 +51,14 @@ module SearchUCF.Services {
             var args = this.UpdateLocation(search);
             args.cx = Config.GSS_KEY;
             args.key = Config.GOOGLE_API_KEY;
+
             this.GetSearchResults({
                 params: args,
                 success: successCallback,
                 error: errorCallback,
                 url: Config.GOOGLE_SEARCH_API
             });
+            this.previousQuery = search;
         }
 
         GetDirectoryResults(search: string, successCallback: Function, errorCallback: Function) {

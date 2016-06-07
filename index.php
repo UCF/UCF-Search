@@ -43,13 +43,13 @@ include_once('functions.php');
 				</div>
 				<div class="container results-container">
 					<div class="row" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
-						<div class="col-md-9">
+						<div class="col-md-8">
 							<article role="main">
 								<search-results></search-results>
 								<pagination></pagination>
 							</article>
 						</div>
-						<div class="col-md-3" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
+						<div class="col-md-3 col-md-offset-1" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
 							<article>
 								<location-results></location-results>
 								<directory-results></directory-results>
