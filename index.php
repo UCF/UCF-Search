@@ -11,7 +11,6 @@ include_once('functions.php');
 		<base href="~">
 		<title>UCF Search</title>
 		<link rel="stylesheet" href="//cloud.typography.com/730568/757444/css/fonts.css" type="text/css" media="all">
-		<link rel="stylesheet" id="font-awesome-min-css" href="//wwwdev.smca.ucf.edu/wp-content/themes/Main-Site-Theme/static/fonts/font-awesome/css/font-awesome.min.css" type="text/css" media="all">
 		<link href="static/css/style.min.css" rel="stylesheet">
 		<script type="text/javascript" id="ucfhb-script" src="//universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
 		<script type="text/javascript">

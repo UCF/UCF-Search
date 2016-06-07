@@ -7,10 +7,13 @@ module SearchUCF.Controllers {
         static $inject =['$scope', '$location', 'SearchService', 'NgMap'];
 
         selectedIndex: number;
+        ngMap: any;
+        map: any;
 
         constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService, ngMap: any) {
             super($scope, $location, searchService);
             this.selectedIndex = null;
+            this.ngMap = ngMap;
         }
         
         GetSearchResults() {
@@ -28,10 +31,16 @@ module SearchUCF.Controllers {
         }
         
         SuccessHandler(data, status) {
-            console.log(data);
             super.SuccessHandler(data, status);
             this.results = data.results.locations;
             this.resultCount = data.results.locations.length;
+            if (!this.map) {
+                this.initMap();
+            }
+        }
+
+        initMap() {
+            this.map = this.ngMap.initMap('map');
         }
         
         onResultClick(point: any, index) {
