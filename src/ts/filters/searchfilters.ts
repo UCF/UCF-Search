@@ -34,6 +34,16 @@ module SearchUCF.Filters {
             }
         }
     }
+    
+    export function upperLetterFromIndex() {
+        return (index: number) => {
+            if (index >= 0) {
+                return String.fromCharCode(65 + index);
+            } else {
+                return '';
+            }
+        }
+    }
 
     export function numToAlpha() {
         return (i: number) => {
