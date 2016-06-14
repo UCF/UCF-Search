@@ -50,5 +50,4 @@ module SearchUCF.Filters {
             return i >= 0 && i <= 26 ? String.fromCharCode(i + 65) : null;
         }
     }
-
 }

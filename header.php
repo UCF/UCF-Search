@@ -1,4 +1,5 @@
 <?php
+	if ( basename( $_SERVER['SCRIPT_FILENAME'] ) == 'header.php' ) die( 'No Direct Loads Allowed' );
 	$nav_items = get_header_menu();
 ?>
 <header id="header">

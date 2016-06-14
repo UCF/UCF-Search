@@ -1,4 +1,5 @@
 <?php
+if ( basename( $_SERVER['SCRIPT_FILENAME'] ) == 'functions.php' ) die( 'No Direct Loads Allowed' );
 /*
  * Returns standard object of menu data.
  */ 

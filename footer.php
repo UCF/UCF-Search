@@ -1,3 +1,6 @@
+<?php 
+	if ( basename( $_SERVER['SCRIPT_FILENAME'] ) == 'footer.php' ) die( 'No Direct Loads Allowed' );
+?>
 <?php
 	$nav_items = get_footer_menu();
 	$social_items = get_social_menu();
