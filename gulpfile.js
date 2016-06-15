@@ -19,7 +19,6 @@ var config = {
   sassPath: './src/scss',
   cssOutPath: './static/css',
   tsPath: './src/ts',
-  jsPath: './src/js',
   jsOutPath: './static/js',
   fontPath: './static/fonts',
   bowerPath: './src/components'
@@ -89,33 +88,9 @@ gulp.task('css-default', ['bower', 'files', 'scss-lint'], scssCompile);
 
 gulp.task('css', ['scss-lint'], scssCompile);
 
-gulp.task('jshint', function() {
-  gulp.src(config.jsPath + '/*.js')
-    .pipe(jshint())
-    .pipe(jshint.reporter('jshint-stylish'))
-    .pipe(jshint.reporter('fail')); 
-});
-
-var jsCompile = function() {
-  var compile = [
-    config.bowerPath + '/bootstrap-sass-official/assets/javascripts/bootstrap.js',
-    config.jsPath + '/script.js'  
-  ];
-  
-  gulp.src(compile)
-    .pipe(concat('script.min.js'))
-    .pipe(uglify())
-    .pipe(gulp.dest(config.jsOutPath));
-};
-
-gulp.task('js-default', ['bower', 'files', 'jshint'], jsCompile);
-
-gulp.task('js', ['jshint'], jsCompile);
-
 gulp.task('watch', function() {
   gulp.watch(config.sassPath + '/*.scss', ['css']);
-  gulp.watch(config.jsPath + '/*.js', ['js']);
   gulp.watch(config.tsPath + '/**/*.ts', ['ts']);
 });
 
-gulp.task('default', ['bower', 'files', 'tsd', 'css-default', 'js-default', 'ts-default']);
+gulp.task('default', ['bower', 'files', 'tsd', 'css-default', 'ts-default']);
