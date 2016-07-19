@@ -33,21 +33,30 @@ module SearchUCF.Controllers {
         prevPageHandler() {
             this.startIndex = this.prevPage[0].startIndex;
             this.location.search('start', this.startIndex);
+            this.scrollToTop();
             this.GetSearchResults();
         }
         
         nextPageHandler() {
             this.startIndex = this.nextPage[0].startIndex;
             this.location.search('start', this.startIndex);
+            this.scrollToTop();
             this.GetSearchResults();
         }
         
         goToPageHandler(pageNumber: number) {
             this.startIndex = ((pageNumber - 1) * 10) + 1;
             this.location.search('start', this.startIndex);
+            this.scrollToTop();
             this.GetSearchResults();
         }
         
+        private scrollToTop() {
+            $('body').animate({
+                scrollTop: 0
+            }, 250);
+        }
+
         private pagination() {
             this.currentPage = Math.ceil(this.startIndex / 10);
             var startPage = this.currentPage <= 6 ? 1 : this.currentPage - 5;
