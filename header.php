@@ -17,7 +17,7 @@
 		</ul>	
 	</nav>
 	<div class="container">
-		<nav id="site-nav-xs" class="hidden-md hidden-lg navbar navbar-inverse">
+		<nav id="site-nav-xs" class="hidden-sm hidden-md hidden-lg navbar navbar-inverse">
 			<div class="navbar-header">
 				<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#header-menu-xs-collapse" aria-expanded="false">
 					<span class="sr-only">Toggle navigation</span>
