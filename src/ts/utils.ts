@@ -9,7 +9,6 @@ if (!String.prototype.startsWith) {
 module SearchUCF {
     export class Utils {
         static corsSupported(): boolean {
-            return false;
             if ( 'withCredentials' in new XMLHttpRequest() ) {
                 return true;
             } else if ( typeof XDomainRequest !== 'undefined' ) {
