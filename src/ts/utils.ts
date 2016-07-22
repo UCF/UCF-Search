@@ -12,7 +12,7 @@ module SearchUCF {
             if ( 'withCredentials' in new XMLHttpRequest() ) {
                 return true;
             } else if ( typeof XDomainRequest !== 'undefined' ) {
-                return true;
+                return false; // IE9 still has problems, so return false.
             } else {
                 return false;
             }
