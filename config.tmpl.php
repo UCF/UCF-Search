@@ -19,4 +19,50 @@ define('LOCATIONS_ROOT_URL', 'http://mapdev.smca.ucf.edu');
 
 define('SEARCH_SERVICE_RESULT_LIMIT', 4);
 
+/* Parameters to whitelist for proxy 
+ * (to prevent just anything from being passed in)
+ **/
+$whitelist = array(
+	'q', // Google Search Terms
+	'c2coff',
+	'cr',
+	'cref',
+	'cx',
+	'dateRestrict',
+	'exactTerms',
+	'excludeTerms',
+	'fileType',
+	'filter',
+	'gl',
+	'googlehost',
+	'highRange',
+	'hl',
+	'hq',
+	'imgColorType',
+	'imgDominantColor',
+	'imgSize',
+	'imgType',
+	'linkSite',
+	'lowRange',
+	'lr',
+	'num',
+	'orTerms',
+	'relatedSite',
+	'rights',
+	'safe',
+	'searchType',
+	'siteSearch',
+	'siteSearchFilter',
+	'sort',
+	'start',
+	'fields',
+	'key', // Google API Param
+	'type', // Proxy Param
+	'search', // Search Service Params
+	'limit',
+	'extended' // Map API Param
+);
+
+define( 'PARAM_WHITELIST', serialize( $whitelist ) );
+
 ?>
