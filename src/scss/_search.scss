@@ -201,11 +201,11 @@
   }
 
   .all-ucf-results-header {
-    span {
+    .results-found {
       color: $dark-gray;
-      float: right;
       font-size: 14px;
       font-weight: normal;
+      margin-left: 8px;
 
       .results-found {
         padding-top: 5px;
