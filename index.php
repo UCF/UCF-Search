@@ -21,7 +21,8 @@ include_once('functions.php');
 				LOCATIONS_ROOT_URL: '<?php echo LOCATIONS_ROOT_URL; ?>',
 				GSS_KEY: '<?php echo GSS_ID; ?>',
 				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>',
-				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>
+				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>,
+				PROXY_URL: '<?php echo PROXY_URL; ?>'
 			};
 		</script>
 	</head>

@@ -5,3 +5,17 @@ if (!String.prototype.startsWith) {
         return this.indexOf(searchString, position) === position;
     };
 }
+
+module SearchUCF {
+    export class Utils {
+        static corsSupported(): boolean {
+            if ( 'withCredentials' in new XMLHttpRequest() ) {
+                return true;
+            } else if ( typeof XDomainRequest !== 'undefined' ) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    } 
+}

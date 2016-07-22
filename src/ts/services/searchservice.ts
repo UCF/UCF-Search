@@ -52,36 +52,54 @@ module SearchUCF.Services {
             args.cx = Config.GSS_KEY;
             args.key = Config.GOOGLE_API_KEY;
 
+            if ( SearchUCF.Config.PROXY ) {
+                args.type = 'google';
+            }
+
             this.GetSearchResults({
                 params: args,
                 success: successCallback,
                 error: errorCallback,
-                url: Config.GOOGLE_SEARCH_API
+                url: Config.PROXY ? Config.PROXY_URL : Config.GOOGLE_SEARCH_API
             });
             this.previousQuery = search;
         }
 
         GetDirectoryResults(search: string, successCallback: Function, errorCallback: Function) {
+            var args = {
+                search: search,
+                limit: Config.SEARCH_SERVICE_RESULT_LIMIT,
+                type: null
+            };
+
+            if ( SearchUCF.Config.PROXY ) {
+                args.type = 'directory';
+            }
+
             this.GetSearchResults({
-                params: {
-                    search: search,
-                    limit: Config.SEARCH_SERVICE_RESULT_LIMIT
-                },
+                params: args,
                 success: successCallback,
                 error: errorCallback,
-                url: Config.SEARCH_SERVICE_URL
+                url: Config.PROXY ? Config.PROXY_URL : Config.SEARCH_SERVICE_URL
             });
         }
 
         GetLocationResults(search: string, successCallback: Function, errorCallback: Function) {
+            var args = {
+                q: search,
+                extended: true,
+                type: null
+            };
+
+            if (Config.PROXY) {
+                args.type = 'location';
+            }
+
             this.GetSearchResults({
-                params: {
-                    q: search,
-                    extended: true
-                },
+                params: args,
                 success: successCallback,
                 error: errorCallback,
-                url: Config.LOCATIONS_SEARCH_URL
+                url: Config.PROXY ? Config.PROXY_URL : Config.LOCATIONS_SEARCH_URL
             });
         }
 

@@ -27,3 +27,9 @@ angular.module('SearchUCFApp').filter('formatLocation', SearchUCF.Filters.format
 angular.module('SearchUCFApp').filter('removeDashes', SearchUCF.Filters.removeDashes);   
 angular.module('SearchUCFApp').filter('googleMapDirections', SearchUCF.Filters.googleMapDirections);
 angular.module('SearchUCFApp').filter('numToAlpha', SearchUCF.Filters.numToAlpha);
+
+$(document).ready( () => {
+    if ( ! SearchUCF.Utils.corsSupported() ) {
+        SearchUCF.Config.PROXY = true;
+    }
+});
