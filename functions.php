@@ -1,4 +1,6 @@
 <?php
+include_once( 'config.php' );
+
 if ( basename( $_SERVER['SCRIPT_FILENAME'] ) == 'functions.php' ) die( 'No Direct Loads Allowed' );
 /*
  * Returns standard object of menu data.
@@ -35,6 +37,10 @@ function get_footer_menu() {
  */
 function get_social_menu() {
 	return get_nav_items( SOCIAL_MENU_ID );
+}
+
+function get_placeholders() {
+	return json_encode( unserialize( PLACEHOLDERS ) );
 }
 
 ?>

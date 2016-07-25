@@ -17,5 +17,10 @@ module SearchUCF {
                 return false;
             }
         }
+
+        static getPlaceholder(): string {
+            var i = Math.floor(Math.random() * (SearchUCF.Config.PLACEHOLDERS.length, 0 + 1)) + 0;
+            return SearchUCF.Config.PLACEHOLDERS[i];
+        }
     } 
 }

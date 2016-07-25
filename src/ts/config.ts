@@ -11,5 +11,6 @@ module SearchUCF {
         static SEARCH_SERVICE_RESULT_LIMIT:number = window.CONFIG.SEARCH_SERVICE_RESULT_LIMIT;
         static PROXY_URL:string = window.CONFIG.PROXY_URL;
         static PROXY:boolean = false;
+        static PLACEHOLDERS:Array<string> = window.CONFIG.PLACEHOLDERS;
     }
 }
