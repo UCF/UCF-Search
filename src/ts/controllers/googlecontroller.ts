@@ -64,7 +64,7 @@ module SearchUCF.Controllers {
             var endPage = this.pageCount < 10 ? this.pageCount: startPage + 10;
             this.pages = new Array<number>();
             
-            for (var i = startPage; i <= endPage; i++) {
+            for (var i = startPage; i < endPage; i++) {
                 this.pages.push(i);
             }
         }
@@ -79,7 +79,7 @@ module SearchUCF.Controllers {
             this.resultCount = data.searchInformation.totalResults;
             this.results = data.items;
             this.spelling = data.spelling;
-            this.pageCount = Math.floor(this.resultCount / 10);
+            this.pageCount = Math.ceil(this.resultCount / 10);
             
             this.pagination();
             
