@@ -25,7 +25,7 @@ module SearchUCF.Controllers {
             }
 
             this.scope.$on('$locationChangeSuccess', () => {
-               this.GetSearchResults(); 
+               this.GetSearchResults();
             });
         }
         
