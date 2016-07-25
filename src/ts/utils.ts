@@ -19,7 +19,7 @@ module SearchUCF {
         }
 
         static getPlaceholder(): string {
-            return SearchUCF.Config.PLACEHOLDERS[SearchUCF.Utils.GetRandom(0, SearchUCF.Config.PLACEHOLDERS.length)];
+            return SearchUCF.Config.PLACEHOLDERS[SearchUCF.Utils.GetRandom(0, SearchUCF.Config.PLACEHOLDERS.length - 1)];
         }
 
         static GetRandom(min: number, max: number): number {
