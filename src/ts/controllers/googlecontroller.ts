@@ -11,6 +11,7 @@ module SearchUCF.Controllers {
         nextPage: any;
         prevPage: any;
         currentPage: number;
+        pageCount: number;
         
         constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService) {
             super($scope, $location, searchService);
@@ -60,10 +61,10 @@ module SearchUCF.Controllers {
         private pagination() {
             this.currentPage = Math.ceil(this.startIndex / 10);
             var startPage = this.currentPage <= 6 ? 1 : this.currentPage - 5;
-            var endPage = startPage + 10;
+            var endPage = this.pageCount < 10 ? this.pageCount: startPage + 10;
             this.pages = new Array<number>();
             
-            for (var i = startPage; i < endPage; i++) {
+            for (var i = startPage; i <= endPage; i++) {
                 this.pages.push(i);
             }
         }
@@ -78,6 +79,7 @@ module SearchUCF.Controllers {
             this.resultCount = data.searchInformation.totalResults;
             this.results = data.items;
             this.spelling = data.spelling;
+            this.pageCount = Math.floor(this.resultCount / 10);
             
             this.pagination();
             
