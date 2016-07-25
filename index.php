@@ -10,7 +10,7 @@ include_once('functions.php');
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<base href="~">
 		<title>UCF Search</title>
-		<link rel="stylesheet" href="//cloud.typography.com/730568/757444/css/fonts.css" type="text/css" media="all">
+		<?php echo TYPOGRAPHY_LINK; ?>
 		<link href="static/css/style.min.css" rel="stylesheet">
 		<script type="text/javascript" id="ucfhb-script" src="//universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
 		<script type="text/javascript">
