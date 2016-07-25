@@ -19,8 +19,11 @@ module SearchUCF {
         }
 
         static getPlaceholder(): string {
-            var i = Math.floor(Math.random() * (SearchUCF.Config.PLACEHOLDERS.length, 0 + 1)) + 0;
-            return SearchUCF.Config.PLACEHOLDERS[i];
+            return SearchUCF.Config.PLACEHOLDERS[SearchUCF.Utils.GetRandom(0, SearchUCF.Config.PLACEHOLDERS.length)];
+        }
+
+        static GetRandom(min: number, max: number): number {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
         }
     } 
 }
