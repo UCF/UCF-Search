@@ -28,7 +28,7 @@
 // Adds necessary CSS for a spritesheet-based element.
 // Extended elements should provide a fixed width, height, and
 // background-position.
-@mixin sprite($url: 'http://www.ucf.edu/wp-content/themes/Main-Site-Theme/static/img/spritesheet.png', $url-r: 'http://www.ucf.edu/wp-content/themes/Main-Site-Theme/static/img/spritesheet.png', $width: 425px, $height: 350px) {
+@mixin sprite($url: 'https://www.ucf.edu/wp-content/themes/Main-Site-Theme/static/img/spritesheet.png', $url-r: 'https://www.ucf.edu/wp-content/themes/Main-Site-Theme/static/img/spritesheet.png', $width: 425px, $height: 350px) {
   background-image: url($url);
   background-repeat: no-repeat;
   display: block;
