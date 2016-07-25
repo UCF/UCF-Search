@@ -22,7 +22,8 @@ include_once('functions.php');
 				GSS_KEY: '<?php echo GSS_ID; ?>',
 				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>',
 				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>,
-				PROXY_URL: '<?php echo PROXY_URL; ?>'
+				PROXY_URL: '<?php echo PROXY_URL; ?>',
+				PLACEHOLDERS: <?php echo get_placeholders(); ?>
 			};
 		</script>
 	</head>

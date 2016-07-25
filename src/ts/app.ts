@@ -32,4 +32,8 @@ $(document).ready( () => {
     if ( ! SearchUCF.Utils.corsSupported() ) {
         SearchUCF.Config.PROXY = true;
     }
+
+    setTimeout( function() {
+        $('#search-query').attr('placeholder', SearchUCF.Utils.getPlaceholder());
+    }, 50);
 });
