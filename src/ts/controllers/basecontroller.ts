@@ -20,13 +20,13 @@ module SearchUCF.Controllers {
             this.location = $location;
             this.searchService = searchService;
             
-            this.scope.$on('$locationChangeSuccess', () => {
-               this.GetSearchResults(); 
-            });
-            
             if (this.location.search().q !== undefined) {
                 this.GetSearchResults();   
             }
+
+            this.scope.$on('$locationChangeSuccess', () => {
+               this.GetSearchResults(); 
+            });
         }
         
         GetSearchResults() {
