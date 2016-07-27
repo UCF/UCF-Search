@@ -1,5 +1,5 @@
 <div id="location-results" ng-controller="LocationController as locCtl">
-	<div class="location-results" ng-style="{ 'visibility': locCtl.resultCount > 0 ? 'visible' : 'hidden' }" ng-mouseenter="locCtl.mouseEnter()" ng-mouseleave="locCtl.mouseLeave()">
+	<div class="location-results" ng-class="locCtl.resultCount > 0 ? 'location-visible' : 'location-hidden'" ng-mouseenter="locCtl.mouseEnter()" ng-mouseleave="locCtl.mouseLeave()">
     <ng-map id="map" zoom="15" center="28.602057, -81.200087" scrollWheel="false" mapTypeControl="false" lazy-init="true">
       <marker ng-repeat="result in locCtl.results | limitTo: 5" id="{{result.id}}" position="{{result.googlemap_point}}" centered="{{ $index == 0 ? true : false }}" title="{{result.name}}" label="{{ $index | numToAlpha }}"></marker>
     </ng-map>
