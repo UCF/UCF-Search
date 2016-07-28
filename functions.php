@@ -43,4 +43,8 @@ function get_placeholders() {
 	return json_encode( unserialize( PLACEHOLDERS ) );
 }
 
+function get_whitelist() {
+	return json_encode( unserialize( PARAM_WHITELIST ) );
+}
+
 ?>

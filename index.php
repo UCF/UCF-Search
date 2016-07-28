@@ -23,7 +23,8 @@ include_once('functions.php');
 				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>',
 				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>,
 				PROXY_URL: '<?php echo PROXY_URL; ?>',
-				PLACEHOLDERS: <?php echo get_placeholders(); ?>
+				PLACEHOLDERS: <?php echo get_placeholders(); ?>,
+				PARAM_WHITELIST: <?php echo get_whitelist(); ?>
 			};
 		</script>
 	</head>

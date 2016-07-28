@@ -36,4 +36,7 @@ $(document).ready( () => {
     setTimeout( function() {
         $('#search-query').attr('placeholder', SearchUCF.Utils.getPlaceholder());
     }, 50);
+
+    SearchUCF.Config.ONLOAD_PARAMS = window.location.search;
+
 });
