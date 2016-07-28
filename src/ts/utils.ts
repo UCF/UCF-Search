@@ -25,5 +25,30 @@ module SearchUCF {
         static GetRandom(min: number, max: number): number {
             return Math.floor(Math.random() * (max - min + 1)) + min;
         }
+
+        static GetURLParams() {
+            var params = decodeURIComponent(window.location.search.substring(1)),
+                variables = params.split('&'),
+                retval = {};
+
+            for (var i = 0; i < variables.length; i++) {
+                var paramName = variables[i].split('=');
+                var key = SearchUCF.Utils.CorrectParamCase(paramName[0]);
+                if (key !== null) {
+                    retval[key] = paramName[1];
+                }
+            }
+
+            return retval;
+        }
+
+        static CorrectParamCase(key: string): string {
+            for (var i in SearchUCF.Config.PARAM_WHITELIST) {
+                var param = SearchUCF.Config.PARAM_WHITELIST[i];
+                if (key.toLowerCase() === param.toLowerCase()) {
+                    return param;
+                }
+            }
+        }
     } 
 }

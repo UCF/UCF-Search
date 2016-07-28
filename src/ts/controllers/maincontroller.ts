@@ -14,6 +14,8 @@ module SearchUCF.Controllers {
         constructor($scope: ng.IScope, $location: ng.ILocationService, googleCtl, dirCtl, locCtl) {
             this.scope = $scope;
             this.location = $location;
+            var params = SearchUCF.Utils.GetURLParams();
+            this.location.search(params);
             this.scope.$watch('mainCtl.searchQuery', this.HandleInput);
 
             if (this.location.url()) {
