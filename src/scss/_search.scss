@@ -3,6 +3,16 @@
   display: none !important;
 }
 
+.location-hidden {
+  height: 0;
+  visibility: hidden;
+}
+
+.location-visible {
+  height: auto;
+  visibility: visible;
+}
+
 .search-container {
   background: #f2f2f2;
 
