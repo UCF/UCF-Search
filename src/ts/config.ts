@@ -13,6 +13,5 @@ module SearchUCF {
         static PROXY:boolean = false;
         static PLACEHOLDERS:Array<string> = window.CONFIG.PLACEHOLDERS;
         static PARAM_WHITELIST: Array<string> = window.CONFIG.PARAM_WHITELIST;
-        static ONLOAD_PARAMS: string;
     }
 }
