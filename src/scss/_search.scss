@@ -42,7 +42,7 @@
   .position,
   .loading,
   .no-results {
-    font-family: 'Gotham SSm 2r', 'Gotham SSm A', 'Gotham SSm B';
+    font-family: $gotham;
   }
 
   [class^="icon-"] {
@@ -105,7 +105,7 @@
       background: #f75c50;
       border-radius: 18px;
       display: inline-table;
-      font-family: 'Gotham SSm 2r', 'Gotham SSm A', 'Gotham SSm B';
+      font-family: $gotham;
       height: 19px;
       padding-left: 4px;
       padding-top: 1px;
