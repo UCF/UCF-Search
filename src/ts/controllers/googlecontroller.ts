@@ -59,9 +59,12 @@ module SearchUCF.Controllers {
         }
 
         private pagination() {
+            var pages = $(document).innerWidth() < 768 ? 5 : 10
+            var middlePage = pages == 5 ? 3 : 6;
+
             this.currentPage = Math.ceil(this.startIndex / 10);
-            var startPage = this.currentPage <= 6 ? 1 : this.currentPage - 5;
-            var endPage = this.pageCount < 10 ? this.pageCount: startPage + 10;
+            var startPage = this.currentPage < middlePage ? 1 : this.currentPage - middlePage + 1;
+            var endPage = this.pageCount < 10 ? this.pageCount : startPage + pages;
             this.pages = new Array<number>();
             
             for (var i = startPage; i < endPage; i++) {

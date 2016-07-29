@@ -76,6 +76,10 @@
   .location-results {
     counter-reset: map-list;
     margin-bottom: 32px;
+
+    @media( max-width: $screen-sm ) {
+      margin-top: 24px;
+    }
     
     .location-results-list {
       list-style: upper-alpha;
