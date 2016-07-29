@@ -37,4 +37,7 @@ $(document).ready( () => {
         $('#search-query').attr('placeholder', SearchUCF.Utils.getPlaceholder());
     }, 50);
 
+    $('#ucfhb a[href="#"]').on('click', function(e) {
+        e.preventDefault();
+    });
 });
