@@ -32,10 +32,12 @@ module SearchUCF.Controllers {
         
         SuccessHandler(data, status) {
             super.SuccessHandler(data, status);
-            this.results = data.results.locations;
-            this.resultCount = data.results.locations.length;
-            if (!this.map) {
-                this.initMap();
+            if (data.results) {
+                this.results = data.results.locations;
+                this.resultCount = data.results.locations.length;
+                if (!this.map) {
+                    this.initMap();
+                }
             }
         }
 
