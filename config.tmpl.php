@@ -15,7 +15,7 @@ define('GOOGLE_API_KEY', ''); // Google API Key
 define('GOOGLE_SEARCH_API', 'https://www.googleapis.com/customsearch/v1?');
 define('SEARCH_SERVICE_URL', 'http://searchdev.smca.ucf.edu/service.php');
 define('LOCATIONS_SEARCH_URL', 'http://mapdev.ucf.edu/search/.json');
-define('PROXY_URL', 'http://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'] . 'proxy.php');
+define('PROXY_URL', '/proxy.php');
 
 define('LOCATIONS_ROOT_URL', 'http://mapdev.smca.ucf.edu');
 
