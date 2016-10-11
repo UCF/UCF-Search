@@ -30,7 +30,7 @@ include_once('functions.php');
             return angular.module === 'undefined' ? true : false;
         }
 
-        function getQueryParam(key: string) : string {
+        function getQueryParam(key){
             var result = '';
 
             var params = location.search.substr(1).split('&');
