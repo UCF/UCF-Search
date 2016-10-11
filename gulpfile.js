@@ -14,7 +14,7 @@ var gulp = require('gulp'),
     tsc = require('gulp-typescript-compiler'),
     tsd = require('gulp-tsd'),
     tslint = require('gulp-tslint');
-    
+
 var config = {
   sassPath: './src/scss',
   cssOutPath: './static/css',
@@ -26,15 +26,15 @@ var config = {
 
 gulp.task('bower', function() {
   bower()
-    .pipe(gulp.dest(config.bowerPath));  
+    .pipe(gulp.dest(config.bowerPath));
 });
 
 gulp.task('files', ['bower'], function() {
   gulp.src(config.bowerPath + '/bootstrap-sass-official/assets/fonts/*/*')
     .pipe(gulp.dest(config.fontPath));
-    
+
   gulp.src(config.bowerPath + '/font-awesome/fonts/*')
-    .pipe(gulp.dest(config.fontPath + '/font-awesome')); 
+    .pipe(gulp.dest(config.fontPath + '/font-awesome'));
 });
 
 gulp.task('tsd', ['files'], function(callback) {
@@ -72,7 +72,7 @@ gulp.task('ts', ['ts-lint'], tsCompile);
 
 gulp.task('scss-lint', function() {
   gulp.src(config.sassPath + '/*.scss')
-    .pipe(scsslint()); 
+    .pipe(scsslint());
 });
 
 var scssCompile = function() {
@@ -80,6 +80,13 @@ var scssCompile = function() {
     .pipe(sass().on('error', sass.logError))
     .pipe(minifyCss({compatibility: 'ie8'}))
     .pipe(rename('style.min.css'))
+    .pipe(bless())
+    .pipe(gulp.dest(config.cssOutPath));
+
+  gulp.src(config.sassPath + '/ie.scss')
+    .pipe(sass().on('error', sass.logError))
+    .pipe(minifyCss({compatibility: 'ie7'}))
+    .pipe(rename('ie.min.css'))
     .pipe(bless())
     .pipe(gulp.dest(config.cssOutPath));
 };

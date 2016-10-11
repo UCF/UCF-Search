@@ -23,14 +23,12 @@ if ( $_GET['q'] ) {
 		<meta charset="utf-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<base href="<?php echo $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']; ?>">
+		<base href="//<?php echo $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']; ?>">
 		<title>UCF Search</title>
 		<?php echo TYPOGRAPHY_LINK; ?>
 		<link href="../static/css/style.min.css" rel="stylesheet" />
-		<!--[if IE 7]>
-		<style>
-			.list-inline li { *display: inline; }
-		</style>
+		<!--[if lt IE 9]>
+		<link href="../static/css/ie.min.css" rel="stylesheet" />
 		<![endif]-->
 		<script type="text/javascript" id="ucfhb-script" src="//universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
 	</head>
