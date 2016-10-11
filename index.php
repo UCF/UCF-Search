@@ -34,7 +34,8 @@ include_once('functions.php');
 			<div id="fallback-content" class="hidden">
 				<div class="container">
 					<p>
-						Sorry, something has gone wrong with your search. Click <a id="fallback-anchor" href="">here</a> to try searching www.ucf.edu using Google.com.
+					<?php $url = 'https://www.google.com/search?hl=en&as_q=' . $_GET['q'] . '&as_epq=&as_oq=&as_eq=&as_nlo=&as_nhi=&lr=&cr=&as_qdr=all&as_sitesearch=ucf.edu&as_occt=any&safe=images&as_filetype=&as_rights='; ?>
+						Sorry, something has gone wrong with your search. Click <a id="fallback-anchor" href="<?php echo $url; ?>">here</a> to try searching www.ucf.edu using Google.com.
 					</p>
 				</div>
 			</div>
@@ -76,34 +77,13 @@ include_once('functions.php');
 		<script src="static/js/ng-map.min.js" type="text/javascript"></script>
 		<script src="https://maps.google.com/maps/api/js" type="text/javascript"></script>
 		<script src="static/js/ucfsearch.min.js" type="text/javascript"></script>
-		<script>
+		<script type="text/javascript">
 		(function() {
 			function isIE7or8() {
 				return angular.module === 'undefined' ? true : false;
 			}
-
-			function getQueryParam(key){
-				var result = '';
-
-				var params = location.search.substr(1).split('&');
-
-				for (var i = 0; i < params.length; i++) {
-					var param = params[i].split('=');
-					if (param[0] === key) {
-						return decodeURIComponent(param[1]);
-					}
-				}
-
-				return result;
-			}
-			
 			if (isIE7or8()) {
-				var fbc = document.getElementById('fallback-content'),
-				fbca = document.getElementById('fallback-anchor');
-
-				var q = getQueryParam('q');
-
-				fbca.href = 'https://www.google.com/search?hl=en&as_q=' + q + '&as_epq=&as_oq=&as_eq=&as_nlo=&as_nhi=&lr=&cr=&as_qdr=all&as_sitesearch=ucf.edu&as_occt=any&safe=images&as_filetype=&as_rights='
+				var fbc = document.getElementById('fallback-content');
 				fbc.className = '';
 			}
 		})();
