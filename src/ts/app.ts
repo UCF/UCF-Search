@@ -29,16 +29,6 @@ angular.module('SearchUCFApp').filter('googleMapDirections', SearchUCF.Filters.g
 angular.module('SearchUCFApp').filter('numToAlpha', SearchUCF.Filters.numToAlpha);
 
 window.onload = () => {
-    if ( SearchUCF.Utils.isIE7or8() ) {
-        var fbc = document.getElementById('fallback-content'),
-            fbca = document.getElementById('fallback-anchor');
-
-        var q = SearchUCF.Utils.getQueryParam('q');
-
-        fbca.href = 'https://www.google.com/search?hl=en&as_q=' + q + '&as_epq=&as_oq=&as_eq=&as_nlo=&as_nhi=&lr=&cr=&as_qdr=all&as_sitesearch=ucf.edu&as_occt=any&safe=images&as_filetype=&as_rights='
-        fbc.className = '';
-    }
-
     if ( ! SearchUCF.Utils.corsSupported() ) {
         SearchUCF.Config.PROXY = true;
     }

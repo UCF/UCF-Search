@@ -12,6 +12,39 @@ include_once('functions.php');
 		<title>UCF Search</title>
 		<?php echo TYPOGRAPHY_LINK; ?>
 		<link href="static/css/style.min.css" rel="stylesheet">
+		<script>
+
+		window.onload = function() {
+			if (isIE7or8()) {
+				var fbc = document.getElementById('fallback-content'),
+				fbca = document.getElementById('fallback-anchor');
+
+				var q = getQueryParam('q');
+
+				fbca.href = 'https://www.google.com/search?hl=en&as_q=' + q + '&as_epq=&as_oq=&as_eq=&as_nlo=&as_nhi=&lr=&cr=&as_qdr=all&as_sitesearch=ucf.edu&as_occt=any&safe=images&as_filetype=&as_rights='
+				fbc.className = '';
+			}
+		}
+
+		function isIE7or8() {
+            return angular.module === 'undefined' ? true : false;
+        }
+
+        function getQueryParam(key: string) : string {
+            var result = '';
+
+            var params = location.search.substr(1).split('&');
+
+            for (var i = 0; i < params.length; i++) {
+                var param = params[i].split('=');
+                if (param[0] === key) {
+                    return decodeURIComponent(param[1]);
+                }
+            }
+
+            return result;
+        }
+		</script>
 		<script type="text/javascript" id="ucfhb-script" src="//universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
 		<script type="text/javascript">
 			window.CONFIG = {
