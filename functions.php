@@ -47,4 +47,28 @@ function get_whitelist() {
 	return json_encode( unserialize( PARAM_WHITELIST ) );
 }
 
+function get_fallback_google_results() {
+	$whitelist = array_fill_keys( unserialize( PARAM_WHITELIST ), null );
+
+	$get_params = array_intersect_key( $_GET, $whitelist );
+	$get_params['key'] = GOOGLE_API_KEY;
+	$get_params['cx'] = GSS_ID;
+	$params = http_build_query( $get_params );
+	$url =  GOOGLE_SEARCH_API . '?' . $params;
+
+	$opts = array(
+		'http' => array(
+			'method'  => 'GET',
+			'timeout' => 15
+		)
+	);
+
+	$context = stream_context_create( $opts );
+
+	$results = file_get_contents( $url, false, $context );
+
+	return json_decode( $results );
+}
+
+
 ?>

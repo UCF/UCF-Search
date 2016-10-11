@@ -27,6 +27,11 @@ include_once('functions.php');
 				PARAM_WHITELIST: <?php echo get_whitelist(); ?>
 			};
 		</script>
+		<!--[if IE]>
+		<script type="text/javascript">
+			window.location = "fallback/" + window.location.search;
+		</script>
+		<![endif]-->
 	</head>
 	<body>
 		<?php include_once('header.php'); ?>
@@ -77,16 +82,5 @@ include_once('functions.php');
 		<script src="static/js/ng-map.min.js" type="text/javascript"></script>
 		<script src="https://maps.google.com/maps/api/js" type="text/javascript"></script>
 		<script src="static/js/ucfsearch.min.js" type="text/javascript"></script>
-		<script type="text/javascript">
-		(function() {
-			function isIE7or8() {
-				return angular.module === 'undefined' ? true : false;
-			}
-			if (isIE7or8()) {
-				var fbc = document.getElementById('fallback-content');
-				fbc.className = '';
-			}
-		})();
-		</script>
 	</body>
 </html>
