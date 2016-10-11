@@ -18,6 +18,25 @@ module SearchUCF {
             }
         }
 
+        static isIE7or8() {
+            return angular.module === 'undefined' ? true : false;
+        }
+
+        static getQueryParam(key: string) : string {
+            var result = '';
+
+            var params = location.search.substr(1).split('&');
+
+            for (var i = 0; i < params.length; i++) {
+                var param = params[i].split('=');
+                if (param[0] === key) {
+                    return decodeURIComponent(param[1]);
+                }
+            }
+
+            return result;
+        }
+
         static getPlaceholder(): string {
             return SearchUCF.Config.PLACEHOLDERS[SearchUCF.Utils.GetRandom(0, SearchUCF.Config.PLACEHOLDERS.length - 1)];
         }

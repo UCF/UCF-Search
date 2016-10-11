@@ -31,6 +31,13 @@ include_once('functions.php');
 	<body>
 		<?php include_once('header.php'); ?>
 		<div class="page-content" ng-app="SearchUCFApp">
+			<div id="fallback-content" class="hidden">
+				<div class="container">
+					<p>
+						Sorry, something has gone wrong with your search. Click <a id="fallback-anchor" href="">here</a> to try searching www.ucf.edu using Google.com.
+					</p>
+				</div>
+			</div>
 			<div ng-controller="MainController as mainCtl">
 				<div class="search-container">
 					<div class="container">
