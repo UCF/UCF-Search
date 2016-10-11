@@ -31,7 +31,7 @@ if ( $_GET['q'] ) {
 		<style>
 			.list-inline li { *display: inline; }
 		</style>
-		<!![endif]-->
+		<![endif]-->
 		<script type="text/javascript" id="ucfhb-script" src="//universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
 	</head>
 	<body>
