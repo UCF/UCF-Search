@@ -36,14 +36,6 @@ include_once('functions.php');
 	<body>
 		<?php include_once('header.php'); ?>
 		<div class="page-content" ng-app="SearchUCFApp">
-			<div id="fallback-content" class="hidden">
-				<div class="container">
-					<p>
-					<?php $url = 'https://www.google.com/search?hl=en&as_q=' . $_GET['q'] . '&as_epq=&as_oq=&as_eq=&as_nlo=&as_nhi=&lr=&cr=&as_qdr=all&as_sitesearch=ucf.edu&as_occt=any&safe=images&as_filetype=&as_rights='; ?>
-						Sorry, something has gone wrong with your search. Click <a id="fallback-anchor" href="<?php echo $url; ?>">here</a> to try searching www.ucf.edu using Google.com.
-					</p>
-				</div>
-			</div>
 			<div ng-controller="MainController as mainCtl">
 				<div class="search-container">
 					<div class="container">
