@@ -27,6 +27,11 @@ include_once('functions.php');
 				PARAM_WHITELIST: <?php echo get_whitelist(); ?>
 			};
 		</script>
+		<!--[if lt IE 9]>
+		<script type="text/javascript">
+			window.location = "fallback/" + window.location.search;
+		</script>
+		<![endif]-->
 	</head>
 	<body>
 		<?php include_once('header.php'); ?>

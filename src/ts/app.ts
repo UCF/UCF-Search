@@ -28,7 +28,7 @@ angular.module('SearchUCFApp').filter('removeDashes', SearchUCF.Filters.removeDa
 angular.module('SearchUCFApp').filter('googleMapDirections', SearchUCF.Filters.googleMapDirections);
 angular.module('SearchUCFApp').filter('numToAlpha', SearchUCF.Filters.numToAlpha);
 
-$(document).ready( () => {
+window.onload = () => {
     if ( ! SearchUCF.Utils.corsSupported() ) {
         SearchUCF.Config.PROXY = true;
     }
@@ -40,4 +40,4 @@ $(document).ready( () => {
     $('#ucfhb a[href="#"]').on('click', function(e) {
         e.preventDefault();
     });
-});
+};
