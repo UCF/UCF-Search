@@ -1,6 +1,6 @@
 {
     "name": "django-ucf-search",
-    "version": "v1.0.10",
+    "version": "v1.0.11",
     "homepage": "https://github.com/UCF/django-ucf-search",
     "authors": [
         "UCF Web Communications"
