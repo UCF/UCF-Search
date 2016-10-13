@@ -7,7 +7,7 @@ if ( $_GET['q'] ) {
 	$currentPage = ceil( $results->queries->request[0]->startIndex / 10 );
 	$resultCount = $results->searchInformation->totalResults;
 	$items = $results->items;
-	$spelling = is_set( $results->spelling ) ? $results->spelling : null;
+	$spelling = isset( $results->spelling ) ? $results->spelling : null;
 	$pageCount = floor( $resultCount / 10 );
 	$featuredResults = isset( $results->promotions ) ? $results->promotions : null;
 	$searchQuery = $_GET['q'];
