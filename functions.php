@@ -75,7 +75,7 @@ function get_fallback_google_results() {
 }
 
 function get_fallback_google_pagination( $results ) {
-	$retval = [];
+	$retval = array();
 
 	$whitelist = array_fill_keys( unserialize( PARAM_WHITELIST ), null );
 	$params = array_intersect_key( $_GET, $whitelist );
