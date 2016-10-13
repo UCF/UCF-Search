@@ -9,7 +9,7 @@ if ( $_GET['q'] ) {
 	$items = $results->items;
 	$spelling = $results->spelling;
 	$pageCount = floor( $resultCount / 10 );
-	$featuredResults = $results->promotions ? $results->promotion : null;
+	$featuredResults = $results->promotions;
 	$searchQuery = $_GET['q'];
 }
 

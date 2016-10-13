@@ -80,9 +80,7 @@ function get_fallback_google_pagination( $results ) {
 	$whitelist = array_fill_keys( unserialize( PARAM_WHITELIST ), null );
 	$params = array_intersect_key( $_GET, $whitelist );
 
-	$nextPage = $params;
-	$prevPage = $params;
-	$pageParam = $params;
+	$nextPage = $prevPage = $pageParam = $params;
 
 	if ( $results->queries->nextPage ) {
 		$nextPage['start'] = $results->queries->nextPage[0]->startIndex;
@@ -101,7 +99,7 @@ function get_fallback_google_pagination( $results ) {
 	$retval['pages'] = [];
 
 	for( $i = $startPage; $i < $endPage; $i++ ) {
-		$pageParam ['start'] = ( $i - 1 ) * 10 + 1;
+		$pageParam['start'] = ( $i - 1 ) * 10 + 1;
 		$retval['pages'][$i] = './?' .  http_build_query( $pageParam );
 	}
 
