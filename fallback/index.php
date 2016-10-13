@@ -4,15 +4,12 @@ include_once('../functions.php');
 
 if ( $_GET['q'] ) {
 	$results = get_fallback_google_results();
-	$nextPage = $results->queries->nextPage;
-	$prevPage = $results->queries->previousPage;
-	$startIndex = $results->queries->request[0]->startIndex;
-	$endIndex = $results->queries->request[0]->count + $startIndex - 1;
+	$currentPage = ceil( $results->queries->request[0]->startIndex / 10 );
 	$resultCount = $results->searchInformation->totalResults;
 	$items = $results->items;
 	$spelling = $results->spelling;
 	$pageCount = floor( $resultCount / 10 );
-	$featuredResults = $results->promotions;
+	$featuredResults = $results->promotions ? $results->promotion : null;
 	$searchQuery = $_GET['q'];
 }
 
@@ -107,7 +104,19 @@ if ( $_GET['q'] ) {
 										<?php endforeach; ?>
 									</div>
 								</div>
-
+								<div id="pagination">
+									<div class="btn-group" role="tablist" aria-label="pagination">
+										<?php if ( $results->pagination['prevPage'] ) : ?>
+										<a href="<?php echo $results->pagination['prevPage']; ?>" class="btn btn-default"><i class="fa fa-chevron-left"></i> Previous</a>
+										<?php endif; ?>
+										<?php foreach( $results->pagination['pages'] as $i => $page ) : ?>
+										<a href="<?php echo $page; ?>" class="btn btn-default<?php echo $currentPage == $i ? ' active' : ''; ?>"><?php echo $i; ?></a>
+										<?php endforeach; ?>
+										<?php if ( $results->pagination['nextPage'] ) : ?>
+										<a href="<?php echo $results->pagination['nextPage']; ?>" class="btn btn-default">Next <i class="fa fa-chevron-right"></i> </a>
+										<?php endif; ?>
+									</div>
+								</div>
 							</article>
 						</div>
 					</div>
