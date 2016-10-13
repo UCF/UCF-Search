@@ -96,7 +96,7 @@ function get_fallback_google_pagination( $results ) {
 	$pageCount = ceil( $results->searchInformation->totalResults / 10 );
 	$startPage = $currentPage < 6 ? 1 : $currentPage - 5;
 	$endPage = $pageCount < 10 ? $pageCount : $startPage + 10;
-	$retval['pages'] = [];
+	$retval['pages'] = array();
 
 	for( $i = $startPage; $i < $endPage; $i++ ) {
 		$pageParam['start'] = ( $i - 1 ) * 10 + 1;
