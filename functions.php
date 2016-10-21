@@ -67,8 +67,43 @@ function get_fallback_google_results() {
 
 	$results = file_get_contents( $url, false, $context );
 
-	return json_decode( $results );
+	$retval = json_decode( $results );
+
+	$retval->pagination = get_fallback_google_pagination( $retval );
+
+	return $retval;
 }
 
+function get_fallback_google_pagination( $results ) {
+	$retval = array();
+
+	$whitelist = array_fill_keys( unserialize( PARAM_WHITELIST ), null );
+	$params = array_intersect_key( $_GET, $whitelist );
+
+	$nextPage = $prevPage = $pageParam = $params;
+
+	if ( $results->queries->nextPage ) {
+		$nextPage['start'] = $results->queries->nextPage[0]->startIndex;
+		$retval['nextPage'] = './?' . http_build_query( $nextPage );
+	}
+
+	if ( $results->queries->previousPage ) {
+		$prevPage['start'] = $results->queries->previousPage[0]->start;
+		$retval['prevPage'] = './?' . http_build_query( $prevPage );
+	}
+
+	$currentPage = ceil( $results->queries->request[0]->startIndex / 10 );
+	$pageCount = ceil( $results->searchInformation->totalResults / 10 );
+	$startPage = $currentPage < 6 ? 1 : $currentPage - 5;
+	$endPage = $pageCount < 10 ? $pageCount : $startPage + 10;
+	$retval['pages'] = array();
+
+	for( $i = $startPage; $i < $endPage; $i++ ) {
+		$pageParam['start'] = ( $i - 1 ) * 10 + 1;
+		$retval['pages'][$i] = './?' .  http_build_query( $pageParam );
+	}
+
+	return $retval;
+}
 
 ?>
