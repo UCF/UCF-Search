@@ -47,6 +47,48 @@ function get_whitelist() {
 	return json_encode( unserialize( PARAM_WHITELIST ) );
 }
 
+function display_social_menu( $items ) {
+	ob_start();
+?>
+	<div class="social-menu">
+	<?php foreach ( $items as $item ) : $icon = get_social_icon( $item->url ); ?>
+		<a href="<?php echo $item->url; ?>" class="social-menu-link ga-event-link">
+			<span class="social-menu-icon <?php echo $icon; ?>"></span>
+		</a>
+	<?php endforeach; ?>
+	</div>
+<?php
+
+	echo ob_get_clean();
+}
+
+function get_social_icon( $item_slug ) {
+	switch( true ) {
+		case stristr( $item_slug, 'facebook' ):
+			return 'fa fa-facebook';
+		case stristr( $item_slug, 'twitter' ):
+			return 'fa fa-twitter';
+		case stristr( $item_slug, 'google' ):
+			return 'fa fa-google-plus';
+		case stristr( $item_slug, 'linkedin' ):
+			return 'fa fa-linkedin';
+		case stristr( $item_slug, 'instagram' ):
+			return 'fa fa-instagram';
+		case stristr( $item_slug, 'pinterest' ):
+			return 'fa fa-pinterest-p';
+		case stristr( $item_slug, 'youtube' ):
+			return 'fa fa-youtube';
+		case stristr( $item_slug, 'flickr' ):
+			return 'fa fa-flickr';
+		case stristr( $item_slug, 'vine' ):
+			return 'fa fa-vine';
+		case stristr( $item_slug, 'social' ):
+			return 'fa fa-share-alt';
+		default:
+			return 'fa fa-pencil';
+	}
+}
+
 function get_fallback_google_results() {
 	$whitelist = array_fill_keys( unserialize( PARAM_WHITELIST ), null );
 
