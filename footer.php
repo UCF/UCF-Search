@@ -7,19 +7,13 @@
 ?>
 <footer id="footer">
 	<div id="footer-navwrap">
-		<ul id="footer-menu" class="list-inline site-footer-menu">
+		<ul id="footer-menu" class="menu list-inline site-footer-menu text-center">
 		<?php foreach( $nav_items->items as $nav_item ) : ?>
 			<li><a href="<?php echo $nav_item->url; ?>"><?php echo $nav_item->title; ?></a></li>
 		<?php endforeach; ?>
 		</ul>
 	</div>
-	<div id="social-menu-wrap" class="menu-social-links-container">
-		<ul id="social-menu" class="list-unstyled list-inline text-center screen-only">
-		<?php foreach( $social_items->items as $nav_item ) : ?>
-			<li><a href="<?php echo $nav_item->url; ?>"><?php echo $nav_item->title; ?></a></li>
-		<?php endforeach; ?>	
-		</ul>	
-	</div>
+	<?php echo display_social_menu( $social_items->items ); ?>
 	<p id="subfooter" role="contentinfo" class="vcard">
 		<span class="adr">
 			<span class="street-address">4000 Central Florida Blvd. </span>
