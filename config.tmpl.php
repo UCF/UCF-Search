@@ -11,7 +11,7 @@ define('SOCIAL_MENU_ID', 50); // The ID of the main site social menu.
 
 define('GSS_ID', ''); // Google Site Search ID
 define('GOOGLE_API_KEY', ''); // Google API Key
-define('GOOGLE_MAP_API_KEY', '***REMOVED***'); // Google Map API Key
+define('GOOGLE_MAP_API_KEY', ''); // Google Map API Key
 
 define('GOOGLE_SEARCH_API', 'https://www.googleapis.com/customsearch/v1?');
 define('SEARCH_SERVICE_URL', 'http://searchdev.smca.ucf.edu/service.php');
