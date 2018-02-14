@@ -1,7 +1,7 @@
-var gulp = require('gulp'),
+var browserSync = require('browser-sync').create(),
+    gulp = require('gulp'),
     sass = require('gulp-sass'),
     minifyCss = require('gulp-minify-css'),
-    bless = require('gulp-bless'),
     notify = require('gulp-notify'),
     bower = require('gulp-bower'),
     concat = require('gulp-concat'),
@@ -13,16 +13,19 @@ var gulp = require('gulp'),
     scsslint = require('gulp-scss-lint'),
     tsc = require('gulp-typescript-compiler'),
     tsd = require('gulp-tsd'),
-    tslint = require('gulp-tslint');
+    tslint = require('gulp-tslint'),
+    merge = require('merge');
 
-var config = {
+var configLocal = require('./gulp-config.json'),
+  config = {
   sassPath: './src/scss',
   cssOutPath: './static/css',
   tsPath: './src/ts',
   jsOutPath: './static/js',
   fontPath: './static/fonts',
   bowerPath: './src/components'
-};
+},
+config = merge(config, configLocal);
 
 gulp.task('bower', function() {
   bower()
@@ -80,15 +83,14 @@ var scssCompile = function() {
     .pipe(sass().on('error', sass.logError))
     .pipe(minifyCss({compatibility: 'ie8'}))
     .pipe(rename('style.min.css'))
-    .pipe(bless())
     .pipe(gulp.dest(config.cssOutPath));
 
   gulp.src(config.sassPath + '/ie.scss')
     .pipe(sass().on('error', sass.logError))
     .pipe(minifyCss({compatibility: 'ie7'}))
     .pipe(rename('ie.min.css'))
-    .pipe(bless())
-    .pipe(gulp.dest(config.cssOutPath));
+    .pipe(gulp.dest(config.cssOutPath))
+    .pipe(browserSync.stream());
 };
 
 gulp.task('css-default', ['bower', 'files', 'scss-lint'], scssCompile);
@@ -96,8 +98,18 @@ gulp.task('css-default', ['bower', 'files', 'scss-lint'], scssCompile);
 gulp.task('css', ['scss-lint'], scssCompile);
 
 gulp.task('watch', function() {
+  if (config.sync) {
+    browserSync.init({
+        proxy: {
+          target: config.syncTarget
+        }
+    });
+  }
+
   gulp.watch(config.sassPath + '/*.scss', ['css']);
-  gulp.watch(config.tsPath + '/**/*.ts', ['ts']);
+  gulp.watch(config.tsPath + '/**/*.ts', ['ts']).on('change', browserSync.reload);
+  gulp.watch('./**/*.html').on('change', browserSync.reload);
+  gulp.watch('./**/*.php').on('change', browserSync.reload);
 });
 
 gulp.task('default', ['bower', 'files', 'tsd', 'css-default', 'ts-default']);
