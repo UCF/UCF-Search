@@ -4,15 +4,16 @@
 }
 
 #header-menu {
-  @include center-block();
+  // @include center-block();
   margin-bottom: 20px;
   margin-top: 20px;
 
   li {
+
     @media (max-width: $screen-sm-max) {
       padding: 0;
     }
-    
+
     &:last-child {
       height: 25px;
 
@@ -35,16 +36,18 @@
         margin-top: -5px;
         padding: 4px 12px;
         text-align: center;
-        -ms-touch-action: manipulation;
-        touch-action: manipulation;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
-        user-select: none;
+                user-select: none;
         vertical-align: middle;
         white-space: nowrap;
 
+        -ms-touch-action: manipulation;
+            touch-action: manipulation;
+        -webkit-user-select: none;
+           -moz-user-select: none;
+            -ms-user-select: none;
+
         @media (min-width: $screen-md-min) {
+
           @include body-prefix('.ie9') {
             top: 1px;
           }
@@ -84,6 +87,7 @@
   }
 
   a[href]:after {
+
     @media print {
       content: '';
     }

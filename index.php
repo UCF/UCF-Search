@@ -37,27 +37,44 @@ include_once('functions.php');
 		<?php include_once('header.php'); ?>
 		<div class="page-content" ng-app="SearchUCFApp">
 			<div ng-controller="MainController as mainCtl">
-				<div class="search-container">
+				<div class="search-container bg-faded">
 					<div class="container">
-						<div class="row">
+						<div class="row py-2">
 							<div class="col-md-3">
-								<h1>Search UCF</h1>
+								<h1 class="h2 text-uppercase">Search UCF</h1>
 							</div>
 							<div class="col-md-9">
-								<search-form></search-form>
+								<script>
+									(function() {
+										var myCallback = function() {
+											$('input.gsc-input').keyup(function(e) { if(e.keyCode == 13 || e.which == 13) {  console.log('enter pressed'); }});
+      										$('input.gsc-search-button').on('click', function(e) { console.log('clicked');});
+										};
+										window.__gcse = {
+											callback: myCallback
+										};
+										var cx = '009331416013567697279:cepteg1vnaa';
+										var gcse = document.createElement('script');
+										gcse.type = 'text/javascript';
+										gcse.async = true;
+										gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+										var s = document.getElementsByTagName('script')[0];
+										s.parentNode.insertBefore(gcse, s);
+									})();
+								</script>
+								<gcse:searchbox></gcse:searchbox>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div class="container results-container">
-					<div class="row" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
+				<div class="container results-container mt-3">
+					<div class="row">
 						<div class="col-md-8">
 							<article role="main">
-								<search-results></search-results>
-								<pagination></pagination>
+								<gcse:searchresults></gcse:searchresults>
 							</article>
 						</div>
-						<div class="col-md-3 col-md-offset-1" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
+						<div class="col-md-3 offset-md-1 mt-3" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
 							<article>
 								<location-results></location-results>
 								<directory-results></directory-results>
