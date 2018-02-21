@@ -46,13 +46,35 @@ include_once('functions.php');
 							<div class="col-md-9">
 								<script>
 									(function() {
-										var myCallback = function() {
-											$('input.gsc-input').keyup(function(e) { if(e.keyCode == 13 || e.which == 13) {  console.log('enter pressed'); }});
-      										$('input.gsc-search-button').on('click', function(e) { console.log('clicked');});
+										var gcseCallback = function() {
+											if (document.readyState != 'complete')
+												return google.setOnLoadCallback(gcseCallback, true);
+											console.log(google.search.cse.element.getAllElements());
+
+											// event handler option
+											// $('input.gsc-input').keyup(function(e) { if(e.keyCode == 13 || e.which == 13) {  console.log('enter pressed'); }});
+      										// $('input.gsc-search-button').on('click', function(e) { console.log('clicked');});
+
+											// google.search.cse.element.render({gname:'gsearch', div:'___gcse_1', tag:'searchresults', attributes:{linkTarget:''}});
+											// var element = google.search.cse.element.getElement('gsearch');
+											// element.execute('this is my query');
+											// $('input.gsc-input').keyup(function(e) {
+											// 	if(e.keyCode == 13 || e.which == 13) {
+											// 		window.location.hash = '?q=' + $(e.target).val();
+											// 	}
+											// });
+      										// $('input.gsc-search-button').on('click', function(e) {
+											// 	window.location.hash = '?q=' + $('input.gsc-input').val();
+											// });
+											// $('input.gsc-input').on('input', function(e) {
+											// 	console.log($(e.target).val());
+											// 	window.location.hash = '?q=' + $(e.target).val();
+											// });
 										};
 										window.__gcse = {
-											callback: myCallback
+											callback: gcseCallback
 										};
+										console.log(window.__gcse);
 										var cx = '009331416013567697279:cepteg1vnaa';
 										var gcse = document.createElement('script');
 										gcse.type = 'text/javascript';
