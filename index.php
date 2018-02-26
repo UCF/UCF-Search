@@ -36,7 +36,7 @@ include_once('functions.php');
 	<body>
 		<?php include_once('header.php'); ?>
 		<div class="page-content" ng-app="SearchUCFApp">
-			<div ng-controller="MainController as mainCtl">
+			<div>
 				<div class="search-container bg-faded">
 					<div class="container">
 						<div class="row py-2">
@@ -44,52 +44,12 @@ include_once('functions.php');
 								<h1 class="h2 text-uppercase">Search UCF</h1>
 							</div>
 							<div class="col-md-9">
-								<script>
-									(function() {
-										var gcseCallback = function() {
-											if (document.readyState != 'complete')
-												return google.setOnLoadCallback(gcseCallback, true);
-											console.log(google.search.cse.element.getAllElements());
-
-											// event handler option
-											// $('input.gsc-input').keyup(function(e) { if(e.keyCode == 13 || e.which == 13) {  console.log('enter pressed'); }});
-      										// $('input.gsc-search-button').on('click', function(e) { console.log('clicked');});
-
-											// google.search.cse.element.render({gname:'gsearch', div:'___gcse_1', tag:'searchresults', attributes:{linkTarget:''}});
-											// var element = google.search.cse.element.getElement('gsearch');
-											// element.execute('this is my query');
-											// $('input.gsc-input').keyup(function(e) {
-											// 	if(e.keyCode == 13 || e.which == 13) {
-											// 		window.location.hash = '?q=' + $(e.target).val();
-											// 	}
-											// });
-      										// $('input.gsc-search-button').on('click', function(e) {
-											// 	window.location.hash = '?q=' + $('input.gsc-input').val();
-											// });
-											// $('input.gsc-input').on('input', function(e) {
-											// 	console.log($(e.target).val());
-											// 	window.location.hash = '?q=' + $(e.target).val();
-											// });
-										};
-										window.__gcse = {
-											callback: gcseCallback
-										};
-										console.log(window.__gcse);
-										var cx = '009331416013567697279:cepteg1vnaa';
-										var gcse = document.createElement('script');
-										gcse.type = 'text/javascript';
-										gcse.async = true;
-										gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
-										var s = document.getElementsByTagName('script')[0];
-										s.parentNode.insertBefore(gcse, s);
-									})();
-								</script>
 								<gcse:searchbox></gcse:searchbox>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div class="container results-container mt-3">
+				<div class="container results-container mt-3" ng-controller="MainController as mainCtl">
 					<div class="row">
 						<div class="col-md-8">
 							<article role="main">
@@ -112,5 +72,55 @@ include_once('functions.php');
 		<script src="static/js/ng-map.min.js" type="text/javascript"></script>
 		<script src="https://maps.google.com/maps/api/js?key=<?php echo GOOGLE_MAP_API_KEY; ?>" type="text/javascript"></script>
 		<script src="static/js/ucfsearch.min.js" type="text/javascript"></script>
+
+		<script>
+			(function() {
+				var cx = '009331416013567697279:cepteg1vnaa';
+				var gcse = document.createElement('script');
+				gcse.type = 'text/javascript';
+				gcse.async = true;
+				gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+				var s = document.getElementsByTagName('script')[0];
+				s.parentNode.insertBefore(gcse, s);
+			})();
+
+			(function() {
+				var $searchContainer;
+
+				function setWindowHash() {
+					window.location.hash = '?q=' + $searchContainer.find('input.gsc-input').val();
+				}
+
+				function setupEventHandlers() {
+					// Search input handler
+					$searchContainer.on('keyup', 'input.gsc-input', function(e) {
+						// if enter key pressed
+						if(e.keyCode == 13 || e.which == 13) {
+							setWindowHash();
+						}
+					});
+					// Search button click handler
+					$searchContainer.on('click', '.gsc-search-button', function() {
+						setWindowHash();
+					});
+					// Autocomplete click handler
+					$('body').on('click', '.gsc-completion-container span', function() {
+						console.log('autocomplete');
+					});
+					// Clear search click handler
+					$searchContainer.on('click', '.gsst_a', function() {
+						$searchContainer.find('input.gsc-input').val('');
+						setWindowHash();
+					});
+				}
+
+				function searchInit() {
+					$searchContainer = $('.search-container');
+					setupEventHandlers();
+				}
+
+				$(searchInit);
+			})();
+		</script>
 	</body>
 </html>
