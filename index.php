@@ -33,7 +33,7 @@ include_once('functions.php');
 		</script>
 		<![endif]-->
 	</head>
-	<body>
+	<body class="d-flex flex-column">
 		<?php include_once('header.php'); ?>
 		<div class="page-content" ng-app="SearchUCFApp">
 			<div>
