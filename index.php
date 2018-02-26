@@ -74,55 +74,5 @@ include_once('functions.php');
 		<script src="static/js/ng-map.min.js" type="text/javascript"></script>
 		<script src="https://maps.google.com/maps/api/js?key=<?php echo GOOGLE_MAP_API_KEY; ?>" type="text/javascript"></script>
 		<script src="static/js/ucfsearch.min.js" type="text/javascript"></script>
-
-		<script>
-			(function() {
-				var cx = '009331416013567697279:cepteg1vnaa';
-				var gcse = document.createElement('script');
-				gcse.type = 'text/javascript';
-				gcse.async = true;
-				gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
-				var s = document.getElementsByTagName('script')[0];
-				s.parentNode.insertBefore(gcse, s);
-			})();
-
-			(function() {
-				var $searchContainer;
-
-				function setWindowHash() {
-					window.location.hash = '?q=' + $searchContainer.find('input.gsc-input').val();
-				}
-
-				function setupEventHandlers() {
-					// Search input handler
-					$searchContainer.on('keyup', 'input.gsc-input', function(e) {
-						// if enter key pressed
-						if(e.keyCode == 13 || e.which == 13) {
-							setWindowHash();
-						}
-					});
-					// Search button click handler
-					$searchContainer.on('click', '.gsc-search-button', function() {
-						setWindowHash();
-					});
-					// Autocomplete click handler
-					$('body').on('click', '.gsc-completion-container span', function() {
-						console.log('autocomplete');
-					});
-					// Clear search click handler
-					$searchContainer.on('click', '.gsst_a', function() {
-						$searchContainer.find('input.gsc-input').val('');
-						setWindowHash();
-					});
-				}
-
-				function searchInit() {
-					$searchContainer = $('.search-container');
-					setupEventHandlers();
-				}
-
-				$(searchInit);
-			})();
-		</script>
 	</body>
 </html>
