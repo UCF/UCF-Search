@@ -5,9 +5,9 @@ define('MENU_API_ROOT', 'http://www.ucf.edu/wp-json/ucf-rest-menus/v1/menus/'); 
 
 define('TYPOGRAPHY_LINK', '<link rel="stylesheet" type="text/css" href="https://cloud.typography.com/730568/7174352/css/fonts.css" />');
 
-define('HEADER_MENU_ID', 52); // The ID of the main site header menu.
-define('FOOTER_MENU_ID', 48); // The ID of the main site footer menu.
-define('SOCIAL_MENU_ID', 50); // The ID of the main site social menu.
+define('HEADER_MENU_ID', 23); // The ID of the main site header menu.
+define('FOOTER_MENU_ID', 24); // The ID of the main site footer menu.
+define('SOCIAL_MENU_ID', 26); // The ID of the main site social menu.
 
 define('GSS_ID', '009331416013567697279:wjbyjbvcq8o');
 define('GOOGLE_API_KEY', 'AIzaSyCMGfdDaSfjqv5zYoS0mTJnOT3e9MURWkU');
