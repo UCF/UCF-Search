@@ -5,9 +5,9 @@ define('MENU_API_ROOT', 'path/to/main-site/menu/api/'); // The URL of the main s
 
 define('TYPOGRAPHY_LINK', '<link rel="stylesheet" type="text/css" href="URL/TO/TYPOGRAPHY/CSS" />');
 
-define('HEADER_MENU_ID', 52); // The ID of the main site header menu.
-define('FOOTER_MENU_ID', 48); // The ID of the main site footer menu.
-define('SOCIAL_MENU_ID', 50); // The ID of the main site social menu.
+define('HEADER_MENU_ID', 23); // The ID of the main site header menu.
+define('FOOTER_MENU_ID', 24); // The ID of the main site footer menu.
+define('SOCIAL_MENU_ID', 26); // The ID of the main site social menu.
 
 define('GSS_ID', ''); // Google Site Search ID
 define('GOOGLE_API_KEY', ''); // Google API Key
@@ -22,7 +22,7 @@ define('LOCATIONS_ROOT_URL', 'http://mapdev.smca.ucf.edu');
 
 define('SEARCH_SERVICE_RESULT_LIMIT', 4);
 
-/* Parameters to whitelist for proxy 
+/* Parameters to whitelist for proxy
  * (to prevent just anything from being passed in)
  **/
 $whitelist = array(
