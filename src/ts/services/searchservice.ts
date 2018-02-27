@@ -3,10 +3,8 @@ module SearchUCF.Services {
     import Config = SearchUCF.Config;
 
     export interface ISearchService {
-        GetGoogleResults(search: string, successCallback: Function, errorCallback: Function);
         GetDirectoryResults(search: string, successCallback: Function, errorCallback: Function);
         GetLocationResults(search: string, successCallback: Function, errorCallback: Function);
-        GetGenericResults(url: string, params: any, successCallback: Function, errorCallback: Function);
     }
 
     export class SearchService {
@@ -30,7 +28,7 @@ module SearchUCF.Services {
                     query.error(error, code);
                 });
         }
-        
+
         private UpdateLocation(search: string) {
             var args = this.location.search();
             if (search !== this.previousQuery) {
@@ -41,28 +39,10 @@ module SearchUCF.Services {
                     args[arg] = null;
                 }
             }
-            
+
             this.location.search(args);
-            
+
             return args;
-        }
-
-        GetGoogleResults(search: string, successCallback: Function, errorCallback: Function) {
-            var args = this.UpdateLocation(search);
-            args.cx = Config.GSS_KEY;
-            args.key = Config.GOOGLE_API_KEY;
-
-            if ( SearchUCF.Config.PROXY ) {
-                args.type = 'google';
-            }
-
-            this.GetSearchResults({
-                params: args,
-                success: successCallback,
-                error: errorCallback,
-                url: Config.PROXY ? Config.PROXY_URL : Config.GOOGLE_SEARCH_API
-            });
-            this.previousQuery = search;
         }
 
         GetDirectoryResults(search: string, successCallback: Function, errorCallback: Function) {
@@ -100,15 +80,6 @@ module SearchUCF.Services {
                 success: successCallback,
                 error: errorCallback,
                 url: Config.PROXY ? Config.PROXY_URL : Config.LOCATIONS_SEARCH_URL
-            });
-        }
-
-        GetGenericResults(url: string, params: any, successCallback: Function, errorCallback: Function) {
-            this.GetSearchResults({
-                params: params,
-                success: successCallback,
-                error: errorCallback,
-                url: url
             });
         }
     }

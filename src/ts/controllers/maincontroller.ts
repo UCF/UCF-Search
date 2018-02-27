@@ -8,7 +8,7 @@ module SearchUCF.Controllers {
 
         scope: ng.IScope;
         location: ng.ILocationService;
-        
+
         searchQuery: string;
 
         constructor($scope: ng.IScope, $location: ng.ILocationService, googleCtl, dirCtl, locCtl) {
@@ -28,11 +28,11 @@ module SearchUCF.Controllers {
                 }
             }
         }
-        
+
         UpdateLocation(query) {
             this.location.search('q', query);
         }
-        
+
         HandleInput(newValue, oldValue, scope) {
             var controller = scope.mainCtl;
             controller.UpdateLocation(newValue);
