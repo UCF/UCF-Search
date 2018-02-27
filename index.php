@@ -44,7 +44,7 @@ include_once('functions.php');
 								<h1 class="h2 text-uppercase">Search UCF</h1>
 							</div>
 							<div class="col-md-9">
-								<gcse:searchbox></gcse:searchbox>
+								<gcse:searchbox enableAutoComplete="false"></gcse:searchbox>
 							</div>
 						</div>
 					</div>

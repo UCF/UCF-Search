@@ -1,4 +1,5 @@
 /// <reference path="app.d.ts" />
+
 angular.module('SearchUCFApp', ['ngMap']);
 
 // Sevices
@@ -6,21 +7,12 @@ angular.module('SearchUCFApp').service('SearchService', SearchUCF.Services.Searc
 
 // Controllers
 angular.module('SearchUCFApp').controller('MainController', SearchUCF.Controllers.MainController);
-angular.module('SearchUCFApp').controller('GoogleController', SearchUCF.Controllers.GoogleController);
 angular.module('SearchUCFApp').controller('DirectoryController', SearchUCF.Controllers.DirectoryController);
 angular.module('SearchUCFApp').controller('LocationController', SearchUCF.Controllers.LocationController);
 
 // Directives
-angular.module('SearchUCFApp').directive('searchForm', SearchUCF.Directives.SearchFormDirective);
-angular.module('SearchUCFApp').directive('featuredResults', SearchUCF.Directives.FeaturedResultsDirective);
-angular.module('SearchUCFApp').directive('searchResults', SearchUCF.Directives.SearchResultsDirective);
 angular.module('SearchUCFApp').directive('directoryResults', SearchUCF.Directives.DirectoryResultsDirective);
 angular.module('SearchUCFApp').directive('locationResults', SearchUCF.Directives.LocationResultsDirective);
-
-angular.module('SearchUCFApp').directive('loading', SearchUCF.Directives.LoadingDirective);
-angular.module('SearchUCFApp').directive('noResults', SearchUCF.Directives.NoResultsDirective);
-angular.module('SearchUCFApp').directive('moreResults', SearchUCF.Directives.MoreResultsDirective);
-angular.module('SearchUCFApp').directive('pagination', SearchUCF.Directives.PaginationDirective);
 
 // Filters
 angular.module('SearchUCFApp').filter('formatLocation', SearchUCF.Filters.formatLocation);
@@ -33,7 +25,7 @@ var searchCallback = function() {
     if (document.readyState == 'complete') {
         if(window.location.hash) {
             var hashString = window.location.hash.replace('#?q=', '');
-            google.search.cse.element.getElement('two-column').execute(hashString);
+            google.search.cse.element.getElement('two-column').execute(decodeURI(hashString));
         }
     } else {
         return google.setOnLoadCallback(searchCallback, true);
@@ -62,21 +54,57 @@ window.__gcse = {
         window.location.hash = '?q=' + $searchContainer.find('input.gsc-input').val();
     }
 
+    /**
+    * Debouce method to pause logic until resize is complete
+    */
+   function debounce(func, wait) {
+        var timeout;
+
+        return function () {
+          var context = this,
+              args = arguments;
+
+          var later = function () {
+            timeout = null;
+            func.apply(context, args);
+          };
+
+          var callNow = !timeout;
+          clearTimeout(timeout);
+          timeout = setTimeout(later, wait);
+
+          if (callNow) {
+            func.apply(context, args);
+          }
+        };
+      }
+
+    function clickSearchButton() {
+        $searchContainer.find('.gsc-search-button').trigger('click');
+        // debounce(() => {
+        //     // All the taxing stuff you do
+        //     console.log('click the button');
+        //     $searchContainer.find('.gsc-search-button').trigger('click');
+        // }, 500);
+    }
+
     function setupEventHandlers() {
         // Search input handler
+        // $searchContainer.on('keyup', 'input.gsc-input', function(e) {
+        //     // if enter key pressed
+        //     if(e.keyCode == 13 || e.which == 13) {
+        //         setWindowHash();
+        //     }
+        // });
+
         $searchContainer.on('keyup', 'input.gsc-input', function(e) {
-            // if enter key pressed
-            if(e.keyCode == 13 || e.which == 13) {
-                setWindowHash();
+            if($(e.target).val().length > 2) {
+                clickSearchButton();
             }
         });
         // Search button click handler
         $searchContainer.on('click', '.gsc-search-button', function() {
             setWindowHash();
-        });
-        // TODO: Autocomplete click handler
-        $('document').on('click', '.gsc-completion-container span', function() {
-            console.log('autocomplete');
         });
         // Clear search click handler
         $searchContainer.on('click', '.gsst_a', function() {

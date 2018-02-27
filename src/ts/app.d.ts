@@ -8,7 +8,6 @@
 /// <reference path="controllers/maincontroller.ts" />
 /// <reference path="controllers/basecontroller.ts" />
 
-/// <reference path="controllers/googlecontroller.ts" />
 /// <reference path="controllers/directorycontroller.ts" />
 /// <reference path="controllers/locationcontroller.ts" />
 

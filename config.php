@@ -13,12 +13,6 @@ define('GSS_ID', '009331416013567697279:wjbyjbvcq8o');
 define('GOOGLE_API_KEY', 'AIzaSyCMGfdDaSfjqv5zYoS0mTJnOT3e9MURWkU');
 define('GOOGLE_MAP_API_KEY', 'AIzaSyBTQqIr2iqXIphR51yd3dCjudO4Z4PKYxM');
 
-// https://api.cognitive.microsoft.com/bingcustomsearch/v7.0/search?q=&customconfig=2019421385&mkt=en-US&safesearch=Moderate&count=10&offset=0
-
-define('BING_SEARCH_API', 'https://api.cognitive.microsoft.com/bingcustomsearch/v7.0/search');
-define('BING_CONFIG_ID', '2019421385');
-define('BING_SUBSCRIPTION_KEY', 'f6f9eab2aba44530a8472cd4cf060fee');
-
 define('GOOGLE_SEARCH_API', 'https://www.googleapis.com/customsearch/v1?');
 define('SEARCH_SERVICE_URL', 'https://searchqa.smca.ucf.edu/service.php');
 define('LOCATIONS_SEARCH_URL', 'https://mapqa.smca.ucf.edu/search/.json');
