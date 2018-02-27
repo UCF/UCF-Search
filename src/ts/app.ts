@@ -38,6 +38,8 @@ var searchCallback = function() {
     }
 };
 
+console.log('search');
+
 window.__gcse = {
     callback: searchCallback
 };
@@ -100,4 +102,4 @@ window.__gcse = {
     }
 
     $(searchInit);
-});
+})();
