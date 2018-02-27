@@ -36,32 +36,30 @@ include_once('functions.php');
 	<body class="d-flex flex-column">
 		<?php include_once('header.php'); ?>
 		<div class="page-content" ng-app="SearchUCFApp">
-			<div>
-				<div class="search-container bg-faded">
-					<div class="container">
-						<div class="row py-2">
-							<div class="col-md-3">
-								<h1 class="h2 text-uppercase">Search UCF</h1>
-							</div>
-							<div class="col-md-9">
-								<gcse:searchbox enableAutoComplete="false"></gcse:searchbox>
-							</div>
+			<div class="search-container bg-faded py-3">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-3">
+							<h1 class="h2 text-uppercase">Search UCF</h1>
+						</div>
+						<div class="col-md-9">
+							<gcse:searchbox enableAutoComplete="false"></gcse:searchbox>
 						</div>
 					</div>
 				</div>
-				<div class="container results-container mt-3">
-					<div class="row">
-						<div class="col-md-8">
-							<article role="main">
-								<gcse:searchresults></gcse:searchresults>
-							</article>
-						</div>
-						<div class="col-md-3 offset-md-1 mt-3" ng-controller="MainController as mainCtl">
-							<article>
-								<location-results></location-results>
-								<directory-results></directory-results>
-							</article>
-						</div>
+			</div>
+			<div class="container results-container mt-3">
+				<div class="row">
+					<div class="col-md-8">
+						<article role="main">
+							<gcse:searchresults></gcse:searchresults>
+						</article>
+					</div>
+					<div class="col-md-3 offset-md-1 mt-3" ng-controller="MainController as mainCtl">
+						<article>
+							<location-results></location-results>
+							<directory-results></directory-results>
+						</article>
 					</div>
 				</div>
 			</div>
