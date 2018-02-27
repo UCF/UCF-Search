@@ -1,27 +1,21 @@
-$icon-font-path: '../fonts/bootstrap/';
-$fa-font-path: '../fonts/font-awesome';
+$nav-height: 4.35rem;
 
-// Font overrides
-$font-family-serif: Georgia, serif;
-$font-family-base: $font-family-serif;
-$gotham: 'Gotham SSm 2r', 'Gotham SSm A', 'Gotham SSm B', Arial, sans-serif;
-$font-size-base: 13px;
-$font-size-h1: 30px;
-$font-size-h2: 24px;
-$font-size-h3: 15px;
-$font-size-h4: 14px;
-$font-size-h5: 12px;
-$font-size-h6: 11px;
-$headings-font-weight: 600;
-$blockquote-font-size: $font-size-base;
-
-$primary-color: #08c;
-$secondary-color: #fc0;
-$light-gray: #eee;
-$medium-gray: #999;
-$dark-gray: #777;
-
-$black: #000;
-$white: #fff;
-$footer-gray: #3e3e3e !default;
-$footer-gray-light: #d4d4d4 !default;
+$ucf-footer-gray: #3e3e3e;
+$ucf-footer-white: #fff;
+$ucf-footer-font-family: 'Gotham SSm 3r',
+'Gotham SSm A',
+'Gotham SSm B',
+'Helvetica Neue',
+Helvetica,
+Arial,
+sans-serif;
+$ucf-footer-social-icons: '../img/social-links-gray.svg' !default;
+%ucf-footer-inline-list {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+%ucf-footer-inline-item {
+  display: inline-block;
+  margin-bottom: 1em;
+}

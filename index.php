@@ -33,31 +33,30 @@ include_once('functions.php');
 		</script>
 		<![endif]-->
 	</head>
-	<body>
+	<body class="d-flex flex-column">
 		<?php include_once('header.php'); ?>
 		<div class="page-content" ng-app="SearchUCFApp">
-			<div ng-controller="MainController as mainCtl">
-				<div class="search-container">
+			<div>
+				<div class="search-container bg-faded">
 					<div class="container">
-						<div class="row">
+						<div class="row py-2">
 							<div class="col-md-3">
-								<h1>Search UCF</h1>
+								<h1 class="h2 text-uppercase">Search UCF</h1>
 							</div>
 							<div class="col-md-9">
-								<search-form></search-form>
+								<gcse:searchbox enableAutoComplete="false"></gcse:searchbox>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div class="container results-container">
-					<div class="row" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
+				<div class="container results-container mt-3">
+					<div class="row">
 						<div class="col-md-8">
 							<article role="main">
-								<search-results></search-results>
-								<pagination></pagination>
+								<gcse:searchresults></gcse:searchresults>
 							</article>
 						</div>
-						<div class="col-md-3 col-md-offset-1" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
+						<div class="col-md-3 offset-md-1 mt-3" ng-controller="MainController as mainCtl">
 							<article>
 								<location-results></location-results>
 								<directory-results></directory-results>
@@ -68,11 +67,12 @@ include_once('functions.php');
 			</div>
 		</div>
 		<?php include_once('footer.php'); ?>
-		<script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
-		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
+		<script src="https://code.jquery.com/jquery-3.1.1.min.js" integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8=" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.0/js/tether.min.js" integrity="sha384-DztdAPBWPRXSA/3eYEEUWrWCy7G5KFbe8fFjk5JAIxUYHKkDx6Qin1DkWx51bBrb" crossorigin="anonymous"></script>
+		<script src="https://cdn.ucf.edu/athena-framework/v1.0.0-beta.8/js/framework.min.js"></script>
 		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.10/angular.min.js"></script>
 		<script src="static/js/ng-map.min.js" type="text/javascript"></script>
-		<script src="https://maps.google.com/maps/api/js" type="text/javascript"></script>
+		<script src="https://maps.google.com/maps/api/js?key=<?php echo GOOGLE_MAP_API_KEY; ?>" type="text/javascript"></script>
 		<script src="static/js/ucfsearch.min.js" type="text/javascript"></script>
 	</body>
 </html>
