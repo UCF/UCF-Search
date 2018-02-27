@@ -31,14 +31,14 @@ angular.module('SearchUCFApp').filter('numToAlpha', SearchUCF.Filters.numToAlpha
 // Load Google search from hash tag
 var searchCallback = function() {
     if (document.readyState == 'complete') {
-        var hashString = window.location.hash.replace('#?q=', '');
-        google.search.cse.element.getElement('two-column').execute(hashString);
+        if(window.location.hash) {
+            var hashString = window.location.hash.replace('#?q=', '');
+            google.search.cse.element.getElement('two-column').execute(hashString);
+        }
     } else {
         return google.setOnLoadCallback(searchCallback, true);
     }
 };
-
-console.log('search');
 
 window.__gcse = {
     callback: searchCallback
@@ -75,7 +75,7 @@ window.__gcse = {
             setWindowHash();
         });
         // TODO: Autocomplete click handler
-        $('body').on('click', '.gsc-completion-container span', function() {
+        $('document').on('click', '.gsc-completion-container span', function() {
             console.log('autocomplete');
         });
         // Clear search click handler
