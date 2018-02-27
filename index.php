@@ -49,14 +49,14 @@ include_once('functions.php');
 						</div>
 					</div>
 				</div>
-				<div class="container results-container mt-3" ng-controller="MainController as mainCtl">
+				<div class="container results-container mt-3">
 					<div class="row">
 						<div class="col-md-8">
 							<article role="main">
 								<gcse:searchresults></gcse:searchresults>
 							</article>
 						</div>
-						<div class="col-md-3 offset-md-1 mt-3" ng-cloak ng-show="mainCtl.searchQuery.length > 2">
+						<div class="col-md-3 offset-md-1 mt-3" ng-controller="MainController as mainCtl">
 							<article>
 								<location-results></location-results>
 								<directory-results></directory-results>
