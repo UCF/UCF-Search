@@ -25,8 +25,8 @@ var $googleResultsContainer;
 // Load Google search from hash tag
 var searchCallback = function() {
     if (document.readyState == 'complete') {
+        $googleResultsContainer = $('#___gcse_1');
         if(window.location.hash) {
-            $googleResultsContainer = $('#___gcse_1');
             var hashString = window.location.hash.replace('#?q=', '');
             google.search.cse.element.getElement('two-column').execute(decodeURI(hashString));
         }
