@@ -20,10 +20,13 @@ angular.module('SearchUCFApp').filter('removeDashes', SearchUCF.Filters.removeDa
 angular.module('SearchUCFApp').filter('googleMapDirections', SearchUCF.Filters.googleMapDirections);
 angular.module('SearchUCFApp').filter('numToAlpha', SearchUCF.Filters.numToAlpha);
 
+var $googleResultsContainer;
+
 // Load Google search from hash tag
 var searchCallback = function() {
     if (document.readyState == 'complete') {
         if(window.location.hash) {
+            $googleResultsContainer = $('#___gcse_1');
             var hashString = window.location.hash.replace('#?q=', '');
             google.search.cse.element.getElement('two-column').execute(decodeURI(hashString));
         }
@@ -55,7 +58,7 @@ window.__gcse = {
     }
 
     /**
-    * Debouce method to pause logic until resize is complete
+    * Debounce method to pause logic until resize is complete
     */
    function debounce(func, wait) {
         var timeout;
@@ -82,7 +85,6 @@ window.__gcse = {
     function clickSearchButton() {
         $searchContainer.find('.gsc-search-button').trigger('click');
         // debounce(() => {
-        //     // All the taxing stuff you do
         //     console.log('click the button');
         //     $searchContainer.find('.gsc-search-button').trigger('click');
         // }, 500);
@@ -99,7 +101,11 @@ window.__gcse = {
 
         $searchContainer.on('keyup', 'input.gsc-input', function(e) {
             if($(e.target).val().length > 2) {
+                $googleResultsContainer.show();
                 clickSearchButton();
+            } else {
+                window.location.hash = '';
+                $googleResultsContainer.hide();
             }
         });
         // Search button click handler
