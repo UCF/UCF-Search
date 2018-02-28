@@ -52,15 +52,11 @@ module SearchUCF.Services {
                 type: null
             };
 
-            if ( SearchUCF.Config.PROXY ) {
-                args.type = 'directory';
-            }
-
             this.GetSearchResults({
                 params: args,
                 success: successCallback,
                 error: errorCallback,
-                url: Config.PROXY ? Config.PROXY_URL : Config.SEARCH_SERVICE_URL
+                url: Config.SEARCH_SERVICE_URL
             });
         }
 
@@ -71,15 +67,11 @@ module SearchUCF.Services {
                 type: null
             };
 
-            if (Config.PROXY) {
-                args.type = 'location';
-            }
-
             this.GetSearchResults({
                 params: args,
                 success: successCallback,
                 error: errorCallback,
-                url: Config.PROXY ? Config.PROXY_URL : Config.LOCATIONS_SEARCH_URL
+                url: Config.LOCATIONS_SEARCH_URL
             });
         }
     }

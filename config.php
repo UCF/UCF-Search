@@ -9,18 +9,15 @@ define('HEADER_MENU_ID', 23); // The ID of the main site header menu.
 define('FOOTER_MENU_ID', 24); // The ID of the main site footer menu.
 define('SOCIAL_MENU_ID', 26); // The ID of the main site social menu.
 
-define('GSS_ID', '009331416013567697279:wjbyjbvcq8o');
-define('GOOGLE_API_KEY', 'AIzaSyCMGfdDaSfjqv5zYoS0mTJnOT3e9MURWkU');
 define('GOOGLE_MAP_API_KEY', 'AIzaSyBTQqIr2iqXIphR51yd3dCjudO4Z4PKYxM');
+define('GOOGLE_SEARCH_API', '009331416013567697279:cepteg1vnaa');
 
-define('GOOGLE_SEARCH_API', 'https://www.googleapis.com/customsearch/v1?');
 define('SEARCH_SERVICE_URL', 'https://searchqa.smca.ucf.edu/service.php');
 define('LOCATIONS_SEARCH_URL', 'https://mapqa.smca.ucf.edu/search/.json');
-define('PROXY_URL', 'http://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'] . 'proxy.php');
 
 define('LOCATIONS_ROOT_URL', 'http://mapdev.smca.ucf.edu');
 
-define('SEARCH_SERVICE_RESULT_LIMIT', 4);
+define('SEARCH_SERVICE_RESULT_LIMIT', 3);
 
 /* Parameters to whitelist for proxy
  * (to prevent just anything from being passed in)
