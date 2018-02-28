@@ -1,31 +1,11 @@
 $fa-font-path: '../fonts/font-awesome';
 
-// Font overrides
-$gotham: 'Gotham SSm 2r', 'Gotham SSm A', 'Gotham SSm B', Arial, sans-serif;
-
-$light-gray: #eee;
-$medium-gray: #999;
-$dark-gray: #777;
-$off-black: #333;
-$black: #000;
-$white: #fff;
-$footer-gray: #3e3e3e !default;
-$footer-gray-light: #d4d4d4 !default;
-$ucf-yellow: #fc0;
-$ucf-hover-yellow: #cca300;
-$link-blue: #08c;
-
-$nav-height: 4.35rem;
-
-$ucf-footer-gray: #3e3e3e;
-$ucf-footer-white: #fff;
-$ucf-footer-font-family: 'Gotham SSm 3r', 'Gotham SSm A', 'Gotham SSm B', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-$ucf-footer-social-icons: '../img/social-links-gray.svg' !default;
 %ucf-footer-inline-list {
   list-style-type: none;
   margin: 0;
   padding: 0;
 }
+
 %ucf-footer-inline-item {
   display: inline-block;
   margin-bottom: 1em;
