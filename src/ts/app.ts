@@ -14,6 +14,9 @@ angular.module('SearchUCFApp').controller('LocationController', SearchUCF.Contro
 angular.module('SearchUCFApp').directive('directoryResults', SearchUCF.Directives.DirectoryResultsDirective);
 angular.module('SearchUCFApp').directive('locationResults', SearchUCF.Directives.LocationResultsDirective);
 
+
+angular.module('SearchUCFApp').directive('moreResults', SearchUCF.Directives.MoreResultsDirective);
+
 // Filters
 angular.module('SearchUCFApp').filter('formatLocation', SearchUCF.Filters.formatLocation);
 angular.module('SearchUCFApp').filter('removeDashes', SearchUCF.Filters.removeDashes);
