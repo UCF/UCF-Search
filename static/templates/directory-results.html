@@ -1,5 +1,5 @@
 <div id="directory-results" ng-controller="DirectoryController as dirCtl">
-	<div class="directory-results" ng-show="dirCtl.resultCount > 0">
+	<div class="directory-results" ng-if="dirCtl.resultCount > 0">
     <h2>Directory</h2>
 		<div class="person" ng-repeat="result in dirCtl.results | limitTo: 5">
 			<h3>{{result.name}}</h3>
