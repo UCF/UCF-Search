@@ -6,7 +6,7 @@
 			<p class="position">{{result.job_position}}</p>
 			<a href="tel:{{ result.phone | removeDashes }}" ng-show="result.phone">{{result.phone}}</a>
 			<a href="mailto:{{result.email}}" ng-show="result.email">{{result.email}}</a>
-		</div>
-		<more-results link="http://www.ucf.edu/phonebook/?phonebook-search-query={{searchCtl.searchQuery}}" ng-show="dirCtl.resultCount > 5"></more-results>
+    </div>
+		<more-results link="http://www.ucf.edu/phonebook/?query={{dirCtl.searchQuery}}" ng-show="dirCtl.resultCount > 5"></more-results>
 	</div>
 </div>
