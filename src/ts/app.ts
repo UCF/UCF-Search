@@ -13,8 +13,6 @@ angular.module('SearchUCFApp').controller('LocationController', SearchUCF.Contro
 // Directives
 angular.module('SearchUCFApp').directive('directoryResults', SearchUCF.Directives.DirectoryResultsDirective);
 angular.module('SearchUCFApp').directive('locationResults', SearchUCF.Directives.LocationResultsDirective);
-
-
 angular.module('SearchUCFApp').directive('moreResults', SearchUCF.Directives.MoreResultsDirective);
 
 // Filters
