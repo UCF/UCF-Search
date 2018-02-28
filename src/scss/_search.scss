@@ -4,9 +4,13 @@
 }
 
 .page-content {
-  .gsc-wrapper,
-  .gsc-control-cse .gsc-table-result {
-    font-family: $gotham;
+  .gsc-control-cse {
+    padding: 0;
+
+    .gsc-wrapper,
+    .gsc-table-result {
+      font-family: $gotham;
+    }
   }
 
   // Search Input Bar
@@ -37,12 +41,12 @@
   }
 
   input.gsc-search-button {
-    border-color: $ucf-yellow;
     background-color: $ucf-yellow;
     background-image: none;
-    filter: none;
     border: 0;
+    border-color: $ucf-yellow;
     border-radius: 0;
+    filter: none;
     height: auto !important;
     margin: 0;
     padding: 14px 15px 14px 15px;
@@ -87,8 +91,8 @@
 
       .gs-title,
       .gs-title * {
-        height: 1.3em;
         color: $link-blue !important;
+        height: 1.3em;
         text-decoration: none !important;
 
         &:focus {
@@ -97,16 +101,18 @@
       }
     }
   }
+
+  //Pagination
   .gsc-results {
     .gsc-cursor-box {
       .gsc-cursor-page {
-        padding: .5rem .75rem;
-        margin-left: -1px;
-        line-height: 1.25;
-        color: $black;
         background-color: $white;
         border: 1px solid #ddd;
+        color: $black;
+        line-height: 1.25;
+        margin-left: -1px;
         margin-right: 0;
+        padding: .5rem .75rem;
 
         &.gsc-cursor-current-page {
           color: $black;
@@ -117,7 +123,101 @@
     }
   }
 
-  //Pagination
+  // Location and Directory Results
+  .location-results {
+    counter-reset: map-list;
+    margin-bottom: 2rem;
 
+    .location-result {
+      background: #f2f2f2;
+      border-bottom: 1px solid $black;
+      color: $black;
+      cursor: pointer;
+      margin: 0;
+      padding: 8px;
+
+      &:before {
+        background: #f75c50;
+        border-radius: 50%;
+        content: counter(map-list, upper-alpha);
+        counter-increment: map-list;
+        color: #fff;
+        display: inline-table;
+        font-size: 13px;
+        height: 19px;
+        padding-left: 5px;
+        padding-top: 1px;
+        width: 20px;
+      }
+    }
+
+    h3 {
+      display: inline;
+      font-size: 13px;
+      font-weight: 400;
+      padding-left: 12px;
+    }
+
+    .fa {
+      float: right;
+    }
+
+    .location-details a {
+      border: 1px solid transparent;
+      color: $link-blue;
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.4;
+      margin: 8px 0;
+      padding: 5px 2px;
+      text-align: left;
+      text-transform: none;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+  }
+
+  .directory-results {
+    margin-bottom: 2rem;
+    margin-left: 10px;
+
+    h2 {
+      border-bottom : 1px solid #eee;
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 400;
+      padding-bottom : 1rem;
+      margin: 1rem 0;
+    }
+
+    .person {
+      border-bottom: 1px dashed #d2d2d2;
+      font-size: 13px;
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+
+      h3 {
+        font-size: 15px;
+        font-weight: 400;
+        text-transform: none;
+        margin-bottom: .5rem;
+        margin-top: 1rem;
+      }
+
+      .position {
+        color: #777;
+        font-size: 14px;
+        margin-block-end: .5rem;
+      }
+
+      a {
+        color: $link-blue;
+        display: block;
+        margin-bottom: .5rem;
+      }
+    }
+  }
 }
 
