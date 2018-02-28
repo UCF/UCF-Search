@@ -1,6 +1,6 @@
 // scss-lint:disable QualifyingElement
 .ucf-footer {
-  background-color: $ucf-footer-gray;
+  background-color: #3e3e3e;
   box-sizing: border-box;
   display: block;
   margin: 0;
@@ -16,8 +16,8 @@
   ol,
   ul,
   li {
-    color: $ucf-footer-white;
-    font-family: $ucf-footer-font-family;
+    color: $white;
+    font-family: $font-family-sans-serif;
     -moz-osx-font-smoothing: auto;
     -webkit-font-smoothing: auto;
   }
@@ -57,7 +57,7 @@
 }
 
 .ucf-footer-social-link {
-  background-image: url($ucf-footer-social-icons);
+  background-image: url('../img/social-links-gray.svg');
   background-repeat: no-repeat;
   background-size: 206px 66px;
   display: none; // hide links that we don't have an icon for
@@ -129,7 +129,7 @@
 
 .ucf-footer-nav-item {
   @extend %ucf-footer-inline-item;
-  border-right: 1px solid $ucf-footer-white;
+  border-right: 1px solid $white;
   font-size: 10px;
   font-weight: 300;
   line-height: 1.4;
@@ -150,7 +150,7 @@ a.ucf-footer-nav-link {
   &:hover,
   &:active,
   &:focus {
-    color: $ucf-footer-white;
+    color: $white;
   }
   &:hover,
   &:active,
