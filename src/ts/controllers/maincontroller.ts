@@ -15,7 +15,7 @@ module SearchUCF.Controllers {
             this.scope = $scope;
             this.location = $location;
             if (window.location.hash === '') {
-                var params = SearchUCF.Utils.GetURLParams();
+                var params = SearchUCF.Utils.GetURLParams(window.location.search.substring(1));
                 this.location.search(params);
             }
             this.scope.$watch('mainCtl.searchQuery', this.HandleInput);

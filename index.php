@@ -19,19 +19,10 @@ include_once('functions.php');
 				SEARCH_SERVICE_URL: '<?php echo SEARCH_SERVICE_URL; ?>',
 				LOCATIONS_SEARCH_URL: '<?php echo LOCATIONS_SEARCH_URL; ?>',
 				LOCATIONS_ROOT_URL: '<?php echo LOCATIONS_ROOT_URL; ?>',
-				GSS_KEY: '<?php echo GSS_ID; ?>',
-				GOOGLE_API_KEY: '<?php echo GOOGLE_API_KEY; ?>',
 				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>,
-				PROXY_URL: '<?php echo PROXY_URL; ?>',
-				PLACEHOLDERS: <?php echo get_placeholders(); ?>,
 				PARAM_WHITELIST: <?php echo get_whitelist(); ?>
 			};
 		</script>
-		<!--[if lt IE 9]>
-		<script type="text/javascript">
-			window.location = "fallback/" + window.location.search;
-		</script>
-		<![endif]-->
 	</head>
 	<body class="d-flex flex-column">
 		<?php include_once('header.php'); ?>
