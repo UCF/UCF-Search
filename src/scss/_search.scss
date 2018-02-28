@@ -130,11 +130,12 @@
 
     .location-result {
       background: #f2f2f2;
-      border-bottom: 1px solid $black;
+      border-bottom: 1px solid $off-black;
       color: $black;
       cursor: pointer;
       margin: 0;
       padding: 8px;
+      position: relative;
 
       &:before {
         background: #f75c50;
@@ -145,21 +146,31 @@
         display: inline-table;
         font-size: 13px;
         height: 19px;
-        padding-left: 5px;
+        padding-left: 4px;
         padding-top: 1px;
+        position: absolute;
+        margin-top: 3px;
         width: 20px;
       }
     }
 
     h3 {
-      display: inline;
+      display: inline-block;
       font-size: 13px;
       font-weight: 400;
-      padding-left: 12px;
-    }
+      line-height: 1.4;
+      padding-left: 30px;
+      padding-right: 15px;
+      position: relative;
+      width: 100%;
 
-    .fa {
-      float: right;
+      .fa {
+        color: $off-black;
+        margin-top: 5px;
+        position: absolute;
+        right: 0;
+        top: 0;
+      }
     }
 
     .location-details a {
@@ -176,12 +187,27 @@
       text-transform: none;
       touch-action: manipulation;
       white-space: nowrap;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      &:active,
+      &:focus,
+      &:hover {
+        color: $off-black;
+      }
+
+      .fa {
+        float: right;
+        margin-top: 0;
+        position: relative;
+      }
     }
   }
 
   .directory-results {
     margin-bottom: 2rem;
-    margin-left: 10px;
 
     h2 {
       border-bottom : 1px solid #eee;

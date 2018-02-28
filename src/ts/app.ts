@@ -13,6 +13,7 @@ angular.module('SearchUCFApp').controller('LocationController', SearchUCF.Contro
 // Directives
 angular.module('SearchUCFApp').directive('directoryResults', SearchUCF.Directives.DirectoryResultsDirective);
 angular.module('SearchUCFApp').directive('locationResults', SearchUCF.Directives.LocationResultsDirective);
+angular.module('SearchUCFApp').directive('moreResults', SearchUCF.Directives.MoreResultsDirective);
 
 // Filters
 angular.module('SearchUCFApp').filter('formatLocation', SearchUCF.Filters.formatLocation);
@@ -57,48 +58,11 @@ window.__gcse = {
         window.location.hash = '?q=' + $searchContainer.find('input.gsc-input').val();
     }
 
-    /**
-    * Debounce method to pause logic until resize is complete
-    */
-   function debounce(func, wait) {
-        var timeout;
-
-        return function () {
-          var context = this,
-              args = arguments;
-
-          var later = function () {
-            timeout = null;
-            func.apply(context, args);
-          };
-
-          var callNow = !timeout;
-          clearTimeout(timeout);
-          timeout = setTimeout(later, wait);
-
-          if (callNow) {
-            func.apply(context, args);
-          }
-        };
-      }
-
     function clickSearchButton() {
         $searchContainer.find('.gsc-search-button').trigger('click');
-        // debounce(() => {
-        //     console.log('click the button');
-        //     $searchContainer.find('.gsc-search-button').trigger('click');
-        // }, 500);
     }
 
     function setupEventHandlers() {
-        // Search input handler
-        // $searchContainer.on('keyup', 'input.gsc-input', function(e) {
-        //     // if enter key pressed
-        //     if(e.keyCode == 13 || e.which == 13) {
-        //         setWindowHash();
-        //     }
-        // });
-
         $searchContainer.on('keyup', 'input.gsc-input', function(e) {
             if($(e.target).val().length > 2) {
                 $googleResultsContainer.show();
