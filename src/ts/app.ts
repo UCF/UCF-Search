@@ -57,37 +57,8 @@ window.__gcse = {
         window.location.hash = '?q=' + $searchContainer.find('input.gsc-input').val();
     }
 
-    /**
-    * Debounce method to pause logic until resize is complete
-    */
-   function debounce(func, wait) {
-        var timeout;
-
-        return function () {
-          var context = this,
-              args = arguments;
-
-          var later = function () {
-            timeout = null;
-            func.apply(context, args);
-          };
-
-          var callNow = !timeout;
-          clearTimeout(timeout);
-          timeout = setTimeout(later, wait);
-
-          if (callNow) {
-            func.apply(context, args);
-          }
-        };
-      }
-
     function clickSearchButton() {
         $searchContainer.find('.gsc-search-button').trigger('click');
-        // debounce(() => {
-        //     console.log('click the button');
-        //     $searchContainer.find('.gsc-search-button').trigger('click');
-        // }, 500);
     }
 
     function setupEventHandlers() {
