@@ -91,14 +91,6 @@ window.__gcse = {
     }
 
     function setupEventHandlers() {
-        // Search input handler
-        // $searchContainer.on('keyup', 'input.gsc-input', function(e) {
-        //     // if enter key pressed
-        //     if(e.keyCode == 13 || e.which == 13) {
-        //         setWindowHash();
-        //     }
-        // });
-
         $searchContainer.on('keyup', 'input.gsc-input', function(e) {
             if($(e.target).val().length > 2) {
                 $googleResultsContainer.show();
