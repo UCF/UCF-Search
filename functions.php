@@ -39,6 +39,9 @@ function get_social_menu() {
 	return get_nav_items( SOCIAL_MENU_ID );
 }
 
+function get_placeholders() {
+	return json_encode( unserialize( PLACEHOLDERS ) );
+}
 
 function get_whitelist() {
 	return json_encode( unserialize( PARAM_WHITELIST ) );

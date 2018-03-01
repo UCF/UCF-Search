@@ -20,6 +20,7 @@ include_once('functions.php');
 				LOCATIONS_SEARCH_URL: '<?php echo LOCATIONS_SEARCH_URL; ?>',
 				LOCATIONS_ROOT_URL: '<?php echo LOCATIONS_ROOT_URL; ?>',
 				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>,
+				PLACEHOLDERS: <?php echo get_placeholders(); ?>,
 				PARAM_WHITELIST: <?php echo get_whitelist(); ?>
 			};
 		</script>
