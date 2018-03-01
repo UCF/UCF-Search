@@ -13,11 +13,15 @@
 				</button>
 				<div id="header-menu" class="collapse navbar-collapse">
 					<ul id="menu-header-menu" class="nav navbar-nav nav-fill">
-						<?php foreach( $nav_items->items as $nav_item ) : ?>
-							<li class="nav-item">
-								<a href="<?php echo $nav_item->url; ?>" class="nav-link"><?php echo $nav_item->title; ?></a>
-							</li>
-						<?php endforeach; ?>
+						<?php if ($nav_items != null) : ?>
+							<?php foreach( $nav_items->items as $nav_item ) : ?>
+								<li class="nav-item">
+									<a href="<?php echo $nav_item->url; ?>" class="nav-link"><?php echo $nav_item->title; ?></a>
+								</li>
+							<?php endforeach; ?>
+						<?php else :
+							error_log('Error: Failed to retrieve nav items for UCF Search Header. ' . __FILE__, 0);
+						endif; ?>
 					</ul>
 				</div>
 			</div>
