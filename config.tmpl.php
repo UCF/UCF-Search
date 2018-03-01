@@ -12,10 +12,10 @@ define('SOCIAL_MENU_ID', 26); // The ID of the main site social menu.
 define('GOOGLE_MAP_API_KEY', ''); // Google Map API Key
 define('GOOGLE_SEARCH_API', ''); // Google Custom Search API Key
 
-define('SEARCH_SERVICE_URL', 'http://searchdev.smca.ucf.edu/service.php');
-define('LOCATIONS_SEARCH_URL', 'http://mapdev.ucf.edu/search/.json');
+define('SEARCH_SERVICE_URL', 'https://search.ucf.edu/service.php');
+define('LOCATIONS_SEARCH_URL', 'https://map.ucf.edu/search/.json');
 
-define('LOCATIONS_ROOT_URL', 'http://mapdev.smca.ucf.edu');
+define('LOCATIONS_ROOT_URL', 'https://map.ucf.edu');
 
 define('SEARCH_SERVICE_RESULT_LIMIT', 3);
 /* Parameters to whitelist for proxy
