@@ -27,6 +27,7 @@ var $googleResultsContainer;
 var searchCallback = function() {
     if (document.readyState == 'complete') {
         $googleResultsContainer = $('#___gcse_1');
+        $('.gsc-input').attr('placeholder', SearchUCF.Utils.getPlaceholder());
         if(window.location.hash) {
             var paramObj:any = SearchUCF.Utils.GetURLParams(window.location.hash.substring(2));
             if(paramObj.q) {
@@ -56,37 +57,20 @@ window.__gcse = {
 (function() {
     var $searchContainer;
 
-    function setWindowHash() {
-        window.location.hash = '?q=' + $searchContainer.find('input.gsc-input').val();
-    }
-
-    function clickSearchButton() {
-        $searchContainer.find('.gsc-search-button').trigger('click');
-    }
-
     function setupEventHandlers() {
         $searchContainer.on('keyup', 'input.gsc-input', function(e) {
             if($(e.target).val().length > 2) {
                 $googleResultsContainer.show();
-                clickSearchButton();
+                $searchContainer.find('.gsc-search-button').trigger('click');
+                window.location.hash = '?q=' + $searchContainer.find('input.gsc-input').val();
             } else {
                 window.location.hash = '';
                 $googleResultsContainer.hide();
             }
         });
-        // Search button click handler
-        $searchContainer.on('click', '.gsc-search-button', function() {
-            setWindowHash();
-        });
-        // Clear search click handler
-        $searchContainer.on('click', '.gsst_a', function() {
-            $searchContainer.find('input.gsc-input').val('');
-            setWindowHash();
-        });
     }
 
     function util() {
-
         $('#ucfhb a[href="#"]').on('click', function(e) {
             e.preventDefault();
         });

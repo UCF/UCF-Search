@@ -20,6 +20,7 @@ include_once('functions.php');
 				LOCATIONS_SEARCH_URL: '<?php echo LOCATIONS_SEARCH_URL; ?>',
 				LOCATIONS_ROOT_URL: '<?php echo LOCATIONS_ROOT_URL; ?>',
 				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>,
+				PLACEHOLDERS: <?php echo get_placeholders(); ?>,
 				PARAM_WHITELIST: <?php echo get_whitelist(); ?>
 			};
 		</script>
@@ -30,10 +31,10 @@ include_once('functions.php');
 			<div class="search-container bg-faded py-3">
 				<div class="container">
 					<div class="row">
-						<div class="col-md-3">
+						<div class="col-lg-4 col-xl-3">
 							<h1 class="h2 text-uppercase">Search UCF</h1>
 						</div>
-						<div class="col-md-9">
+						<div class="col-lg-8 col-xl-9">
 							<gcse:searchbox enableAutoComplete="false"></gcse:searchbox>
 						</div>
 					</div>
@@ -42,11 +43,11 @@ include_once('functions.php');
 			<div class="container results-container mt-3">
 				<div class="row">
 					<div class="col-md-8">
-						<article role="main" class="mb-4">
+						<article role="main" class="mb-5">
 							<gcse:searchresults></gcse:searchresults>
 						</article>
 					</div>
-					<div class="col-md-3 offset-md-1 mt-3" ng-controller="MainController as mainCtl">
+					<div class="col-lg-3 offset-md-1 mt-3" ng-controller="MainController as mainCtl">
 						<article>
 							<location-results></location-results>
 							<directory-results></directory-results>

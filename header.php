@@ -4,8 +4,8 @@
 ?>
 <header class="site-header">
 	<div class="d-flex flex-column">
-		<nav class="navbar navbar-toggleable-md navbar-custom navbar-light py-2 py-sm-4" role="navigation">
-			<div class="container">
+		<nav class="navbar navbar-toggleable-md navbar-custom navbar-light py-2 py-lg-4" role="navigation">
+			<div class="container px-4">
 				<button class="navbar-toggler ml-auto mr-0 collapsed" type="button" data-toggle="collapse" data-target="#header-menu" aria-controls="header-menu"
 					aria-expanded="false" aria-label="Toggle navigation">
 					<span class="navbar-toggler-text">Navigation</span>

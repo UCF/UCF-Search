@@ -63,4 +63,10 @@ $whitelist = array(
 );
 
 define( 'PARAM_WHITELIST', serialize( $whitelist ) );
+
+$placeholders = array(
+	'Where can I eat on campus?',
+);
+
+define( 'PLACEHOLDERS', serialize( $placeholders ) );
 ?>
