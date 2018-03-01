@@ -42,8 +42,8 @@ include_once('functions.php');
 			</div>
 			<div class="container results-container mt-3">
 				<div class="row">
-					<div class="col-lg-8">
-						<article role="main" class="mb-4">
+					<div class="col-md-8">
+						<article role="main" class="mb-5">
 							<gcse:searchresults></gcse:searchresults>
 						</article>
 					</div>
