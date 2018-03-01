@@ -27,6 +27,7 @@ var $googleResultsContainer;
 var searchCallback = function() {
     if (document.readyState == 'complete') {
         $googleResultsContainer = $('#___gcse_1');
+        $('.gsc-input').attr('placeholder', SearchUCF.Utils.getPlaceholder());
         if(window.location.hash) {
             var paramObj:any = SearchUCF.Utils.GetURLParams(window.location.hash.substring(2));
             if(paramObj.q) {

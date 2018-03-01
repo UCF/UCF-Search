@@ -24,6 +24,14 @@ module SearchUCF {
             return retval;
         }
 
+        static getPlaceholder(): string {
+            return SearchUCF.Config.PLACEHOLDERS[SearchUCF.Utils.GetRandom(0, SearchUCF.Config.PLACEHOLDERS.length - 1)];
+        }
+
+        static GetRandom(min: number, max: number): number {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
         static CorrectParamCase(key: string): string {
             for (var i in SearchUCF.Config.PARAM_WHITELIST) {
                 var param = SearchUCF.Config.PARAM_WHITELIST[i];
