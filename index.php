@@ -31,10 +31,10 @@ include_once('functions.php');
 			<div class="search-container bg-faded py-3">
 				<div class="container">
 					<div class="row">
-						<div class="col-md-3">
+						<div class="col-lg-4 col-xl-3">
 							<h1 class="h2 text-uppercase">Search UCF</h1>
 						</div>
-						<div class="col-md-9">
+						<div class="col-lg-8 col-xl-9">
 							<gcse:searchbox enableAutoComplete="false"></gcse:searchbox>
 						</div>
 					</div>
@@ -42,12 +42,12 @@ include_once('functions.php');
 			</div>
 			<div class="container results-container mt-3">
 				<div class="row">
-					<div class="col-md-8">
+					<div class="col-lg-8">
 						<article role="main" class="mb-4">
 							<gcse:searchresults></gcse:searchresults>
 						</article>
 					</div>
-					<div class="col-md-3 offset-md-1 mt-3" ng-controller="MainController as mainCtl">
+					<div class="col-lg-3 offset-md-1 mt-3" ng-controller="MainController as mainCtl">
 						<article>
 							<location-results></location-results>
 							<directory-results></directory-results>
