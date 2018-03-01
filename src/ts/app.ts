@@ -28,8 +28,10 @@ var searchCallback = function() {
     if (document.readyState == 'complete') {
         $googleResultsContainer = $('#___gcse_1');
         if(window.location.hash) {
-            var hashString = window.location.hash.replace('#?q=', '');
-            google.search.cse.element.getElement('two-column').execute(decodeURI(hashString));
+            var paramObj:any = SearchUCF.Utils.GetURLParams(window.location.hash.substring(2));
+            if(paramObj.q) {
+                google.search.cse.element.getElement('two-column').execute(paramObj.q);
+            }
         }
     } else {
         return google.setOnLoadCallback(searchCallback, true);
@@ -42,7 +44,7 @@ window.__gcse = {
 
 // Init Google Custom Search
 (function() {
-    var cx = '009331416013567697279:cepteg1vnaa';
+    var cx = window.CONFIG.GOOGLE_SEARCH_API;
     var gcse = document.createElement('script');
     gcse.type = 'text/javascript';
     gcse.async = true;
@@ -84,9 +86,6 @@ window.__gcse = {
     }
 
     function util() {
-        if ( ! SearchUCF.Utils.corsSupported() ) {
-            SearchUCF.Config.PROXY = true;
-        }
 
         $('#ucfhb a[href="#"]').on('click', function(e) {
             e.preventDefault();

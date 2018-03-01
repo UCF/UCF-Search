@@ -7,6 +7,6 @@
 			<a href="tel:{{ result.phone | removeDashes }}" ng-show="result.phone">{{result.phone}}</a>
 			<a href="mailto:{{result.email}}" ng-show="result.email">{{result.email}}</a>
     </div>
-		<more-results link="http://www.ucf.edu/phonebook/?query={{dirCtl.searchQuery}}" ng-show="dirCtl.resultCount > 5"></more-results>
+		<more-results link="http://www.ucf.edu/phonebook/?query={{dirCtl.searchQuery}}" ng-show="dirCtl.resultCount > 2"></more-results>
 	</div>
 </div>
