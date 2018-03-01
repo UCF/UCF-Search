@@ -29,7 +29,7 @@ var searchCallback = function() {
         $googleResultsContainer = $('#___gcse_1');
         $('.gsc-input').attr('placeholder', SearchUCF.Utils.getPlaceholder());
         if(window.location.hash) {
-            var paramObj:any = SearchUCF.Utils.GetURLParams(window.location.hash.substring(2));
+            var paramObj:any = SearchUCF.Utils.GetURLParams(window.location.hash);
             if(paramObj.q) {
                 google.search.cse.element.getElement('two-column').execute(paramObj.q);
             }
