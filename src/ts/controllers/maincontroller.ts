@@ -8,14 +8,14 @@ module SearchUCF.Controllers {
 
         scope: ng.IScope;
         location: ng.ILocationService;
-        
+
         searchQuery: string;
 
         constructor($scope: ng.IScope, $location: ng.ILocationService, googleCtl, dirCtl, locCtl) {
             this.scope = $scope;
             this.location = $location;
             if (window.location.hash === '') {
-                var params = SearchUCF.Utils.GetURLParams();
+                var params = SearchUCF.Utils.GetURLParams(window.location.search);
                 this.location.search(params);
             }
             this.scope.$watch('mainCtl.searchQuery', this.HandleInput);
@@ -28,11 +28,11 @@ module SearchUCF.Controllers {
                 }
             }
         }
-        
+
         UpdateLocation(query) {
             this.location.search('q', query);
         }
-        
+
         HandleInput(newValue, oldValue, scope) {
             var controller = scope.mainCtl;
             controller.UpdateLocation(newValue);

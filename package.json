@@ -4,6 +4,8 @@
   "private": true,
   "devDependencies": {
     "bower": "^1.4.1",
+    "browser-sync": "^2.23.6",
+    "font-awesome": "^4.7.0",
     "gulp": "~3.9.0",
     "gulp-bless": "3.0.1",
     "gulp-bower": "0.0.10",
@@ -20,9 +22,12 @@
     "gulp-typescript-compiler": "^1.0.1",
     "gulp-uglify": "^1.5.3",
     "jshint-stylish": "^2.1.0",
+    "merge": "^1.2.0",
+    "run-sequence": "^2.2.1",
     "tsd": "^0.6.5",
     "tslint": "^3.8.1",
     "typescript": "^1.8.10",
+    "ucf-athena-framework": "^1.0.0-beta.8",
     "vinyl-paths": "^1.0.0"
   }
 }
