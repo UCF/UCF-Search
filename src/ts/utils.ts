@@ -9,7 +9,7 @@ if (!String.prototype.startsWith) {
 module SearchUCF {
     export class Utils {
         static GetURLParams(paramString) {
-            var params = decodeURIComponent(paramString),
+            var params = decodeURIComponent(paramString.replace(/^(#\?|\?#|\?|#)/, '')),
                 variables = params.split('&'),
                 retval = {};
 

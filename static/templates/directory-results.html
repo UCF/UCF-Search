@@ -1,12 +1,12 @@
 <div id="directory-results" ng-controller="DirectoryController as dirCtl">
 	<div class="directory-results" ng-if="dirCtl.resultCount > 0">
-    <h2><span class="fa fa-phone-square"></span> Directory</h2>
+    <h2><span class="fa fa-phone-square" aria-hidden="true"></span> Directory</h2>
 		<div class="person" ng-repeat="result in dirCtl.results | limitTo: 5">
 			<h3>{{result.name}}</h3>
 			<p class="position">{{result.job_position}}</p>
 			<a href="tel:{{ result.phone | removeDashes }}" ng-show="result.phone">{{result.phone}}</a>
 			<a href="mailto:{{result.email}}" ng-show="result.email">{{result.email}}</a>
     </div>
-		<more-results link="http://www.ucf.edu/phonebook/?query={{dirCtl.searchQuery}}" ng-show="dirCtl.resultCount > 2"></more-results>
+		<more-results link="https://www.ucf.edu/phonebook/?query={{dirCtl.searchQuery}}" ng-show="dirCtl.resultCount > 2"></more-results>
 	</div>
 </div>

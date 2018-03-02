@@ -14,11 +14,13 @@
       left: -$navbar-padding-x;
       right: -$navbar-padding-x;
     }
+
     &.collapse.show,
     &.collapsing {
       border-top: 0 solid transparent;
     }
   }
+
   .navbar-nav {
     @include media-breakpoint-down(md) {
       margin-left: 0;
@@ -28,6 +30,7 @@
     @include media-breakpoint-up(lg) {
       width: 100%;
     }
+
     .nav-link {
       @include media-breakpoint-only(lg) {
         font-size: .7rem;
@@ -35,6 +38,7 @@
       @include media-breakpoint-down(md) {
         color: $white;
       }
+
       &:hover,
       &:focus,
       &:active {
@@ -42,14 +46,17 @@
         color: $white;
       }
     }
+
     .nav-item:last-child {
       @include media-breakpoint-up(lg) {
         margin-right: -$grid-gutter-width-base;
       }
+
       .nav-link {
         background-color: $brand-primary;
         color: $black;
         text-shadow: none;
+
         &:hover,
         &:focus,
         &:active {
