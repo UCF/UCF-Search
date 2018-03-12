@@ -1,5 +1,5 @@
 # UCF-Search
-Single page Angular application for fetching and displaying search results.
+Google Custom Search Engine and single page Angular application for fetching and displaying search results, directory and location information.
 
 ## Dependencies
 * node v0.10.22+
@@ -11,3 +11,9 @@ Single page Angular application for fetching and displaying search results.
 2. Install node dependencies by browsing to the root directory of the project and running `npm install`.
 3. Install typings and compile artifacts by running `gulp default`.
 4. During development, have gulp watch for file changes by running `gulp watch`.
+
+## Changelog ##
+
+### 2.0.0 ###
+* Big Fixes:
+    * Updated search to use Google Custom Search instead of the Google API.
