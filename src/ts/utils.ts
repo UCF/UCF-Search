@@ -9,12 +9,13 @@ if (!String.prototype.startsWith) {
 module SearchUCF {
     export class Utils {
         static GetURLParams(paramString) {
-            var params = decodeURIComponent(paramString.replace(/^(#\?|\?#|\?|#)/, '')),
-                variables = params.split('&'),
+            // Split by '&' before using decodeURIComponent to make sure
+            // encoded ampersands aren't treated as split delimiters
+            var variables = paramString.split('&'),
                 retval = {};
 
             for (var i = 0; i < variables.length; i++) {
-                var paramName = variables[i].split('=');
+                var paramName = decodeURIComponent(variables[i].replace(/^(#\?|\?#|\?|#)/, '')).split('=');
                 var key = SearchUCF.Utils.CorrectParamCase(paramName[0]);
                 if (key !== null) {
                     retval[key] = paramName[1];
