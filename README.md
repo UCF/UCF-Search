@@ -14,6 +14,16 @@ Google Custom Search Engine and single page Angular application for fetching and
 
 ## Changelog ##
 
+### 2.0.2 ###
+* Bug Fixes:
+    * Fixed search query parsing on queries that include encoded ampersands
+* Enhancements:
+    * Upgraded to latest version of Athena Framework
+
+### 2.0.1 ###
+* Bug Fixes:
+    * Fixed styling issues on search submit button
+
 ### 2.0.0 ###
-* Big Fixes:
+* Bug Fixes:
     * Updated search to use Google Custom Search instead of the Google API.
