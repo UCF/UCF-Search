@@ -25,17 +25,13 @@ var $googleResultsContainer;
 
 // Load Google search from hash tag
 var searchCallback = function() {
-    if (document.readyState == 'complete') {
-        $googleResultsContainer = $('#___gcse_1');
-        $('.gsc-input').attr('placeholder', SearchUCF.Utils.getPlaceholder());
-        if(window.location.hash) {
-            var paramObj:any = SearchUCF.Utils.GetURLParams(window.location.hash);
-            if(paramObj.q) {
-                google.search.cse.element.getElement('two-column').execute(paramObj.q);
-            }
+    $googleResultsContainer = $('#___gcse_1');
+    $('.gsc-input').attr('placeholder', SearchUCF.Utils.getPlaceholder());
+    if(window.location.hash) {
+        var paramObj:any = SearchUCF.Utils.GetURLParams(window.location.hash);
+        if(paramObj.q) {
+            google.search.cse.element.getElement('two-column').execute(paramObj.q);
         }
-    } else {
-        return google.setOnLoadCallback(searchCallback, true);
     }
 };
 
