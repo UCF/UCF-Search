@@ -1,6 +1,6 @@
 /// <reference path="app.d.ts" />
 
-angular.module('SearchUCFApp', ['ngMap']);
+angular.module('SearchUCFApp', []);
 
 // Sevices
 angular.module('SearchUCFApp').service('SearchService', SearchUCF.Services.SearchService);

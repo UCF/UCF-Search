@@ -9,7 +9,6 @@ define('HEADER_MENU_ID', 23); // The ID of the main site header menu.
 define('FOOTER_MENU_ID', 24); // The ID of the main site footer menu.
 define('SOCIAL_MENU_ID', 26); // The ID of the main site social menu.
 
-define('GOOGLE_MAP_API_KEY', ''); // Google Map API Key
 define('GOOGLE_SEARCH_API', ''); // Google Custom Search API Key
 
 define('SEARCH_SERVICE_URL', 'https://search.ucf.edu/service.php');
