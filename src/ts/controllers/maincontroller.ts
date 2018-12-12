@@ -27,6 +27,40 @@ module SearchUCF.Controllers {
                     this.UpdateLocation(args.q);
                 }
             }
+
+            this.OnHashChangeHandler();
+        }
+
+        OnHashChangeHandler() {
+            this.scope.$watch(function () {
+                return location.hash;
+            }, this.debounce(function(value) {
+                if(value.length > 2) {
+                    var paramObj:any = SearchUCF.Utils.GetURLParams(window.location.hash);
+                    if(paramObj.q) {
+                        google.search.cse.element.getElement('two-column').execute(paramObj.q);
+                        $googleResultsContainer.show();
+                    }
+                } else {
+                    window.location.hash = '';
+                    $googleResultsContainer.hide();
+                }
+            }, 250, false));
+        }
+
+        debounce(func, wait, immediate) {
+            var timeout;
+            return function() {
+                var context = this, args = arguments;
+                var later = function() {
+                    timeout = null;
+                    if (!immediate) func.apply(context, args);
+                };
+                var callNow = immediate && !timeout;
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+                if (callNow) func.apply(context, args);
+            };
         }
 
         UpdateLocation(query) {
