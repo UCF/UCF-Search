@@ -56,12 +56,9 @@ window.__gcse = {
     function setupEventHandlers() {
         $searchContainer.on('keyup', 'input.gsc-input', function(e) {
             if($(e.target).val().length > 2) {
-                $googleResultsContainer.show();
-                $searchContainer.find('.gsc-search-button').trigger('click');
                 window.location.hash = '?q=' + $searchContainer.find('input.gsc-input').val();
             } else {
                 window.location.hash = '';
-                $googleResultsContainer.hide();
             }
         });
     }
