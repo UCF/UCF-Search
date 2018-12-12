@@ -192,6 +192,12 @@
     counter-reset: map-list;
     margin-bottom: 2rem;
 
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 400;
+      padding-bottom: 1rem;
+    }
+
     .location-result {
       color: $black;
       cursor: pointer;
