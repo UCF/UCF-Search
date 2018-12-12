@@ -1,5 +1,6 @@
 <div id="location-results" ng-controller="LocationController as locCtl">
 	<div class="location-results" ng-class="locCtl.resultCount > 0 ? '' :  'hidden-xs-up'" ng-mouseenter="locCtl.mouseEnter()" ng-mouseleave="locCtl.mouseLeave()">
+    <h2><span class="fa fa-map" aria-hidden="true"></span> Locations</h2>
 		<div ng-repeat="result in locCtl.results | limitTo: 5" ng-click="locCtl.onResultClick(result.googlemap_point, $index)" class="location-result">
 			<div class="location-header">
         <h3 class="ng-binding ng-scope">{{result.name}}
