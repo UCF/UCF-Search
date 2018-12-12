@@ -14,6 +14,12 @@ Google Custom Search Engine and single page Angular application for fetching and
 
 ## Changelog ##
 
+### 2.0.3 ###
+* Bug Fixes:
+    * Fixed issue where search results were not showing with passed in query params
+* Removal:
+    * Removed Google Maps API
+
 ### 2.0.2 ###
 * Bug Fixes:
     * Fixed search query parsing on queries that include encoded ampersands
