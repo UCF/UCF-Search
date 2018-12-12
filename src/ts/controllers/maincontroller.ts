@@ -39,11 +39,11 @@ module SearchUCF.Controllers {
                     var paramObj:any = SearchUCF.Utils.GetURLParams(window.location.hash);
                     if(paramObj.q) {
                         google.search.cse.element.getElement('two-column').execute(paramObj.q);
-                        $googleResultsContainer.show();
+                        if($googleResultsContainer !== undefined) $googleResultsContainer.show();
                     }
                 } else {
                     window.location.hash = '';
-                    $googleResultsContainer.hide();
+                    if($googleResultsContainer !== undefined) $googleResultsContainer.hide();
                 }
             });
         }
