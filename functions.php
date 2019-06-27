@@ -39,14 +39,6 @@ function fetch_external_contents( $url, $curl_args=array() ) {
  * Returns standard object of menu data.
  */
 function get_nav_items( $menu_id ) {
-	$opts = array(
-		'http' => array(
-			'timeout' => 15
-		)
-	);
-
-	$context = stream_context_create( $opts );
-
 	$result = fetch_external_contents( MENU_API_ROOT . $menu_id );
 
 	return json_decode( $result );
