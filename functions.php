@@ -6,7 +6,7 @@ if ( basename( $_SERVER['SCRIPT_FILENAME'] ) == 'functions.php' ) die( 'No Direc
 /**
  * Given a URL, returns the contents of that location as a string.
  *
- * @since 1.1.9
+ * @since 2.0.4
  * @param string $url URL to request + return data from
  * @param array $curl_args Custom arguments to pass to cURL request
  * @return mixed External contents as a string, or false on failure
