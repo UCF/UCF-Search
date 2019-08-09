@@ -114,4 +114,26 @@ function get_social_icon( $item_slug ) {
 	}
 }
 
+function get_search_args() {
+	$search_args = "";
+
+	if( isset( $_GET["sitesearch"] ) ) {
+		$search_args .= ' as_sitesearch="' . htmlspecialchars( $_GET["sitesearch"] ) . '"';
+	}
+	
+	if( isset( $_GET["as_oq"] ) ) {
+		$search_args .= ' as_oq="' . htmlspecialchars( $_GET["as_oq"] ) . '"';
+	}
+	
+	if( isset( $_GET["sort_by"] ) ) {
+		$search_args .= ' sort_by="' . htmlspecialchars( $_GET["sort_by"] ) . '"';
+	}
+	
+	if( isset( $_GET["webSearchQueryAddition"] ) ) {
+		$search_args .= ' webSearchQueryAddition="' . htmlspecialchars( $_GET["webSearchQueryAddition"] ) . '"';
+	}
+
+	return $search_args;
+}
+
 ?>

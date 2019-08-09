@@ -22,6 +22,7 @@ define('SEARCH_SERVICE_RESULT_LIMIT', 3);
  **/
 $whitelist = array(
 	'q', // Google Search Terms
+	'as_oq', // Google API Param
 	'c2coff',
 	'cr',
 	'cref',
@@ -49,16 +50,18 @@ $whitelist = array(
 	'rights',
 	'safe',
 	'searchType',
-	'siteSearch',
+	'siteSearch', // Google API Param
 	'siteSearchFilter',
 	'sort',
+	'sort_by', // Google API Param
 	'start',
 	'fields',
 	'key', // Google API Param
 	'type', // Proxy Param
 	'search', // Search Service Params
 	'limit',
-	'extended' // Map API Param
+	'extended', // Map API Param
+	'webSearchQueryAddition' // Google API Param
 );
 
 define( 'PARAM_WHITELIST', serialize( $whitelist ) );
