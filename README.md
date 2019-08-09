@@ -17,7 +17,7 @@ Google Custom Search Engine and single page Angular application for fetching and
 
 ### 2.0.5 ###
 * Enhancement:
-    * Added support for a site search parameter.
+    * Added support for a search parameters [Google CSE Documentation](https://developers.google.com/custom-search/docs/element).
 
 ### 2.0.4 ###
 * Bug Fixes:
