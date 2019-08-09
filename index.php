@@ -1,6 +1,7 @@
 <?php
 include_once('config.php');
 include_once('functions.php');
+$sitesearch = $_GET["sitesearch"];
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -35,7 +36,7 @@ include_once('functions.php');
 							<h1 class="h2 text-uppercase">Search UCF</h1>
 						</div>
 						<div class="col-lg-8 col-xl-9">
-							<gcse:searchbox enableAutoComplete="false"></gcse:searchbox>
+							<gcse:searchbox enableAutoComplete="false" <?php if( $sitesearch ) echo 'as_sitesearch="' . $sitesearch . '"'; ?>></gcse:searchbox>
 						</div>
 					</div>
 				</div>
