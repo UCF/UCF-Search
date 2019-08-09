@@ -14,6 +14,15 @@ Google Custom Search Engine and single page Angular application for fetching and
 
 ## Changelog ##
 
+
+### 2.0.5 ###
+* Enhancement:
+    * Added support for a site search parameter.
+
+### 2.0.4 ###
+* Bug Fixes:
+    * Replaced `file_get_contents` with a curl based function for retrieving remote resources.
+
 ### 2.0.3 ###
 * Bug Fixes:
     * Fixed issue where search results were not showing with passed in query params
