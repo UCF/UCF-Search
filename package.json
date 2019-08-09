@@ -29,5 +29,8 @@
     "typescript": "^1.8.10",
     "ucf-athena-framework": "^1.0.1",
     "vinyl-paths": "^1.0.0"
+  },
+  "dependencies": {
+    "node-sass": "^4.12.0"
   }
 }
