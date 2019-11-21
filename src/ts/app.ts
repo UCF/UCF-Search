@@ -52,8 +52,13 @@ window.__gcse = {
 
 (function() {
     var $searchContainer;
+    var $resultsContainer;
 
     function setupEventHandlers() {
+        $resultsContainer.on('click', '.gs-spelling', function(e) {
+            window.location.hash = '?q=' + $searchContainer.find('input.gsc-input').val();
+        });
+
         $searchContainer.on('keyup', 'input.gsc-input', function(e) {
             if($(e.target).val().length > 2) {
                 window.location.hash = '?q=' + $searchContainer.find('input.gsc-input').val();
@@ -71,6 +76,7 @@ window.__gcse = {
 
     function searchInit() {
         $searchContainer = $('.search-container');
+        $resultsContainer = $('.results-container');
         setupEventHandlers();
         util();
     }
