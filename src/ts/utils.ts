@@ -25,6 +25,12 @@ module SearchUCF {
             return retval;
         }
 
+        static filterLocationResults(locationArray: any) {
+            return locationArray.filter(function( location: any ) {
+                return location.object_type === "Building" || location.object_type === "Location" || location.object_type === "DiningLocation";
+            });
+        }
+
         static getPlaceholder(): string {
             return SearchUCF.Config.PLACEHOLDERS[SearchUCF.Utils.GetRandom(0, SearchUCF.Config.PLACEHOLDERS.length - 1)];
         }
