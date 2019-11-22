@@ -212,22 +212,6 @@
     .location-header {
       background: $gray-light;
       padding: 8px;
-
-      &::before {
-        background: $white;
-        border-radius: 50%;
-        color: $black;
-        content: counter(map-list, upper-alpha);
-        counter-increment: map-list;
-        display: inline-table;
-        font-size: 14px;
-        font-weight: 700;
-        height: 19px;
-        margin-top: 2px;
-        padding-left: 4px;
-        position: absolute;
-        width: 20px;
-      }
     }
 
     h3 {
@@ -236,8 +220,8 @@
       font-weight: 400;
       line-height: 1.4;
       margin: 0;
-      padding-left: 30px;
-      padding-right: 15px;
+      padding-left: 10px;
+      padding-right: 10px;
       position: relative;
       width: 100%;
 
@@ -260,7 +244,7 @@
         color: $black;
         display: block;
         font-size: 13px;
-        padding: 8px 8px 8px 38px;
+        padding: 8px 8px 8px 28px;
 
         &:first-child {
           padding-bottom: 8px;
