@@ -30,7 +30,7 @@ module SearchUCF.Controllers {
         SuccessHandler(data, status) {
             super.SuccessHandler(data, status);
             if (data.results) {
-                this.results = data.results.locations;
+                this.results = SearchUCF.Utils.filterLocationResults(data.results.locations);
                 this.resultCount = data.results.locations.length;
             }
         }
