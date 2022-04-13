@@ -10,6 +10,7 @@ const sourcemap = require('gulp-sourcemaps');
 const tsd = require('gulp-tsd');
 const tsc = require('gulp-typescript');
 const tslint = require('gulp-tslint');
+const tsl = require('tslint');
 const ts = require('typescript');
 const uglify = require('gulp-uglify');
 const merge = require('merge');
@@ -74,6 +75,7 @@ function buildCSS(src, dest) {
 function lintTS(src) {
   return gulp.src(src)
     .pipe(tslint({
+      tslint: tsl,
       formatter: 'verbose'
     }))
     .pipe(tslint.report());

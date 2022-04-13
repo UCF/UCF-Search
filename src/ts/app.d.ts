@@ -1,3 +1,4 @@
+/// <reference path="typings/global.d.ts" />
 /// <reference path="typings/tsd.d.ts" />
 /// <reference path="config.ts" />
 /// <reference path="app.ts" />
