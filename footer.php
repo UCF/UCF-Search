@@ -9,9 +9,7 @@
 		<?php if ($social_items != null) : ?>
 			<?php foreach( $social_items->items as $social_item ) : ?>
 				<li class="ucf-footer-social-item">
-					<a class="ucf-footer-social-link" href="<?php echo $social_item->url; ?>" target="<?php echo $social_item->target; ?>">
-						<?php echo $social_item->title; ?>
-					</a>
+					<a class="ucf-footer-social-link" href="<?php echo $social_item->url; ?>" target="<?php echo $social_item->target; ?>" aria-label="<?php echo $social_item->title; ?>"></a>
 				</li>
 			<?php endforeach; ?>
 		<?php else :
