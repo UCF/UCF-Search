@@ -47,15 +47,13 @@ include_once( 'functions.php' );
 					<div class="container results-container mt-3 mb-5">
 						<div class="row">
 							<div class="col-md-8 mb-5">
-								<section aria-label="Search results">
+								<article>
 									<gcse:searchresults></gcse:searchresults>
-								</section>
+								</article>
 							</div>
 							<div class="col-md-4 col-lg-3 offset-lg-1 mt-3 pl-md-4 pl-lg-3" ng-controller="MainController as mainCtl">
-								<section aria-label="Location and directory results">
-									<location-results></location-results>
-									<directory-results></directory-results>
-								</section>
+								<location-results></location-results>
+								<directory-results></directory-results>
 							</div>
 						</div>
 					</div>
