@@ -1,6 +1,6 @@
 <?php
-include_once('config.php');
-include_once('functions.php');
+include_once( 'config.php' );
+include_once( 'functions.php' );
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -10,7 +10,6 @@ include_once('functions.php');
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<base href="~">
 		<title>UCF Search</title>
-		<?php echo TYPOGRAPHY_LINK; ?>
 		<link href="static/css/style.min.css" rel="stylesheet">
 		<script type="text/javascript" id="ucfhb-script" src="//universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
 		<script type="text/javascript">
@@ -25,7 +24,7 @@ include_once('functions.php');
 		</script>
 	</head>
 	<body class="d-flex flex-column">
-		<?php include_once('header.php'); ?>
+		<?php include_once( 'header.php' ); ?>
 		<div class="page-content" ng-app="SearchUCFApp">
 			<div class="search-container bg-faded py-3">
 				<div class="container">
@@ -55,11 +54,11 @@ include_once('functions.php');
 				</div>
 			</div>
 		</div>
-		<?php include_once('footer.php'); ?>
-		<script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.3/js/tether.min.js" integrity="sha256-mIiWebTG82x+OcV3vUA49ffGDIAJ53uC9jflw5/+REs=" crossorigin="anonymous"></script>
-		<script src="https://cdn.ucf.edu/athena-framework/v1.0.1/js/framework.min.js"></script>
+		<?php include_once( 'footer.php' ); ?>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
 		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.10/angular.min.js"></script>
+		<script src="static/js/framework.min.js" type="text/javascript"></script>
 		<script src="static/js/ucfsearch.min.js" type="text/javascript"></script>
 	</body>
 </html>
