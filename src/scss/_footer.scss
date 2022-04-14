@@ -1,6 +1,22 @@
-// scss-lint:disable QualifyingElement
+%ucf-footer-inline-list {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+%ucf-footer-inline-item {
+  display: inline-block;
+  margin-bottom: 1em;
+}
+
+
+// NOTE: overqualified selectors are intentionally added to help override
+// greedy theme stylesheets as much as possible.
+//
+// sass-lint:disable no-qualifying-elements
+
 .ucf-footer {
-  background-color: #3e3e3e;
+  background-color: $ucf-footer-gray;
   box-sizing: border-box;
   display: block;
   margin: 0;
@@ -10,40 +26,46 @@
 
   @media (min-width: 768px) {
     padding: 60px;
-  } // Greedy greedy greedy!
+  }
 
+  // Greedy greedy greedy!
   a,
   span,
   p,
   ol,
   ul,
   li {
-    color: $white;
-    font-family: $font-family-sans-serif;
-
-    -moz-osx-font-smoothing: auto;
-    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto; // sass-lint:disable-line no-vendor-prefixes
+    -webkit-font-smoothing: auto; // sass-lint:disable-line no-vendor-prefixes
+    color: $ucf-footer-white;
+    font-family: $ucf-footer-font-family;
   }
 }
 
-
 .ucf-footer-title {
-  display: block;
+  display: inline-block;
   font-size: 18px;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 3px;
   line-height: 1.4;
   margin-bottom: 12px;
+  text-decoration: none;
   text-transform: uppercase;
 
   @media (min-width: 768px) {
     font-size: 22px;
   }
+
+  &:hover,
+  &:focus,
+  &:active {
+    text-decoration: underline;
+  }
 }
 
 .ucf-footer-address {
   font-size: 10px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   margin-bottom: 0;
   margin-top: 25px;
@@ -55,7 +77,6 @@
 
 .ucf-footer-social {
   @extend %ucf-footer-inline-list;
-
   margin-bottom: 14px;
 }
 
@@ -64,15 +85,13 @@
 }
 
 .ucf-footer-social-link {
-  background-image: url('../img/social-links-gray.svg');
+  background-image: url($ucf-footer-social-icons);
   background-repeat: no-repeat;
-  background-size: 206px 66px;
-  display: none; // hide links that we don't have an icon for
+  background-size: 240px 66px;
+  display: none;  // hide links that we don't have an icon for
   height: 33px;
-  line-height: 1.4;
   margin: 0 4px;
   overflow: hidden;
-  text-indent: 100%;
   width: 34px;
 
   &[href*='facebook'] {
@@ -108,17 +127,6 @@
     }
   }
 
-  &[href*='plus.google'] {
-    background-position: -103px 0;
-    display: block;
-
-    &:hover,
-    &:active,
-    &:focus {
-      background-position: -103px 100%;
-    }
-  }
-
   &[href*='ucf.edu/social'] {
     background-position: -69px 0;
     display: block;
@@ -140,6 +148,17 @@
       background-position: -138px 100%;
     }
   }
+
+  &[href*='instagram'] {
+    background-position: -206px 0;
+    display: block;
+
+    &:hover,
+    &:active,
+    &:focus {
+      background-position: -206px 100%;
+    }
+  }
 }
 
 .ucf-footer-nav {
@@ -148,10 +167,9 @@
 
 .ucf-footer-nav-item {
   @extend %ucf-footer-inline-item;
-
-  border-right: 1px solid $white;
+  border-right: 1px solid $ucf-footer-white;
   font-size: 10px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.4;
   padding-left: .6em;
   padding-right: 1em;
@@ -168,12 +186,13 @@
 a.ucf-footer-nav-link {
   font-size: inherit;
   font-weight: inherit;
+  text-decoration: none;
 
   &,
   &:hover,
   &:active,
   &:focus {
-    color: $white;
+    color: $ucf-footer-white;
   }
 
   &:hover,
@@ -183,4 +202,8 @@ a.ucf-footer-nav-link {
   }
 }
 
-// scss-lint:enable QualifyingElement
+a.ucf-footer-underline-link {
+  text-decoration: underline;
+}
+
+// sass-lint:enable no-qualifying-elements
