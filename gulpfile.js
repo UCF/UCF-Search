@@ -122,7 +122,10 @@ gulp.task('move-components-athena-js', (done) => {
 
 // Font Awesome web font processing
 gulp.task('move-components-fontawesome-fonts', (done) => {
-  gulp.src([`${config.packagesPath}/font-awesome/fonts/**/*`])
+  gulp.src([
+    `${config.packagesPath}/@fortawesome/fontawesome-free/webfonts/fa-regular-*`,
+    `${config.packagesPath}/@fortawesome/fontawesome-free/webfonts/fa-solid-*`,
+  ])
     .pipe(gulp.dest(`${config.dist.fontPath}/font-awesome`));
   done();
 });
