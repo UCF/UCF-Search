@@ -1,3 +1,5 @@
+// sass-lint:disable no-important class-name-format no-qualifying-elements
+
 [ng-cloak],
 .ng-cloak {
   display: none !important;
@@ -308,3 +310,5 @@
     }
   }
 }
+
+// sass-lint:enable no-important
