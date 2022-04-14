@@ -23,38 +23,48 @@ include_once( 'functions.php' );
 			};
 		</script>
 	</head>
-	<body class="d-flex flex-column">
-		<?php include_once( 'header.php' ); ?>
-		<div class="page-content" ng-app="SearchUCFApp">
-			<div class="search-container bg-faded py-3">
-				<div class="container">
-					<div class="row">
-						<div class="col-lg-4 col-xl-3">
-							<h1 class="h2 text-uppercase">Search UCF</h1>
+	<body>
+		<div class="page-wrap">
+
+			<?php include_once( 'header.php' ); ?>
+
+			<main>
+				<div class="page-content" ng-app="SearchUCFApp">
+					<div class="search-container bg-faded py-3">
+						<div class="container">
+							<div class="row">
+								<div class="col-lg-4 col-xl-3">
+									<h1 class="h2 text-uppercase">Search UCF</h1>
+								</div>
+								<div class="col-lg-8 col-xl-9">
+									<div role="search">
+										<gcse:searchbox enableAutoComplete="false"<?php echo get_search_args(); ?>></gcse:searchbox>
+									</div>
+								</div>
+							</div>
 						</div>
-						<div class="col-lg-8 col-xl-9">
-							<gcse:searchbox enableAutoComplete="false"<?php echo get_search_args(); ?>></gcse:searchbox>
+					</div>
+					<div class="container results-container mt-3 mb-5">
+						<div class="row">
+							<div class="col-md-8 mb-5">
+								<section aria-label="Search results">
+									<gcse:searchresults></gcse:searchresults>
+								</section>
+							</div>
+							<div class="col-md-4 col-lg-3 offset-lg-1 mt-3 pl-md-4 pl-lg-3" ng-controller="MainController as mainCtl">
+								<section aria-label="Location and directory results">
+									<location-results></location-results>
+									<directory-results></directory-results>
+								</section>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			<div class="container results-container mt-3">
-				<div class="row">
-					<div class="col-md-8">
-						<article role="main" class="mb-5">
-							<gcse:searchresults></gcse:searchresults>
-						</article>
-					</div>
-					<div class="col-lg-3 offset-md-1 mt-3" ng-controller="MainController as mainCtl">
-						<article>
-							<location-results></location-results>
-							<directory-results></directory-results>
-						</article>
-					</div>
-				</div>
-			</div>
+			</main>
+
+			<?php include_once( 'footer.php' ); ?>
+
 		</div>
-		<?php include_once( 'footer.php' ); ?>
 		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
 		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.10/angular.min.js"></script>
