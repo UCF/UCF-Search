@@ -3,4 +3,8 @@
 @import './ucf-athena-framework/src/scss/framework';
 @import './font-awesome/scss/font-awesome';
 
-@import 'base';
+
+@import 'layout';
+@import 'header';
+@import 'search';
+@import 'footer';
