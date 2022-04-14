@@ -113,6 +113,13 @@ gulp.task('move-components-athena-fonts', (done) => {
   done();
 });
 
+// Athena Framework minified js processing
+gulp.task('move-components-athena-js', (done) => {
+  gulp.src([`${config.packagesPath}/ucf-athena-framework/dist/js/framework.min.js`])
+    .pipe(gulp.dest(config.dist.jsPath));
+  done();
+});
+
 // Font Awesome web font processing
 gulp.task('move-components-fontawesome-fonts', (done) => {
   gulp.src([`${config.packagesPath}/font-awesome/fonts/**/*`])
@@ -123,6 +130,7 @@ gulp.task('move-components-fontawesome-fonts', (done) => {
 // Run all component-related tasks
 gulp.task('components', gulp.parallel(
   'move-components-athena-fonts',
+  'move-components-athena-js',
   'move-components-fontawesome-fonts'
 ));
 
