@@ -3,8 +3,6 @@ if ( basename( $_SERVER['SCRIPT_FILENAME'] ) == 'config.tmpl.php' ) die( 'No Dir
 
 define('MENU_API_ROOT', 'path/to/main-site/menu/api/'); // The URL of the main site menu rest api.
 
-define('TYPOGRAPHY_LINK', '<link rel="stylesheet" type="text/css" href="URL/TO/TYPOGRAPHY/CSS" />');
-
 define('HEADER_MENU_ID', 23); // The ID of the main site header menu.
 define('FOOTER_MENU_ID', 24); // The ID of the main site footer menu.
 define('SOCIAL_MENU_ID', 26); // The ID of the main site social menu.
