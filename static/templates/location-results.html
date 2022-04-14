@@ -1,15 +1,15 @@
 <div id="location-results" ng-controller="LocationController as locCtl">
 	<div class="location-results" ng-class="locCtl.resultCount > 0 ? '' :  'hidden-xs-up'" ng-mouseenter="locCtl.mouseEnter()" ng-mouseleave="locCtl.mouseLeave()">
-    <h2><span class="fa fa-map" aria-hidden="true"></span> Locations</h2>
+    <h2><span class="fa-solid fa-map-location-dot fa-fw" aria-hidden="true"></span> Locations</h2>
 		<div ng-repeat="result in locCtl.results | limitTo: 5" ng-click="locCtl.onResultClick(result.googlemap_point, $index)" class="location-result">
 			<div class="location-header">
         <h3 class="ng-binding ng-scope">{{result.name}}
-          <span class="fa" aria-hidden="true" ng-class="locCtl.selectedIndex == $index ? 'fa-chevron-up' : 'fa-chevron-down'"></span>
+          <span class="fa-solid" aria-hidden="true" ng-class="locCtl.selectedIndex == $index ? 'fa-chevron-up' : 'fa-chevron-down'"></span>
         </h3>
       </div>
       <div class="location-details" ng-show="locCtl.selectedIndex == $index">
-        <a href="{{result.profile_link}}" target="_blank"><span class="fa fa-question-circle" aria-hidden="true"></span> More Information</a>
-        <a href="{{result.googlemap_point | googleMapDirections}}" target="_blank"><span class="fa fa-location-arrow" aria-hidden="true"></span> Directions</a>
+        <a href="{{result.profile_link}}" target="_blank"><span class="fa-solid fa-circle-question" aria-hidden="true"></span> More Information</a>
+        <a href="{{result.googlemap_point | googleMapDirections}}" target="_blank"><span class="fa-solid fa-location-arrow" aria-hidden="true"></span> Directions</a>
       </div>
     </div>
 		<more-results link="http://map.ucf.edu/search/?q={{locCtl.searchQuery}}" ng-show="locCtl.resultCount > 5"></more-results>
