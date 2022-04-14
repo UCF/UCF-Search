@@ -114,7 +114,6 @@ gulp.task('move-components-athena-fonts', (done) => {
 });
 
 // Font Awesome web font processing
-// TODO
 gulp.task('move-components-fontawesome-fonts', (done) => {
   gulp.src([`${config.packagesPath}/font-awesome/fonts/**/*`])
     .pipe(gulp.dest(`${config.dist.fontPath}/font-awesome`));
