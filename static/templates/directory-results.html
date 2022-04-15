@@ -18,7 +18,7 @@
           <span class="sr-only"> {{result.email}}</span>
         </a>
         <a href="tel:{{ result.phone | removeDashes }}" ng-show="result.phone">
-          <span class="fa-solid fa-phone fa-fw mr-1 align-middle" aria-label="Call"></span>{{result.phone}}
+          <span class="fa-solid fa-phone fa-fw mr-1 align-middle" aria-hidden="true"></span>{{result.phone}}
         </a>
 
         <div class="small mt-3" ng-if="result.from_table === 'staff' && result.department">
