@@ -25,7 +25,7 @@
     @include media-breakpoint-down(md) {
       margin-left: 0;
       margin-right: 0;
-      padding: $grid-gutter-width-base / 2;
+      padding: $grid-gutter-width-base * .5;
     }
     @include media-breakpoint-up(lg) {
       width: 100%;
