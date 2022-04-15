@@ -26,11 +26,11 @@ include_once( 'functions.php' );
 	<body class="d-flex flex-column">
 		<?php include_once( 'header.php' ); ?>
 		<div class="page-content" ng-app="SearchUCFApp">
-			<div class="search-container bg-faded py-3">
+			<div class="search-container bg-faded py-5">
 				<div class="container">
 					<div class="row">
 						<div class="col-lg-4 col-xl-3">
-							<h1 class="h2 text-uppercase">Search UCF</h1>
+							<h1 class="h2 text-uppercase mb-3 mb-lg-0">Search UCF</h1>
 						</div>
 						<div class="col-lg-8 col-xl-9">
 							<gcse:searchbox enableAutoComplete="false"<?php echo get_search_args(); ?>></gcse:searchbox>
