@@ -1,0 +1,111 @@
+// sass-lint:disable no-important class-name-format no-qualifying-elements
+
+.results-container {
+
+  // Search Results container
+  .gsc-control-cse {
+    padding: 0;
+
+    .gsc-wrapper,
+    .gsc-table-result {
+      font-family: $font-family-sans-serif;
+    }
+
+    .gsc-above-wrapper-area {
+      font-family: $font-family-sans-serif;
+      padding: 0;
+    }
+
+    .gsc-result-info {
+      padding-left: 0;
+
+      &::before {
+        color: $black;
+        content: 'Results';
+        font-size: 1.3rem;
+        margin-right: 10px;
+      }
+    }
+  }
+
+  // Search Results
+  .gsc-webResult.gsc-result {
+    padding: 0;
+
+    .gs-result {
+      padding: 1rem;
+
+      .gsc-thumbnail-inside,
+      .gsc-url-top {
+        padding-left: 0 !important;
+      }
+
+      .gs-title,
+      .gs-title * {
+        height: 1.3rem;
+        text-decoration: none !important;
+
+        &:focus {
+          outline: none;
+        }
+      }
+
+      &:hover {
+        background-color: $gray-lighter;
+      }
+
+      &.gs-no-results-result {
+        padding: 0;
+
+        .gs-snippet {
+          background: $state-warning-bg;
+          border: 0;
+          color: $black;
+          font-size: 1rem;
+          margin: 2rem 0;
+          padding: 1.25rem;
+        }
+
+        &:hover {
+          background: 0;
+        }
+      }
+    }
+
+    &:hover {
+      background: none;
+    }
+  }
+
+  // Pagination
+  .gsc-results {
+
+    .gsc-cursor-box {
+      margin-top: 2rem;
+
+      @include media-breakpoint-up(lg) {
+        font-size: $font-size-base-md;
+      }
+
+      .gsc-cursor {
+        @extend .pagination;
+      }
+
+      .gsc-cursor-page {
+        @extend .page-link;
+        margin-right: 0;
+
+        &.gsc-cursor-current-page {
+          background-color: $pagination-active-bg;
+          border-color: $pagination-active-border;
+          color: $pagination-active-color;
+          font-weight: normal;
+          z-index: 2;
+        }
+      }
+    }
+  }
+
+}
+
+// sass-lint:enable no-important

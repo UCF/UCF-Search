@@ -6,8 +6,10 @@
 @import './@fortawesome/fontawesome-free/scss/brands';
 
 
+@import 'utils';
 @import 'layout';
 @import 'header';
-@import 'search';
+@import 'search-form';
+@import 'search-results';
 @import 'sidebar';
 @import 'footer';
