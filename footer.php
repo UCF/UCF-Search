@@ -3,7 +3,7 @@
 	$nav_items = get_footer_menu();
 	$social_items = get_social_menu();
 ?>
-<footer class="ucf-footer">
+<footer class="ucf-footer mt-auto">
 	<a class="ucf-footer-title" href="https://www.ucf.edu/">University of Central Florida</a>
 
 	<?php if ( $social_items ) : ?>

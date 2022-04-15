@@ -1,7 +1,6 @@
-body {
-  min-height: 100vh;
-
-  .page-content {
-    flex: 1;
-  }
+.page-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: calc(100vh - $ucf-header-height);
 }
