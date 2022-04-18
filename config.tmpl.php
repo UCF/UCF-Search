@@ -1,6 +1,8 @@
 <?php
 if ( basename( $_SERVER['SCRIPT_FILENAME'] ) == 'config.tmpl.php' ) die( 'No Direct Loads Allowed' );
 
+define( 'DEBUG', false ); // Enable for instant cache-busting of included CSS/JS.
+
 define('MENU_API_ROOT', 'path/to/main-site/menu/api/'); // The URL of the main site menu rest api.
 
 define('HEADER_MENU_ID', 23); // The ID of the main site header menu.
