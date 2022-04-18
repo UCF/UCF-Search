@@ -160,9 +160,32 @@
     font-size: .7rem;
   }
 
+  .gsc-table-result {
+    display: flex;
+    flex-direction: row;
+    margin-top: .25rem;
+  }
+
+  .gs-web-image-box,
+  .gs-promotion-image-box {
+    float: none;
+    margin-right: .5rem;
+    padding: 0;
+
+    a.gs-image,
+    a.gs-promotion-image {
+      background: transparent;
+      border: 0 solid transparent;
+    }
+
+    img.gs-image,
+    img.gs-promotion-image {
+      @extend .img-thumbnail;
+    }
+  }
+
   .gs-snippet {
     font-size: .8rem;
-    margin-top: .25rem;
   }
 
   .gs-webResult:not(.gs-no-results-result):not(.gs-error-result) .gs-snippet {
