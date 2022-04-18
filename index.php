@@ -30,11 +30,11 @@ include_once( 'functions.php' );
 
 			<main>
 				<div class="page-content" ng-app="SearchUCFApp">
-					<div class="search-container bg-faded py-3">
+					<div class="search-container bg-faded py-4 py-sm-5">
 						<div class="container">
-							<div class="row">
+							<div class="row align-items-lg-center">
 								<div class="col-lg-4 col-xl-3">
-									<h1 class="h2 text-uppercase">Search UCF</h1>
+									<h1 class="h2 text-uppercase mb-3 mb-lg-0">Search UCF</h1>
 								</div>
 								<div class="col-lg-8 col-xl-9">
 									<div role="search">
@@ -46,12 +46,12 @@ include_once( 'functions.php' );
 					</div>
 					<div class="container results-container mt-3 mb-5">
 						<div class="row">
-							<div class="col-md-8 mb-5">
+							<div class="col-lg-8 mb-5">
 								<article>
 									<gcse:searchresults></gcse:searchresults>
 								</article>
 							</div>
-							<div class="col-md-4 col-lg-3 offset-lg-1 mt-3 pl-md-4 pl-lg-3" ng-controller="MainController as mainCtl">
+							<div class="col-lg-3 offset-lg-1 mt-3" ng-controller="MainController as mainCtl">
 								<location-results></location-results>
 								<directory-results></directory-results>
 							</div>
