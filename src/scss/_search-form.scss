@@ -73,7 +73,7 @@
   // Search submit button
   .gsc-search-button {
     margin-left: 0;
-    width: unset;
+    width: auto;
   }
 
   .gsc-search-button-v2 {
@@ -82,7 +82,7 @@
 
     svg {
       fill: $brand-secondary;
-      height: auto;
+      height: 1.5rem;
       width: 1.25rem;
     }
   }
