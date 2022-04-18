@@ -1,5 +1,5 @@
 {
-  "name": "django-ucf-search",
+  "name": "ucf-search",
   "version": "2.0.2",
   "private": true,
   "devDependencies": {
