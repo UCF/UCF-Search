@@ -107,7 +107,7 @@
   .gs-result {
     padding: 1rem $grid-gutter-width-base * .5;
 
-    &:not(.gs-no-results-result):not(.gs-error-result) {
+    &:not(.gs-no-results-result):not(.gs-error-result):not(.gs-spelling) {
       &:hover {
         background-color: $gray-lightest;
       }
@@ -245,6 +245,14 @@
         font-weight: normal;
         z-index: 2;
       }
+    }
+  }
+
+  .gsc-cursor-chevron {
+    fill: $link-color;
+
+    @include hover-focus-active {
+      fill: $link-hover-color;
     }
   }
 
