@@ -10,7 +10,7 @@ include_once( 'functions.php' );
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<base href="~">
 		<title>UCF Search</title>
-		<link href="static/css/style.min.css" rel="stylesheet">
+		<link href="<?php echo cache_bust( 'static/css/style.min.css' ); ?>" rel="stylesheet">
 		<script type="text/javascript" id="ucfhb-script" src="//universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
 		<script type="text/javascript">
 			window.CONFIG = {
@@ -66,7 +66,7 @@ include_once( 'functions.php' );
 		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
 		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.10/angular.min.js"></script>
-		<script src="static/js/framework.min.js" type="text/javascript"></script>
-		<script src="static/js/ucfsearch.min.js" type="text/javascript"></script>
+		<script src="<?php echo cache_bust( 'static/js/framework.min.js' ); ?>" type="text/javascript"></script>
+		<script src="<?php echo cache_bust( 'static/js/ucfsearch.min.js' ); ?>" type="text/javascript"></script>
 	</body>
 </html>
