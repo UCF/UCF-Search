@@ -46,12 +46,12 @@ include_once( 'functions.php' );
 					</div>
 					<div class="container results-container mt-3 mb-5">
 						<div class="row">
-							<div class="col-md-8 mb-5">
+							<div class="col-lg-8 mb-5">
 								<article>
 									<gcse:searchresults></gcse:searchresults>
 								</article>
 							</div>
-							<div class="col-md-4 col-lg-3 offset-lg-1 mt-3 pl-md-4 pl-lg-3" ng-controller="MainController as mainCtl">
+							<div class="col-lg-3 offset-lg-1 mt-3" ng-controller="MainController as mainCtl">
 								<location-results></location-results>
 								<directory-results></directory-results>
 							</div>
