@@ -1,8 +1,8 @@
 <div id="directory-results" ng-controller="DirectoryController as dirCtl">
-  <div class="directory-results" ng-if="dirCtl.resultCount > 0">
+  <div class="sidebar-results mb-5" ng-if="dirCtl.resultCount > 0">
     <article>
       <h2><span class="fa-solid fa-square-phone fa-fw" aria-hidden="true"></span> Directory</h2>
-      <div class="person" ng-repeat="result in dirCtl.results | limitTo: 5">
+      <div class="sidebar-result" ng-repeat="result in dirCtl.results | limitTo: 5">
         <div class="mb-3">
           <h3 class="mb-0">{{result.name}}</h3>
           <span class="text-default font-size-sm d-block mt-2" ng-show="result.job_position">{{result.job_position}}</span>
