@@ -202,7 +202,7 @@ gulp.task('watch', (done) => {
   serverServe(done);
 
   gulp.watch(`${config.src.scssPath}/**/*.scss`, gulp.series('css', serverReload));
-  gulp.watch(`${config.src.jsPath}/**/*.ts`, gulp.series('ts', serverReload));
+  gulp.watch([`${config.src.tsPath}/**/*.ts`, `!${config.src.tsPath}/**/*.d.ts`], gulp.series('ts', serverReload));
   gulp.watch(['./**/*.php', './**/*.html'], gulp.series(serverReload));
 });
 
