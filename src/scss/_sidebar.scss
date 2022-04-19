@@ -2,102 +2,44 @@
 // Location and Directory Results
 //
 
-.location-results {
-  counter-reset: map-list;
-  margin-bottom: 2rem;
+.sidebar-results {
+  font-size: .8rem;
 
   h2 {
+    border-bottom: 1px solid $gray-light;
     font-size: 1.25rem;
     font-weight: 400;
     padding-bottom: 1rem;
   }
 
-  .location-result {
-    color: $black;
-    cursor: pointer;
-    margin-bottom: 1px;
-    position: relative;
-  }
-
-  .location-header {
-    background: $gray-light;
-    padding: 8px;
-  }
-
   h3 {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.4;
-    margin: 0;
-    padding-left: 10px;
-    padding-right: 10px;
-    position: relative;
-    width: 100%;
-
-    [class^='fa-'] {
-      color: $black;
-      position: absolute;
-      right: 0;
-      top: 0;
-    }
+    font-size: .95rem;
+    margin-bottom: .5rem;
   }
 
-  .location-details {
-    border-bottom: 1px solid $gray-light;
-    border-left: 1px solid $gray-light;
-    border-right: 1px solid $gray-light;
-    margin-bottom: -2px;
+  .sidebar-result {
+    padding-bottom: 1rem;
+    padding-top: 1rem;
 
-    a {
-      border: 1px solid transparent;
-      color: $black;
-      display: block;
-      font-size: 13px;
-      padding: 8px 8px 8px 28px;
-
-      &:first-child {
-        padding-bottom: 8px;
-      }
-
-      &:active,
-      &:focus,
-      &:hover {
-        background: $gray-lighter;
-        color: $gray-darkest;
-        text-decoration: none;
-      }
-
-      [class^='fa-'] {
-        font-size: 15px;
-        margin-right: 5px;
-        margin-top: 0;
-        position: relative;
-      }
+    &:not(:last-of-type) {
+      border-bottom: 1px dashed $gray-light;
     }
   }
 }
 
-.directory-results {
-  margin-bottom: 2rem;
+.location-results {
+  .location-image {
+    height: 14vw;
+    width: 26vw;
 
-  h2 {
-    border-bottom: 1px solid $gray-light;
-    font-size: 1.25rem;
-    font-weight: 400;
-    padding-bottom: 1rem;
-  }
+    @include media-breakpoint-up(sm) {
+      height: 5rem;
+      width: 8rem;
+    }
 
-  .person {
-    border-bottom: 1px dashed $gray-light;
-    font-size: .8rem;
-    margin-bottom: 15px;
-    padding-bottom: 15px;
-
-    h3 {
-      font-size: .95rem;
-      margin-bottom: .5rem;
-      margin-top: 1rem;
+    @include media-breakpoint-up(lg) {
+      height: 4rem;
+      width: 4rem;
     }
   }
 }
