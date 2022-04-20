@@ -14,6 +14,8 @@ define('GOOGLE_SEARCH_API', ''); // Google Custom Search API Key
 define('SEARCH_SERVICE_URL', 'https://search.ucf.edu/service.php');
 define('LOCATIONS_SEARCH_URL', 'https://map.ucf.edu/search/.json');
 
+define( 'LOCATIONS_ROOT_URL', 'https://map.ucf.edu' );
+
 define('SEARCH_SERVICE_RESULT_LIMIT', 3);
 /* Parameters to whitelist for proxy
  * (to prevent just anything from being passed in)

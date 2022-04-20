@@ -23,6 +23,7 @@ angular.module('SearchUCFApp').filter('formatLocation', SearchUCF.Filters.upperL
 angular.module('SearchUCFApp').filter('removeDashes', SearchUCF.Filters.removeDashes);
 angular.module('SearchUCFApp').filter('googleMapDirections', SearchUCF.Filters.googleMapDirections);
 angular.module('SearchUCFApp').filter('numToAlpha', SearchUCF.Filters.numToAlpha);
+angular.module('SearchUCFApp').filter('locationImgURL', SearchUCF.Filters.locationImgURL);
 
 var $googleResultsContainer;
 
