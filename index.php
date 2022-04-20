@@ -17,7 +17,7 @@ include_once( 'functions.php' );
 				GOOGLE_SEARCH_API: '<?php echo GOOGLE_SEARCH_API; ?>',
 				SEARCH_SERVICE_URL: '<?php echo SEARCH_SERVICE_URL; ?>',
 				LOCATIONS_SEARCH_URL: '<?php echo LOCATIONS_SEARCH_URL; ?>',
-				LOCATIONS_ROOT_URL: '<?php echo rtrim( LOCATIONS_ROOT_URL ); ?>/',
+				LOCATIONS_ROOT_URL: '<?php echo rtrim( LOCATIONS_ROOT_URL, '/' ); ?>/',
 				SEARCH_SERVICE_RESULT_LIMIT: <?php echo SEARCH_SERVICE_RESULT_LIMIT; ?>,
 				PLACEHOLDERS: <?php echo get_placeholders(); ?>,
 				PARAM_WHITELIST: <?php echo get_whitelist(); ?>
