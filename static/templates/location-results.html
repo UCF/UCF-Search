@@ -2,18 +2,20 @@
 	<div class="sidebar-results location-results mb-5" ng-if="locCtl.resultCount > 0">
     <article>
       <h2><span class="fa-solid fa-map-location-dot fa-fw" aria-hidden="true"></span> Locations</h2>
-      <div ng-repeat="result in locCtl.results | limitTo: 4" ng-click="locCtl.onResultClick(result.googlemap_point, $index)" class="sidebar-result media">
-        <div class="media-body" ng-class="result.image ? 'mt-1' : ''">
-          <h3>{{result.name}}</h3>
-          <div class="mb-2">
-            <a href="{{result.profile_link}}" target="_blank"><span class="fa-solid fa-circle-info fa-fw mr-1" aria-hidden="true"></span>More Information<span class="sr-only"> about {{result.name}}</span></a>
+      <div ng-repeat="result in locCtl.results | limitTo: 4" ng-click="locCtl.onResultClick(result.googlemap_point, $index)" class="sidebar-result">
+        <h3>{{result.name}}</h3>
+        <div class="media pt-1">
+          <div class="media-body">
+            <div class="mb-2">
+              <a href="{{result.profile_link}}" target="_blank"><span class="fa-solid fa-circle-info fa-fw mr-1" aria-hidden="true"></span>More Information<span class="sr-only"> about {{result.name}}</span></a>
+            </div>
+            <div class="mb-2">
+              <a href="{{result.googlemap_point | googleMapDirections}}" target="_blank"><span class="fa-solid fa-location-arrow fa-fw mr-1" aria-hidden="true"></span>Directions<span class="sr-only"> to {{result.name}}</span></a>
+            </div>
           </div>
-          <div class="mb-2">
-            <a href="{{result.googlemap_point | googleMapDirections}}" target="_blank"><span class="fa-solid fa-location-arrow fa-fw mr-1" aria-hidden="true"></span>Directions<span class="sr-only"> to {{result.name}}</span></a>
+          <div ng-if="result.image" class="location-image d-flex ml-3 media-background-container">
+            <img class="media-background object-fit-cover" src="{{result.image | locationImgURL}}" alt="">
           </div>
-        </div>
-        <div ng-if="result.image" class="location-image d-flex ml-3 media-background-container">
-          <img class="media-background object-fit-cover" src="{{result.image | locationImgURL}}" alt="">
         </div>
       </div>
       <more-results link="https://www.ucf.edu/locations/all/?q={{locCtl.searchQuery}}" ng-show="locCtl.resultCount > 4"></more-results>
