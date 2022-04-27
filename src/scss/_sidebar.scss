@@ -1,0 +1,45 @@
+//
+// Location and Directory Results
+//
+
+.sidebar-results {
+  font-size: .8rem;
+
+  h2 {
+    border-bottom: 1px solid $gray-light;
+    font-size: 1.25rem;
+    font-weight: 400;
+    padding-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: .95rem;
+    margin-bottom: .5rem;
+  }
+
+  .sidebar-result {
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+
+    &:not(:last-of-type) {
+      border-bottom: 1px dashed $gray-light;
+    }
+  }
+}
+
+.location-results {
+  .location-image {
+    height: 14vw;
+    width: 26vw;
+
+    @include media-breakpoint-up(sm) {
+      height: 5rem;
+      width: 8rem;
+    }
+
+    @include media-breakpoint-up(lg) {
+      height: 4rem;
+      width: 4rem;
+    }
+  }
+}

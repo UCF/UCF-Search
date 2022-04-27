@@ -1,5 +1,8 @@
 /// <reference path="app.d.ts" />
 
+declare var google: any;
+
+
 angular.module('SearchUCFApp', []);
 
 // Sevices
@@ -16,10 +19,11 @@ angular.module('SearchUCFApp').directive('locationResults', SearchUCF.Directives
 angular.module('SearchUCFApp').directive('moreResults', SearchUCF.Directives.MoreResultsDirective);
 
 // Filters
-angular.module('SearchUCFApp').filter('formatLocation', SearchUCF.Filters.formatLocation);
+angular.module('SearchUCFApp').filter('formatLocation', SearchUCF.Filters.upperLetterFromIndex);
 angular.module('SearchUCFApp').filter('removeDashes', SearchUCF.Filters.removeDashes);
 angular.module('SearchUCFApp').filter('googleMapDirections', SearchUCF.Filters.googleMapDirections);
 angular.module('SearchUCFApp').filter('numToAlpha', SearchUCF.Filters.numToAlpha);
+angular.module('SearchUCFApp').filter('locationImgURL', SearchUCF.Filters.locationImgURL);
 
 var $googleResultsContainer;
 

@@ -22,7 +22,7 @@ module SearchUCF.Filters {
             }
         }
     }
-    
+
     export function upperLetterFromIndex() {
         return (index: number) => {
             if (index >= 0) {
@@ -37,5 +37,11 @@ module SearchUCF.Filters {
         return (i: number) => {
             return i >= 0 && i <= 26 ? String.fromCharCode(i + 65) : null;
         }
+    }
+
+    export function locationImgURL() {
+      return (uploadsPath: string) => {
+        return `${Config.LOCATIONS_ROOT_URL}media/${uploadsPath}`;
+      }
     }
 }

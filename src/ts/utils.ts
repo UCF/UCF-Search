@@ -1,10 +1,4 @@
 /// <reference path="app.d.ts" />
-if (!String.prototype.startsWith) {
-    String.prototype.startsWith = function(searchString, position) {
-        position = position || 0;
-        return this.indexOf(searchString, position) === position;
-    };
-}
 
 module SearchUCF {
     export class Utils {
@@ -27,7 +21,7 @@ module SearchUCF {
 
         static filterLocationResults(locationArray: any) {
             return locationArray.filter(function( location: any ) {
-                return location.object_type === "Building" || location.object_type === "Location" || location.object_type === "DiningLocation";
+                return location.object_type === "building" || location.object_type === "location" || location.object_type === "dininglocation";
             });
         }
 
