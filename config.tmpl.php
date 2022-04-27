@@ -1,9 +1,9 @@
 <?php
 if ( basename( $_SERVER['SCRIPT_FILENAME'] ) == 'config.tmpl.php' ) die( 'No Direct Loads Allowed' );
 
-define('MENU_API_ROOT', 'path/to/main-site/menu/api/'); // The URL of the main site menu rest api.
+define( 'DEBUG', false ); // Enable for instant cache-busting of included CSS/JS.
 
-define('TYPOGRAPHY_LINK', '<link rel="stylesheet" type="text/css" href="URL/TO/TYPOGRAPHY/CSS" />');
+define('MENU_API_ROOT', 'path/to/main-site/menu/api/'); // The URL of the main site menu rest api.
 
 define('HEADER_MENU_ID', 23); // The ID of the main site header menu.
 define('FOOTER_MENU_ID', 24); // The ID of the main site footer menu.
@@ -13,6 +13,8 @@ define('GOOGLE_SEARCH_API', ''); // Google Custom Search API Key
 
 define('SEARCH_SERVICE_URL', 'https://search.ucf.edu/service.php');
 define('LOCATIONS_SEARCH_URL', 'https://map.ucf.edu/search/.json');
+
+define( 'LOCATIONS_ROOT_URL', 'https://map.ucf.edu' );
 
 define('SEARCH_SERVICE_RESULT_LIMIT', 3);
 /* Parameters to whitelist for proxy
