@@ -1,19 +1,35 @@
 # UCF-Search
-Google Custom Search Engine and single page Angular application for fetching and displaying search results, directory and location information.
+Google Custom Search Engine and single page Angularjs application for fetching and displaying search results, directory and location information.
 
 ## Dependencies
-* node v0.10.22+
-* gulp v3.9.0+
-* Other dependencies installed via `gulp default` command.
+* node v16+
+* gulp-cli
 
 ## Development Setup
-1. Pull down repository using git or by downloading an unzipping.
+1. Pull down repository using git or by downloading and unzipping.
 2. Install node dependencies by browsing to the root directory of the project and running `npm install`.
 3. Install typings and compile artifacts by running `gulp default`.
 4. During development, have gulp watch for file changes by running `gulp watch`.
 
 ## Changelog ##
 
+
+### 2.1.0 ###
+* Enhancements:
+    * Re-worked markup and styling for sidebar location results, replacing accordions with a simple heading + links + thumbnail layout.
+    * Implemented cache-busting for included css/js files, which utilizes the version number set in package.json.
+    * Tidied up various styles around the search input and search results to better utilize Athena styling where possible, and incorporate additional whitespace around elements where appropriate.
+    * Re-arranged scss files a bit to more discretely manage Google result styles vs sidebar results.
+    * Updated sidebar directory results: added department, org info; tweaked display of email + phone number links.
+    * Implemented various accessibility improvements, see https://github.com/UCF/UCF-Search/pull/24 and https://github.com/UCF/UCF-Search/pull/26.
+    * Updated icons and markup used in the UCF Footer to match changes made recently in the UCF Footer plugin.
+    * Upgraded various packages to latest versions. Locked version numbers for Typescript-related packages.
+    * Added linter configs and issue/PR templates to the repo.
+    * Resolved linter and build errors in ts and scss files.
+    * Upgraded front-facing dependencies (jQuery, Tether, Athena, Font Awesome).  Removed usage of Cloud.Typography CSS key and unused font files from the repo.
+* Bug Fixes:
+    * Fixed display of sidebar location results by updating expected `object_type` values in the `filterLocationResults` filter.
+    * Removed Google's search input placeholder logo, which was overlapping with our placeholder text.
 
 ### 2.0.5 ###
 * Enhancement:
