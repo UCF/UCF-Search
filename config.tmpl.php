@@ -3,7 +3,7 @@ if ( basename( $_SERVER['SCRIPT_FILENAME'] ) == 'config.tmpl.php' ) die( 'No Dir
 
 define( 'DEBUG', false ); // Enable for instant cache-busting of included CSS/JS.
 
-define('MENU_API_ROOT', 'path/to/main-site/menu/api/'); // The URL of the main site menu rest api.
+define('MENU_API_ROOT', 'https://www.ucf.edu/wp-json/ucf-rest-menus/v1/menus/'); // The URL of the main site menu rest api.
 
 define('HEADER_MENU_ID', 23); // The ID of the main site header menu.
 define('FOOTER_MENU_ID', 24); // The ID of the main site footer menu.

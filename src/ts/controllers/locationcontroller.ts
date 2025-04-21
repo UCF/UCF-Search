@@ -6,7 +6,7 @@ module SearchUCF.Controllers {
 
         static $inject =['$scope', '$location', 'SearchService'];
 
-        selectedIndex: number;
+        selectedIndex: number | null;
 
         constructor($scope: ng.IScope, $location: ng.ILocationService, searchService: Services.ISearchService) {
             super($scope, $location, searchService);
