@@ -1,5 +1,5 @@
 /// <reference path="../app.d.ts" />
-module SearchUCF.Services {
+namespace SearchUCF.Services {
     import Config = SearchUCF.Config;
 
     export interface ISearchService {
@@ -22,10 +22,10 @@ module SearchUCF.Services {
 
         private GetSearchResults(query: any) {
             this.http.get(query.url, { params: query.params })
-                .success((data, status) => {
-                    query.success(data, status);
-                }).error((error, code) => {
-                    query.error(error, code);
+                .then((response) => {
+                    query.success(response.data, response.status);
+                }).catch((error) => {
+                    query.error(error.data, error.status);
                 });
         }
 
@@ -47,9 +47,10 @@ module SearchUCF.Services {
 
         GetDirectoryResults(search: string, successCallback: Function, errorCallback: Function) {
             var args = {
-                search: search,
-                limit: Config.SEARCH_SERVICE_RESULT_LIMIT,
-                type: null
+              search: search,
+              from_table__in: "organizations,departments",
+              limit: Config.SEARCH_SERVICE_RESULT_LIMIT,
+              type: null,
             };
 
             this.GetSearchResults({
