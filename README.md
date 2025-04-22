@@ -13,6 +13,14 @@ Google Custom Search Engine and single page Angularjs application for fetching a
 
 ## Changelog ##
 
+### 2.1.1 ###
+* Enhancements:
+    * Menu API Integration: Updated the template file to fetch menus from the main website's REST API by setting the correct MENU_API_ROOT.​
+    * Placeholder Removal: Removed the placeholder text.
+    * TypeScript Type Adjustment: In locationcontroller.ts, assigned null to a variable on line 13. To accommodate this, updated its type to null | number to ensure type compatibility.​
+    * Project Build: Successfully built the project after implementing the above changes.​
+    * Updated the package-lock.json via "npm install" in order to have same naming and version in package.json and package-lock.json.
+
 
 ### 2.1.0 ###
 * Enhancements:
