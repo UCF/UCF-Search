@@ -11,19 +11,19 @@ namespace SearchUCF.Controllers {
             super.GetSearchResults();
 
             this.searchService.GetDirectoryResults(
-                this.searchQuery,
-                (data, status) => {
-                    this.SuccessHandler(data, status);
-                },
-                (error, code) => {
-                    this.ErrorHandler(error, code);
-                }
-            )
+              this.searchQuery,
+              (data, status) => {
+                this.SuccessHandler(data, status);
+              },
+              (error, code) => {
+                this.ErrorHandler(error, code);
+              }
+            );
         }
 
         SuccessHandler(data, status) {
             super.SuccessHandler(data, status);
-            this.results = data.results.filter(result => result.from_table !== 'staff');
+            this.results = data.results;
             this.resultCount = data.resultCount;
         }
     }
