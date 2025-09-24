@@ -1,22 +1,24 @@
 <?php
+
 if ( basename( $_SERVER['SCRIPT_FILENAME'] ) == 'config.tmpl.php' ) die( 'No Direct Loads Allowed' );
 
-define( 'DEBUG', false ); // Enable for instant cache-busting of included CSS/JS.
+define( 'DEBUG', $_ENV['DEBUG'] ); // Enable for instant cache-busting of included CSS/JS.
 
-define('MENU_API_ROOT', 'https://www.ucf.edu/wp-json/ucf-rest-menus/v1/menus/'); // The URL of the main site menu rest api.
+define( 'MENU_API_ROOT', $_ENV['MENU_API_ROOT'] ); // The URL of the main site menu rest api.
 
-define('HEADER_MENU_ID', 23); // The ID of the main site header menu.
-define('FOOTER_MENU_ID', 24); // The ID of the main site footer menu.
-define('SOCIAL_MENU_ID', 26); // The ID of the main site social menu.
+define( 'HEADER_MENU_ID', $_ENV['HEADER_MENU_ID'] ); // The ID of the main site header menu.
+define( 'FOOTER_MENU_ID', $_ENV['FOOTER_MENU_ID'] ); // The ID of the main site footer menu.
+define( 'SOCIAL_MENU_ID', $_ENV['SOCIAL_MENU_ID'] ); // The ID of the main site social menu.
 
-define('GOOGLE_SEARCH_API', ''); // Google Custom Search API Key
+define( 'GOOGLE_MAP_API_KEY', $_ENV['GOOGLE_MAP_API_KEY'] );
+define( 'GOOGLE_SEARCH_API', $_ENV['GOOGLE_SEARCH_API'] ); // Google Custom Search API Key
 
-define('SEARCH_SERVICE_URL', 'https://search.ucf.edu/service.php');
-define('LOCATIONS_SEARCH_URL', 'https://map.ucf.edu/search/.json');
+define( 'SEARCH_SERVICE_URL', $_ENV['SEARCH_SERVICE_URL'] );
+define( 'LOCATIONS_SEARCH_URL', $_ENV['LOCATIONS_SEARCH_URL'] );
 
-define( 'LOCATIONS_ROOT_URL', 'https://map.ucf.edu' );
+define( 'LOCATIONS_ROOT_URL', $_ENV['LOCATIONS_ROOT_URL'] );
 
-define('SEARCH_SERVICE_RESULT_LIMIT', 3);
+define( 'SEARCH_SERVICE_RESULT_LIMIT', $_ENV['SEARCH_SERVICE_RESULT_LIMIT'] );
 /* Parameters to whitelist for proxy
  * (to prevent just anything from being passed in)
  **/
@@ -66,9 +68,7 @@ $whitelist = array(
 
 define( 'PARAM_WHITELIST', serialize( $whitelist ) );
 
-$placeholders = array(
-	'',
-);
+$placeholders = explode( ',', $_ENV['PLACEHOLDERS'] );
 
 define( 'PLACEHOLDERS', serialize( $placeholders ) );
 ?>
