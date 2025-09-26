@@ -1,6 +1,7 @@
 {
     "name": "ucf/ucf-search",
     "description": "Simple PHP application that embeds the Google Custom Search onto a webpage.",
+    "version": "3.0.0",
     "type": "project",
     "license": "MIT",
     "require": {
