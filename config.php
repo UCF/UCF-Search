@@ -1,4 +1,8 @@
 <?php
+use Dotenv\Dotenv;
+
+$dotenv = Dotenv::createImmutable(__DIR__);
+$dotenv->load();
 
 if ( basename( $_SERVER['SCRIPT_FILENAME'] ) == 'config.php' ) die( 'No Direct Loads Allowed' );
 
