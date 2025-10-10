@@ -1,8 +1,8 @@
 <?php
-require_once( __DIR__ . '/vendor/autoload.php' );
+require_once __DIR__ . '/vendor/autoload.php';
 
-include_once( 'config.php' );
-include_once( 'functions.php' );
+include_once __DIR__ . '/config.php';
+include_once __DIR__ . '/functions.php';
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
