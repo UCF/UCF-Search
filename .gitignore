@@ -23,7 +23,10 @@ CVS
 Thumbs.db
 
 # Config
-config.php
+.env
+
+# Composer
+vendor/
 
 # Bower
 src/components/*
